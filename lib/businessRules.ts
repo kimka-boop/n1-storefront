@@ -18,10 +18,20 @@ export const WEEKLY_CLOSE_LABEL = "이번 컬렉션 마감";
 export const WEEKLY_OPEN_LABEL = "매주 월요일 자정에 새 컬렉션이 열립니다";
 export const FOOTER_LABEL = "© N°1 — 매주 월요일, 새로운 컬렉션";
 
-// ── 브랜드 아이덴티티 (§4A) ──
-// 홈/올 탭은 60 Pieces · 20 Outfits를 대표해야 한다 (실측 카운트가 60/20을
-// 유지하는 한 실시간 카운트가 이를 표현한다 — 카운트가 어긋나면 데이터 결함).
-export const CATALOG_IDENTITY = { PIECES: 60, OUTFITS: 20 };
+// ── 컬렉션 구조 불변식 (Owner 승인 2026-09-11 — N1_COLLECTION_INVARIANTS_SPEC.md) ──
+// "20"은 성별별 **피스(개별 상품)** 수다. 추천 코디(페어) 수와 무관하다.
+// 추천 코디 count는 DERIVED — 유효 페어 레코드 수를 그대로 표시하며 목표치가 없다.
+// 용어: pieces(피스) / gender_piece_target(성별 피스 목표) / recommended_pair_count(추천 코디 수).
+// "outfits"라는 모호한 내부 변수는 금지 (semantic correction 2026-09-11).
+export const COLLECTION_STRUCTURE = {
+  MEN_PIECES_TARGET: 20,
+  WOMEN_PIECES_TARGET: 20,
+  GENDERLESS_PIECES_TARGET: 20,
+  TOTAL_PIECES: 60,
+  RECOMMENDED_PAIR_TARGET: null as number | null, // 목표 없음 — DERIVED (품질 기반, 동적)
+};
+/** 호환 별칭 — 기존 참조용. OUTFITS 개념은 폐기되었다(페어 수 아님, 목표치도 없음). */
+export const CATALOG_IDENTITY = { PIECES: COLLECTION_STRUCTURE.TOTAL_PIECES };
 
 // ── 배송 안내 정직 카피 (§18 — 검증되지 않은 SLA·할증액 절대 표기 금지) ──
 export const PDP_SHIPPING_COPY = [

@@ -1,0 +1,219 @@
+{
+ "suite": "§35 negative + §36 positive",
+ "run_at": "2026-09-11",
+ "results": {
+  "A": {
+   "case": "A",
+   "test_only": true,
+   "release": "HOLD",
+   "hold_reasons": [
+    "MEN=19/20 — 성별 피스 불변식 위반 (§6)",
+    "WOMEN=21/20 — 성별 피스 불변식 위반 (§6)"
+   ],
+   "warnings": [],
+   "pair_count_note": "추천 코디 17쌍 — 파생값, 정보 제공용. 페어 수는 HOLD 사유가 아니다 (§0·§28).",
+   "control_room": {
+    "MEN_PIECES": "19/20",
+    "WOMEN_PIECES": "21/20",
+    "GENDERLESS_PIECES": "20/20",
+    "TOTAL_PIECES": "60/60",
+    "TREND_EVIDENCE": "60/60",
+    "WHY": "60/60",
+    "SUPPLIER_QUALIFIED": "60/60",
+    "PURCHASE_READY": "60/60",
+    "RECOMMENDED_PAIRS": "17 pairs",
+    "PDF": "READY",
+    "TELEGRAM": "DELIVERED"
+   }
+  },
+  "B": {
+   "case": "B",
+   "test_only": true,
+   "release": "HOLD",
+   "hold_reasons": [
+    "trend evidence 59/60 (§8·§20)",
+    "why_this_product 27/60 — 중복 템플릿 33건 포함 (§10)",
+    "supplier qualification 0/60 (§17)"
+   ],
+   "warnings": [],
+   "pair_count_note": "추천 코디 17쌍 — 파생값, 정보 제공용. 페어 수는 HOLD 사유가 아니다 (§0·§28).",
+   "control_room": {
+    "MEN_PIECES": "20/20",
+    "WOMEN_PIECES": "20/20",
+    "GENDERLESS_PIECES": "20/20",
+    "TOTAL_PIECES": "60/60",
+    "TREND_EVIDENCE": "59/60",
+    "WHY": "27/60",
+    "SUPPLIER_QUALIFIED": "0/60",
+    "PURCHASE_READY": "60/60",
+    "RECOMMENDED_PAIRS": "17 pairs",
+    "PDF": "READY",
+    "TELEGRAM": "DELIVERED"
+   }
+  },
+  "C": {
+   "case": "C",
+   "test_only": true,
+   "release": "HOLD",
+   "hold_reasons": [
+    "why_this_product 27/60 — 중복 템플릿 33건 포함 (§10)",
+    "supplier qualification 0/60 (§17)"
+   ],
+   "warnings": [],
+   "pair_count_note": "추천 코디 17쌍 — 파생값, 정보 제공용. 페어 수는 HOLD 사유가 아니다 (§0·§28).",
+   "control_room": {
+    "MEN_PIECES": "20/20",
+    "WOMEN_PIECES": "20/20",
+    "GENDERLESS_PIECES": "20/20",
+    "TOTAL_PIECES": "60/60",
+    "TREND_EVIDENCE": "60/60",
+    "WHY": "27/60",
+    "SUPPLIER_QUALIFIED": "0/60",
+    "PURCHASE_READY": "60/60",
+    "RECOMMENDED_PAIRS": "17 pairs",
+    "PDF": "READY",
+    "TELEGRAM": "DELIVERED"
+   }
+  },
+  "D": {
+   "case": "D",
+   "test_only": true,
+   "release": "READY",
+   "hold_reasons": [],
+   "warnings": [],
+   "pair_count_note": "추천 코디 17쌍 — 파생값, 정보 제공용. 페어 수는 HOLD 사유가 아니다 (§0·§28).",
+   "control_room": {
+    "MEN_PIECES": "20/20",
+    "WOMEN_PIECES": "20/20",
+    "GENDERLESS_PIECES": "20/20",
+    "TOTAL_PIECES": "60/60",
+    "TREND_EVIDENCE": "60/60",
+    "WHY": "60/60",
+    "SUPPLIER_QUALIFIED": "60/60",
+    "PURCHASE_READY": "60/60",
+    "RECOMMENDED_PAIRS": "17 pairs",
+    "PDF": "READY",
+    "TELEGRAM": "DELIVERED"
+   }
+  },
+  "E": {
+   "case": "E",
+   "test_only": true,
+   "release": "READY",
+   "hold_reasons": [],
+   "warnings": [
+    "추천 코디 0쌍 — 머천다이징 검토 권고 (§35 CASE E). 제품 수 불변식과 무관."
+   ],
+   "pair_count_note": "추천 코디 0쌍 — 파생값, 정보 제공용. 페어 수는 HOLD 사유가 아니다 (§0·§28).",
+   "control_room": {
+    "MEN_PIECES": "20/20",
+    "WOMEN_PIECES": "20/20",
+    "GENDERLESS_PIECES": "20/20",
+    "TOTAL_PIECES": "60/60",
+    "TREND_EVIDENCE": "60/60",
+    "WHY": "60/60",
+    "SUPPLIER_QUALIFIED": "60/60",
+    "PURCHASE_READY": "60/60",
+    "RECOMMENDED_PAIRS": "0 pairs",
+    "PDF": "READY",
+    "TELEGRAM": "DELIVERED"
+   }
+  },
+  "F": {
+   "case": "F",
+   "test_only": true,
+   "release": "HOLD",
+   "hold_reasons": [
+    "Telegram PDF 전송 미완 — REPORT_DELIVERY_PENDING (§26)"
+   ],
+   "warnings": [],
+   "pair_count_note": "추천 코디 17쌍 — 파생값, 정보 제공용. 페어 수는 HOLD 사유가 아니다 (§0·§28).",
+   "control_room": {
+    "MEN_PIECES": "20/20",
+    "WOMEN_PIECES": "20/20",
+    "GENDERLESS_PIECES": "20/20",
+    "TOTAL_PIECES": "60/60",
+    "TREND_EVIDENCE": "60/60",
+    "WHY": "60/60",
+    "SUPPLIER_QUALIFIED": "60/60",
+    "PURCHASE_READY": "60/60",
+    "RECOMMENDED_PAIRS": "17 pairs",
+    "PDF": "READY",
+    "TELEGRAM": "PENDING"
+   }
+  },
+  "G": {
+   "case": "G",
+   "test_only": true,
+   "release": "HOLD",
+   "hold_reasons": [
+    "why_this_product 27/60 — 중복 템플릿 33건 포함 (§10)",
+    "supplier qualification 0/60 (§17)",
+    "Evidence PDF 미생성 (§20)",
+    "Telegram PDF 전송 미완 — REPORT_DELIVERY_PENDING (§26)",
+    "SEMANTIC QA FAIL — UI가 하드코딩 '20 Outfits'를 렌더 (§35 CASE G)"
+   ],
+   "warnings": [],
+   "pair_count_note": "추천 코디 17쌍 — 파생값, 정보 제공용. 페어 수는 HOLD 사유가 아니다 (§0·§28).",
+   "control_room": {
+    "MEN_PIECES": "20/20",
+    "WOMEN_PIECES": "20/20",
+    "GENDERLESS_PIECES": "20/20",
+    "TOTAL_PIECES": "60/60",
+    "TREND_EVIDENCE": "60/60",
+    "WHY": "27/60",
+    "SUPPLIER_QUALIFIED": "0/60",
+    "PURCHASE_READY": "60/60",
+    "RECOMMENDED_PAIRS": "17 pairs",
+    "PDF": "PENDING",
+    "TELEGRAM": "PENDING"
+   }
+  },
+  "POSITIVE": {
+   "case": "POSITIVE",
+   "test_only": true,
+   "release": "READY",
+   "hold_reasons": [],
+   "warnings": [],
+   "pair_count_note": "추천 코디 17쌍 — 파생값, 정보 제공용. 페어 수는 HOLD 사유가 아니다 (§0·§28).",
+   "control_room": {
+    "MEN_PIECES": "20/20",
+    "WOMEN_PIECES": "20/20",
+    "GENDERLESS_PIECES": "20/20",
+    "TOTAL_PIECES": "60/60",
+    "TREND_EVIDENCE": "60/60",
+    "WHY": "60/60",
+    "SUPPLIER_QUALIFIED": "60/60",
+    "PURCHASE_READY": "60/60",
+    "RECOMMENDED_PAIRS": "17 pairs",
+    "PDF": "READY",
+    "TELEGRAM": "DELIVERED"
+   }
+  },
+  "CURRENT_LIVE": {
+   "case": "CURRENT_LIVE",
+   "test_only": false,
+   "release": "HOLD",
+   "hold_reasons": [
+    "why_this_product 27/60 — 중복 템플릿 33건 포함 (§10)",
+    "supplier qualification 0/60 (§17)",
+    "Telegram PDF 전송 미완 — REPORT_DELIVERY_PENDING (§26)"
+   ],
+   "warnings": [],
+   "pair_count_note": "추천 코디 17쌍 — 파생값, 정보 제공용. 페어 수는 HOLD 사유가 아니다 (§0·§28).",
+   "control_room": {
+    "MEN_PIECES": "20/20",
+    "WOMEN_PIECES": "20/20",
+    "GENDERLESS_PIECES": "20/20",
+    "TOTAL_PIECES": "60/60",
+    "TREND_EVIDENCE": "60/60",
+    "WHY": "27/60",
+    "SUPPLIER_QUALIFIED": "0/60",
+    "PURCHASE_READY": "60/60",
+    "RECOMMENDED_PAIRS": "17 pairs",
+    "PDF": "READY",
+    "TELEGRAM": "PENDING"
+   }
+  }
+ }
+}

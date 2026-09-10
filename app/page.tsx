@@ -685,9 +685,10 @@ export default function Home() {
     <main>
       <header className="hero">
         <div className="hero-brand">
-          {/* §43 — 카피는 데이터를 따른다: 60 Pieces · 20 Outfits 카운트는 시트 기준 실시간 */}
+          {/* Owner 승인 2026-09-11 — "Outfits"는 모호한 용어로 금지(semantic correction).
+              카운트는 시트 기준 실시간, 추천 코디 수는 파생값(목표 없음, 품질 기반). */}
           <h1>N°1</h1>
-          <p className="hero-tag">{products.length} Pieces · {pairs.length} Outfits</p>
+          <p className="hero-tag">{products.length} Pieces · 추천 코디 {pairs.length}쌍</p>
           <p className="hero-tagline">{WEEKLY_TAGLINE}</p>
         </div>
         <p className="hero-drop">
