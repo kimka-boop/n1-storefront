@@ -1,0 +1,9 @@
+{
+  "queuedAt": "2026-09-10T17:50:44.781Z",
+  "kind": "refund_completed",
+  "refId": "TEST-20260910-26492",
+  "to": "n1.lifecycle.e2e@example.test",
+  "subject": "[N°1] 환불이 완료되었습니다 (TEST-20260910-26492)",
+  "text": "안녕하세요, E2E라이프사이클님.\n주문번호 TEST-20260910-26492의 소식을 전해드립니다.\n\n· 환불 상품\n- 블랙 셔츠 x1\n\n· 환불 금액: 22,600원\n\n— N°1",
+  "delivery": "bridge"
+}

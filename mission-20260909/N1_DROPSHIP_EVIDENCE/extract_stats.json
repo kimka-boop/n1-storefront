@@ -1,0 +1,254 @@
+{
+ "extracted_at": "2026-09-10T20:50:27.892918+00:00",
+ "kw_stats": [
+  {
+   "kw": "남성 옥스포드 셔츠",
+   "candidates": 0
+  },
+  {
+   "kw": "남성 워셔블 셔츠",
+   "candidates": 0
+  },
+  {
+   "kw": "남성 체크 셔츠",
+   "candidates": 0
+  },
+  {
+   "kw": "남성 셔츠",
+   "candidates": 2
+  },
+  {
+   "kw": "남성 니트셔츠",
+   "candidates": 4
+  },
+  {
+   "kw": "남성 하프집업 니트",
+   "candidates": 0
+  },
+  {
+   "kw": "남성 브이넥 니트",
+   "candidates": 0
+  },
+  {
+   "kw": "남성 터틀넥 니트",
+   "candidates": 3
+  },
+  {
+   "kw": "남성 니트",
+   "candidates": 3
+  },
+  {
+   "kw": "남성 스웨터",
+   "candidates": 2
+  },
+  {
+   "kw": "남성 기모 맨투먼",
+   "candidates": 0
+  },
+  {
+   "kw": "남성 스웨트셔츠",
+   "candidates": 0
+  },
+  {
+   "kw": "남성 맨투맨",
+   "candidates": 0
+  },
+  {
+   "kw": "남성 니트 가디건",
+   "candidates": 0
+  },
+  {
+   "kw": "남성 가디건",
+   "candidates": 0
+  },
+  {
+   "kw": "남성 스트레이트 데님",
+   "candidates": 0
+  },
+  {
+   "kw": "남성 부츠컷 데님",
+   "candidates": 0
+  },
+  {
+   "kw": "남성 데님",
+   "candidates": 0
+  },
+  {
+   "kw": "남성 청바지",
+   "candidates": 0
+  },
+  {
+   "kw": "남성 세미와이드 슬랙스",
+   "candidates": 1
+  },
+  {
+   "kw": "남성 슬랙스",
+   "candidates": 0
+  },
+  {
+   "kw": "남성 코듀로이 팬츠",
+   "candidates": 7
+  },
+  {
+   "kw": "남성 면바지",
+   "candidates": 1
+  },
+  {
+   "kw": "남성 와이드 팬츠",
+   "candidates": 1
+  },
+  {
+   "kw": "남성 와이드 트레이닝 복장",
+   "candidates": 0
+  },
+  {
+   "kw": "남성 트레이닝 바지",
+   "candidates": 7
+  },
+  {
+   "kw": "여성 브이넥 니트",
+   "candidates": 3
+  },
+  {
+   "kw": "여성 라운드 니트",
+   "candidates": 2
+  },
+  {
+   "kw": "여성 터틀넥 니트",
+   "candidates": 6
+  },
+  {
+   "kw": "여성 니트",
+   "candidates": 1
+  },
+  {
+   "kw": "여성 스웨터",
+   "candidates": 1
+  },
+  {
+   "kw": "여성 니트 가디건",
+   "candidates": 4
+  },
+  {
+   "kw": "여성 가디건",
+   "candidates": 2
+  },
+  {
+   "kw": "여성 셔츠 블라우스",
+   "candidates": 0
+  },
+  {
+   "kw": "여성 체크 셔츠",
+   "candidates": 0
+  },
+  {
+   "kw": "여성 블라우스",
+   "candidates": 3
+  },
+  {
+   "kw": "여성 셔츠",
+   "candidates": 1
+  },
+  {
+   "kw": "여성 와이드 데님",
+   "candidates": 0
+  },
+  {
+   "kw": "여성 부츠컷 데님",
+   "candidates": 0
+  },
+  {
+   "kw": "여성 데님",
+   "candidates": 3
+  },
+  {
+   "kw": "여성 청바지",
+   "candidates": 4
+  },
+  {
+   "kw": "여성 세미와이드 슬랙스",
+   "candidates": 0
+  },
+  {
+   "kw": "여성 슬랙스",
+   "candidates": 0
+  },
+  {
+   "kw": "여성 코듀로이 팬츠",
+   "candidates": 15
+  },
+  {
+   "kw": "여성 와이드 팬츠",
+   "candidates": 11
+  },
+  {
+   "kw": "여성 면바지",
+   "candidates": 2
+  },
+  {
+   "kw": "여성 미디 스커트",
+   "candidates": 1
+  },
+  {
+   "kw": "여성 펜슬 스커트",
+   "candidates": 0
+  },
+  {
+   "kw": "여성 스커트",
+   "candidates": 2
+  },
+  {
+   "kw": "무지 티셔츠",
+   "candidates": 7
+  },
+  {
+   "kw": "피그먼트 티셔츠",
+   "candidates": 0
+  },
+  {
+   "kw": "드로우 티셔츠",
+   "candidates": 0
+  },
+  {
+   "kw": "오버핏 맨투먼",
+   "candidates": 0
+  },
+  {
+   "kw": "웨어러블 스웨트셔츠",
+   "candidates": 0
+  },
+  {
+   "kw": "맨투맨",
+   "candidates": 4
+  },
+  {
+   "kw": "워셔블 셔츠",
+   "candidates": 0
+  },
+  {
+   "kw": "남녀공용 셔츠",
+   "candidates": 3
+  },
+  {
+   "kw": "남녀공용 와이드 데님",
+   "candidates": 0
+  },
+  {
+   "kw": "공용 데님",
+   "candidates": 3
+  },
+  {
+   "kw": "밴딩 와이드 팬츠",
+   "candidates": 4
+  },
+  {
+   "kw": "남녀공용 트레이닝 복장",
+   "candidates": 0
+  },
+  {
+   "kw": "남녀공용 팬츠",
+   "candidates": 4
+  }
+ ],
+ "pool_size": 117
+}
