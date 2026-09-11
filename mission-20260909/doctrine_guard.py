@@ -213,6 +213,119 @@ def check_alternatives():
     return ok, str(pool_v2) if pool_v2.exists() else "sourcing_pool_v2 부재"
 
 
+def check_size_enrichment(rows):
+    """K — 실측 위조 스캔 + 확보율. 위조(provenance 없는 실측 라벨)는 FAIL, 저확보는 WARN."""
+    fabricated = []
+    covered = 0
+    for r in rows:
+        pid = str(_g(r, "product_id", "상품ID"))
+        size_txt = str(_g(r, "sizes") or "")
+        if isinstance(_g(r, "sizes"), list):
+            size_txt = ",".join(str(x) for x in _g(r, "sizes"))
+        if size_txt.strip():
+            covered += 1
+        label = str(_g(r, "sizeChart", "실측사이즈", default=""))
+        if "실측" in label and label.strip() not in ("", "UNKNOWN") and \
+                not str(_g(r, "measurement_provenance", default="")).strip():
+            fabricated.append(pid)
+    return (not fabricated), fabricated[:8], covered
+
+
+def check_deliverable_path(rows):
+    """L — STAGING→READBACK→MASTER 경로의 증거: readback 아티팩트 존재 + 건수 일치."""
+    rb = BASE / "N1_CURRENT60_READBACK.json"
+    if not rb.exists():
+        return False, "readback 아티팩트 부재 — 완료 주장 불가 (EXECUTION_COMPLETION_FAILURE)"
+    try:
+        data = json.loads(rb.read_text(encoding="utf-8"))
+    except ValueError:
+        return False, "readback 파싱 실패"
+    n = len(data.get("rows", data.get("products", data if isinstance(data, list) else []))) or \
+        data.get("count", 0)
+    return n == len(rows), f"readback rows={n} vs catalog={len(rows)}"
+
+
+def check_pdf_evidence():
+    """M — 증거 PDF 존재 + 전수 + 기각 제품 섹션. 표본만 있는 PDF는 위반."""
+    pdf = BASE / "N1_CURRENT_COLLECTION_EVIDENCE_RECONSTRUCTION.pdf"
+    builder = BASE / "build_evidence_reconstruction_pdf.py"
+    exists = pdf.exists()
+    text = builder.read_text(encoding="utf-8", errors="ignore") if builder.exists() else ""
+    full = "전수" in text or "표본 금지" in text
+    rejected = ("기각" in text) or ("rejected" in text.lower()) or ("REJECTED" in text)
+    problems = []
+    if not exists:
+        problems.append("증거 PDF 부재")
+    if not full:
+        problems.append("전수 표기 근거 없음")
+    if not rejected:
+        problems.append("기각 제품 섹션 부재 (M 필수 항목)")
+    return (not problems), problems
+
+
+def check_telegram_delivery():
+    """N — 전송 확인 아티팩트. 로컬 PDF만으로는 완료가 아니다.
+    'telegram'이라는 단어가 든 임의 보고서가 아니라 전송 확인(delivered/sent) 레코드만 인정."""
+    for d in (BASE, BASE.parent / "hermes_bridge", BASE / "hermes_bridge"):
+        if not d.exists():
+            continue
+        for f in d.iterdir():
+            if not f.is_file():
+                continue
+            name = f.name.lower()
+            if "delivered" in name or ("sent" in name and "telegram" in name):
+                return True, f.name
+    return False, ("Telegram 전송 확인 레코드 부재 — PDF 생성·전송 요청만으로는 DONE 아님 "
+                   "(전송 확인은 HERMES가 브리지에 기록)")
+
+
+def check_authority(rows):
+    """O — 사업 콘텐츠는 HERMES 저자 입력이어야 한다(출처 필드). 생성기 금지는 C 검사가 담당."""
+    sourced = sum(1 for r in rows if str(_g(r, "why_source", "selection_authority",
+                                             "선정이유출처", default="")).strip())
+    return sourced == len(rows) and bool(rows), f"HERMES_MD 출처 표기 {sourced}/{len(rows)}"
+
+
+def check_no_filler(rows, qualified_n):
+    """P/Q — 수치 60을 미자격 상품으로 채운 상태는 폴백·필러 위반."""
+    filled = len(rows) >= 60 and qualified_n < len(rows)
+    return (not filled), f"rows={len(rows)} 게이트 QUALIFIED={qualified_n}"
+
+
+def check_customer_truth(rows, qualified_n):
+    """R — 미자격 상품이 라이브 카탈로그(고객 서빙)에 존재하면 위반이다."""
+    serving_unqualified = len(rows) - qualified_n
+    return serving_unqualified == 0, f"서빙 중 미자격 {serving_unqualified}품"
+
+
+def check_replacement_context(rows):
+    """S — 페어 참조 무결성(고아 0) + 비페어 표기."""
+    pairs_file = BASE / "pairing_results_dropsiph.json"
+    if not pairs_file.exists():
+        return True, "페어 결과 파일 부재 — 교체 시 S 검사 필수", 0
+    try:
+        prs = json.loads(pairs_file.read_text(encoding="utf-8"))
+    except ValueError:
+        return False, "페어 결과 파싱 실패", 0
+    ids = {str(_g(r, "product_id", "상품ID")) for r in rows}
+    orphans = [p.get("pair_id") for p in prs.get("pairs", [])
+               if str(p.get("top_product_id")) not in ids or str(p.get("bottom_product_id")) not in ids]
+    return (not orphans), f"페어 고아 {len(orphans)}건", len(orphans)
+
+
+def check_automation(rows):
+    """T — 채택 채널이 저자동화(MANUAL 의존)면 자동화 우선 위반이다(대체 풀이 있었다면 더욱)."""
+    import api_operability
+    channels = {str(_g(r, "qualification", default={}).get("channel") or _g(r, "공급채널") or "UNKNOWN")
+                for r in rows}
+    low_auto = []
+    for ch in channels:
+        op = api_operability.operability_for(ch)
+        if op.get("automation_level") in ("NONE", "LOW", "MEDIUM"):
+            low_auto.append(f"{ch}({op.get('automation_level')}/{op.get('manual_steps_required')})")
+    return (not low_auto), low_auto
+
+
 def check_scorecard():
     sc = BASE / "N1_SUPPLIER_API_SCORECARD.json"
     if not sc.exists():
@@ -262,6 +375,35 @@ def main():
     ok, incomplete = check_purchase_ready(rows)
     add("J", "PURCHASE READY — 옵션·사이즈·상세 완전성", ok,
         f"미완 {len(incomplete)}건={incomplete}")
+    ok, fabricated, size_cov = check_size_enrichment(rows)
+    add("K", "SIZE ENRICHMENT — 실측 위조 금지", ok,
+        f"provenance 없는 실측 라벨={fabricated}", warn_only=not ok and not fabricated)
+    add("K", "SIZE ENRICHMENT — 데이터 확보율", size_cov == len(rows),
+        f"사이즈 보유 {size_cov}/{len(rows)} — 제K조 확보 의무", warn_only=True)
+    ok, detail = check_deliverable_path(rows)
+    add("L", "SHEET/MASTER DELIVERABLE — readback 증거", ok, detail)
+    ok, problems = check_pdf_evidence()
+    add("M", "PDF EVIDENCE — 전수+기각 섹션", ok, f"문제={problems}")
+    ok, tg = check_telegram_delivery()
+    add("N", "TELEGRAM DELIVERY — 전송 확인", ok, tg,
+        warn_only=not ok)
+    ok, o_detail = check_authority(rows)
+    add("O", "HERMES AUTHORITY — 사업 콘텐츠 출처", ok, o_detail)
+    qualified_n = 0
+    try:
+        verdicts = gate_verdicts_from_files()
+        qualified_n = sum(1 for v in verdicts.values() if v == "QUALIFIED")
+    except Exception:
+        pass
+    ok, pq = check_no_filler(rows, qualified_n)
+    add("P/Q", "NO SILENT FALLBACK / NO FILLER — 자격 수 < 구조 수", ok, pq)
+    ok, r_detail = check_customer_truth(rows, qualified_n)
+    add("R", "CUSTOMER-FACING TRUTH — 미자격 서빙", ok, r_detail)
+    ok, s_detail, _n_orphan = check_replacement_context(rows)
+    add("S", "REPLACEMENT CONTEXT — 페어 무결성", ok, s_detail,
+        warn_only=not ok)
+    ok, t_detail = check_automation(rows)
+    add("T", "AUTOMATION OVER MANUAL — 채택 채널 자동화 수준", ok, t_detail)
 
     verdict = "FAIL" if any(c["verdict"] == "FAIL" for c in checks) else \
         "REVIEW" if any(c["verdict"] == "WARN" for c in checks) else "PASS"

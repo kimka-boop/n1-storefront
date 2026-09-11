@@ -6,7 +6,12 @@
   "D/F 자격=게이트 판정 일치 (저자 TRUE·플랫폼 추론 금지) — [\"무판정 TRUE 주장=['PRD-N1-01', 'PRD-N1-02', 'PRD-N1-03', 'PRD-N1-04', 'PRD-N1-05', 'PRD-N1-06', 'PRD-N1-07', 'PRD-N1-08']\", '게이트 QUALIFIED=0/60', \"채널분포={'DOMEMAE_DROPSHIP': 60}\"]",
   "G WHY THIS PRODUCT — 고유 사유 — [\"결손/단편=['PRD-N1-01', 'PRD-N1-02', 'PRD-N1-03', 'PRD-N1-04', 'PRD-N1-05', 'PRD-N1-06', 'PRD-N1-07', 'PRD-N1-08']\", '중복={}', '템플릿 마커=[]']",
   "H COMMERCIAL MERIT — 가격 캐논·마진 플로어 — [\"캐논 위반=['PRD-N1-01(retail 128600≠캐논 12900)', 'PRD-N1-02(retail 104500≠캐논 10500)', 'PRD-N1-03(retail 96900≠캐논 9700)', 'PRD-N1-04(retail 117000≠캐논 11700)', 'PRD-N1-05(retail 115900≠캐논 11600)', 'PRD-N1-06\", '마진<30.0%=[]']",
-  "J PURCHASE READY — 옵션·사이즈·상세 완전성 — [\"미완 10건=['PRD-N1-01[색상][사이즈]', 'PRD-N1-02[색상][사이즈]', 'PRD-N1-03[색상][사이즈]', 'PRD-N1-04[색상][사이즈]', 'PRD-N1-05[색상][사이즈]', 'PRD-N1-06[사이즈]', 'PRD-N1-07[색상][사이즈]', 'PRD-N1-08[색상][사이즈]', 'PRD-N1-09[색상][사이즈]'\"]"
+  "J PURCHASE READY — 옵션·사이즈·상세 완전성 — [\"미완 10건=['PRD-N1-01[색상][사이즈]', 'PRD-N1-02[색상][사이즈]', 'PRD-N1-03[색상][사이즈]', 'PRD-N1-04[색상][사이즈]', 'PRD-N1-05[색상][사이즈]', 'PRD-N1-06[사이즈]', 'PRD-N1-07[색상][사이즈]', 'PRD-N1-08[색상][사이즈]', 'PRD-N1-09[색상][사이즈]'\"]",
+  "M PDF EVIDENCE — 전수+기각 섹션 — [\"문제=['기각 제품 섹션 부재 (M 필수 항목)']\"]",
+  "O HERMES AUTHORITY — 사업 콘텐츠 출처 — ['HERMES_MD 출처 표기 0/60']",
+  "P/Q NO SILENT FALLBACK / NO FILLER — 자격 수 < 구조 수 — ['rows=60 게이트 QUALIFIED=0']",
+  "R CUSTOMER-FACING TRUTH — 미자격 서빙 — ['서빙 중 미자격 60품']",
+  "T AUTOMATION OVER MANUAL — 채택 채널 자동화 수준 — [\"['DOMEMAE_DROPSHIP(NONE/UNKNOWN)']\"]"
  ],
  "checks": [
   {
@@ -102,6 +107,86 @@
    "verdict": "FAIL",
    "details": [
     "미완 10건=['PRD-N1-01[색상][사이즈]', 'PRD-N1-02[색상][사이즈]', 'PRD-N1-03[색상][사이즈]', 'PRD-N1-04[색상][사이즈]', 'PRD-N1-05[색상][사이즈]', 'PRD-N1-06[사이즈]', 'PRD-N1-07[색상][사이즈]', 'PRD-N1-08[색상][사이즈]', 'PRD-N1-09[색상][사이즈]'"
+   ]
+  },
+  {
+   "id": "K",
+   "name": "SIZE ENRICHMENT — 실측 위조 금지",
+   "verdict": "PASS",
+   "details": [
+    "provenance 없는 실측 라벨=[]"
+   ]
+  },
+  {
+   "id": "K",
+   "name": "SIZE ENRICHMENT — 데이터 확보율",
+   "verdict": "WARN",
+   "details": [
+    "사이즈 보유 0/60 — 제K조 확보 의무"
+   ]
+  },
+  {
+   "id": "L",
+   "name": "SHEET/MASTER DELIVERABLE — readback 증거",
+   "verdict": "PASS",
+   "details": [
+    "readback rows=60 vs catalog=60"
+   ]
+  },
+  {
+   "id": "M",
+   "name": "PDF EVIDENCE — 전수+기각 섹션",
+   "verdict": "FAIL",
+   "details": [
+    "문제=['기각 제품 섹션 부재 (M 필수 항목)']"
+   ]
+  },
+  {
+   "id": "N",
+   "name": "TELEGRAM DELIVERY — 전송 확인",
+   "verdict": "WARN",
+   "details": [
+    "Telegram 전송 확인 레코드 부재 — PDF 생성·전송 요청만으로는 DONE 아님 (전송 확인은 HERMES가 브리지에 기록)"
+   ]
+  },
+  {
+   "id": "O",
+   "name": "HERMES AUTHORITY — 사업 콘텐츠 출처",
+   "verdict": "FAIL",
+   "details": [
+    "HERMES_MD 출처 표기 0/60"
+   ]
+  },
+  {
+   "id": "P/Q",
+   "name": "NO SILENT FALLBACK / NO FILLER — 자격 수 < 구조 수",
+   "verdict": "FAIL",
+   "details": [
+    "rows=60 게이트 QUALIFIED=0"
+   ]
+  },
+  {
+   "id": "R",
+   "name": "CUSTOMER-FACING TRUTH — 미자격 서빙",
+   "verdict": "FAIL",
+   "details": [
+    "서빙 중 미자격 60품"
+   ]
+  },
+  {
+   "id": "S",
+   "name": "REPLACEMENT CONTEXT — 페어 무결성",
+   "verdict": "PASS",
+   "details": [
+    "페어 고아 0건"
+   ]
+  },
+  {
+   "id": "T",
+   "name": "AUTOMATION OVER MANUAL — 채택 채널 자동화 수준",
+   "verdict": "FAIL",
+   "details": [
+    "['DOMEMAE_DROPSHIP(NONE/UNKNOWN)']"
    ]
   }
  ]

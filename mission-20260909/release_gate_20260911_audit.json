@@ -11,7 +11,12 @@
   "DOCTRINE FAIL — D/F 자격=게이트 판정 일치 (저자 TRUE·플랫폼 추론 금지) — [\"무판정 TRUE 주장=['PRD-N1-01', 'PRD-N1-02', 'PRD-N1-03', 'PRD-N1-04', 'PRD-N1-05', 'PRD-N1-06', 'PRD-N1-07', 'PRD-N1-08']\", '게이트 QUALIFIED=0/60', \"채널분포={'DOMEMAE_DROPSHIP': 60}\"]",
   "DOCTRINE FAIL — G WHY THIS PRODUCT — 고유 사유 — [\"결손/단편=['PRD-N1-01', 'PRD-N1-02', 'PRD-N1-03', 'PRD-N1-04', 'PRD-N1-05', 'PRD-N1-06', 'PRD-N1-07', 'PRD-N1-08']\", '중복={}', '템플릿 마커=[]']",
   "DOCTRINE FAIL — H COMMERCIAL MERIT — 가격 캐논·마진 플로어 — [\"캐논 위반=['PRD-N1-01(retail 128600≠캐논 12900)', 'PRD-N1-02(retail 104500≠캐논 10500)', 'PRD-N1-03(retail 96900≠캐논 9700)', 'PRD-N1-04(retail 117000≠캐논 11700)', 'PRD-N1-05(retail 115900≠캐논 11600)', 'PRD-N1-06\", '마진<30.0%=[]']",
-  "DOCTRINE FAIL — J PURCHASE READY — 옵션·사이즈·상세 완전성 — [\"미완 10건=['PRD-N1-01[색상][사이즈]', 'PRD-N1-02[색상][사이즈]', 'PRD-N1-03[색상][사이즈]', 'PRD-N1-04[색상][사이즈]', 'PRD-N1-05[색상][사이즈]', 'PRD-N1-06[사이즈]', 'PRD-N1-07[색상][사이즈]', 'PRD-N1-08[색상][사이즈]', 'PRD-N1-09[색상][사이즈]'\"]"
+  "DOCTRINE FAIL — J PURCHASE READY — 옵션·사이즈·상세 완전성 — [\"미완 10건=['PRD-N1-01[색상][사이즈]', 'PRD-N1-02[색상][사이즈]', 'PRD-N1-03[색상][사이즈]', 'PRD-N1-04[색상][사이즈]', 'PRD-N1-05[색상][사이즈]', 'PRD-N1-06[사이즈]', 'PRD-N1-07[색상][사이즈]', 'PRD-N1-08[색상][사이즈]', 'PRD-N1-09[색상][사이즈]'\"]",
+  "DOCTRINE FAIL — M PDF EVIDENCE — 전수+기각 섹션 — [\"문제=['기각 제품 섹션 부재 (M 필수 항목)']\"]",
+  "DOCTRINE FAIL — O HERMES AUTHORITY — 사업 콘텐츠 출처 — ['HERMES_MD 출처 표기 0/60']",
+  "DOCTRINE FAIL — P/Q NO SILENT FALLBACK / NO FILLER — 자격 수 < 구조 수 — ['rows=60 게이트 QUALIFIED=0']",
+  "DOCTRINE FAIL — R CUSTOMER-FACING TRUTH — 미자격 서빙 — ['서빙 중 미자격 60품']",
+  "DOCTRINE FAIL — T AUTOMATION OVER MANUAL — 채택 채널 자동화 수준 — [\"['DOMEMAE_DROPSHIP(NONE/UNKNOWN)']\"]"
  ],
  "warnings": [],
  "pair_count_note": "추천 코디 17쌍 — 파생값, 정보 제공용. 페어 수는 HOLD 사유가 아니다 (§0·§28).",
