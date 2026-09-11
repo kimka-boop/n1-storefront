@@ -9,13 +9,20 @@
  */
 import { queueBridgeTransactional, type EmailSendResult } from "@/lib/emailProvider";
 import { getOrdersSheet, type OrderRecord } from "@/lib/sheets";
-import { PDP_SHIPPING_COPY } from "@/lib/businessRules";
+import { PDP_SHIPPING_COPY, bankTransferConfig, formatDueLabel } from "@/lib/businessRules";
 import type { GoogleSpreadsheet } from "google-spreadsheet";
 
-export type OrderEmailKind = "order_confirmation" | "shipment_started" | "cancellation" | "refund_completed";
+export type OrderEmailKind =
+  | "order_confirmation" // §12 이메일 #1 — [N°1 주문접수]
+  | "payment_confirmed"  // §12 이메일 #2 — [N°1 결제완료] (§19 독립 마커)
+  | "shipment_started"
+  | "cancellation"
+  | "refund_completed";
 
 const MARKER_COLUMNS: Record<OrderEmailKind, [string, string]> = {
   order_confirmation: ["주문확인이메일발송시각", "주문확인이메일상태"],
+  // §19 — 서로 다른 라이프사이클 이메일은 마커가 절대 서로를 억제하지 않는다
+  payment_confirmed: ["결제확인이메일발송시각", "결제확인이메일상태"],
   shipment_started: ["배송이메일발송시각", "배송이메일상태"],
   cancellation: ["취소이메일발송시각", "취소이메일상태"],
   refund_completed: ["환불이메일발송시각", "환불이메일상태"],
@@ -30,6 +37,10 @@ interface OrderEmailData {
   total: number;
   paymentMethod: string;
   recipient: string;
+  orderedAt?: string;   // §2 주문일시
+  dueLabel?: string;    // §2 입금기한 (무통장)
+  deposit?: { bank: string; account: string; holder: string }; // §2 입금계좌
+  confirmedAt?: string; // §13 결제확인일시 (이메일 #2)
   carrier?: string;
   trackingNo?: string;
   shippedAt?: string;
@@ -46,20 +57,63 @@ export function renderOrderEmail(kind: OrderEmailKind, d: OrderEmailData): { sub
   const money = `상품금액 ${fmtWon(d.subtotal)} / 배송비 ${d.shippingFee ? fmtWon(d.shippingFee) : "무료"} / 합계 ${fmtWon(d.total)}`;
   switch (kind) {
     case "order_confirmation":
+      // §2 — 첫 고객 메일. 수신함 첫 표기가 "N°1 주문접수"임이 분명해야 한다.
+      // 오너 확인 전 '결제 완료' 문구 절대 금지.
       return {
-        subject: `[N°1] 주문이 접수되었습니다 (${d.orderId})`,
+        subject: `[N°1 주문접수] 주문이 정상적으로 접수되었습니다 · ${d.orderId}`,
         text: [
-          head,
+          `안녕하세요, ${d.recipient || "고객"}님.`,
+          `주문이 정상적으로 접수되었습니다. (주문번호 ${d.orderId})`,
+          "",
+          `· 주문일시: ${d.orderedAt ? d.orderedAt.slice(0, 16).replace("T", " ") : "-"}`,
           "",
           "· 주문 상품",
           lines,
           "",
-          `· 결제 정보: ${money} (${d.paymentMethod})`,
-          `· 배송지: ${d.recipient}`,
+          `· 상품금액: ${fmtWon(d.subtotal)}`,
+          `· 배송비: ${d.shippingFee ? fmtWon(d.shippingFee) : "무료"}`,
+          `· 총 입금금액: ${fmtWon(d.total)}`,
+          `· 결제수단: ${d.paymentMethod}`,
+          `· 현재 상태: ${d.paymentMethod === "무통장입금" ? "입금 대기" : "결제 대기"}`,
+          ...(d.deposit && d.paymentMethod === "무통장입금"
+            ? [
+                "",
+                "· 입금계좌",
+                `  은행: ${d.deposit.bank}`,
+                `  계좌번호: ${d.deposit.account}`,
+                `  예금주: ${d.deposit.holder}`,
+                ...(d.dueLabel ? [`  입금기한: ${d.dueLabel}까지`] : []),
+              ]
+            : []),
+          "",
+          "입금 확인 후 결제가 완료되며 배송 준비가 시작됩니다.",
           "",
           PDP_SHIPPING_COPY[0],
           "",
-          "입금 확인 후 출고가 진행됩니다. 문의는 스토어 우측 하단 '문의하기'로 연결해 주세요.",
+          "— N°1",
+        ].join("\n"),
+      };
+    case "payment_confirmed":
+      // §12·§13 — 두 번째 고객 메일. 수신함 첫 표기 "N°1 결제완료"로 #1과 명확히 구분.
+      return {
+        subject: `[N°1 결제완료] 결제가 확인되었습니다 · ${d.orderId}`,
+        text: [
+          `안녕하세요, ${d.recipient || "고객"}님.`,
+          "결제가 확인되었습니다.",
+          "",
+          `· 주문번호: ${d.orderId}`,
+          `· 결제확인일시: ${d.confirmedAt ? d.confirmedAt.slice(0, 16).replace("T", " ") : "-"}`,
+          "",
+          "· 주문 상품",
+          lines,
+          "",
+          `· 총 결제금액: ${fmtWon(d.total)}`,
+          `· 결제수단: ${d.paymentMethod}`,
+          "· 결제상태: 완료",
+          "",
+          "입금이 확인되어 결제가 완료되었습니다.",
+          "이제 상품 배송 준비를 시작합니다.",
+          "배송이 시작되면 운송장 정보와 함께 다시 안내드리겠습니다.",
           "",
           "— N°1",
         ].join("\n"),
@@ -178,6 +232,10 @@ async function dispatchOrderEmailInner(
     total,
     paymentMethod: order.paymentMethod === "bank_transfer" ? "무통장입금" : order.paymentMethod,
     recipient: order.customerName,
+    orderedAt: String(order.raw?.["주문일시"] || "") || undefined,
+    dueLabel: formatDueLabel(String(order.raw?.["입금기한"] || "")) || undefined,
+    deposit: bankTransferConfig(),
+    confirmedAt: String(order.raw?.["결제확정시각"] || "") || undefined,
     carrier: extra.carrier,
     trackingNo: extra.trackingNo,
     shippedAt: extra.shippedAt,
@@ -212,4 +270,77 @@ async function dispatchOrderEmailInner(
 function resolveSend(): { mode: "bridge" | "none" } {
   const configured = (process.env.N1_EMAIL_PROVIDER || "").trim().toLowerCase();
   return configured === "bridge" ? { mode: "bridge" } : { mode: "none" };
+}
+
+/* ── §24 EMAIL_DELIVERY_RETRY — 발송 실패 마커 재시도 스윕 ──
+   결제 진실(PAID 등)은 절대 바꾸지 않고, FAILED:* 마커만 정해진 지연 후 재시도한다.
+   멱등 유지: 마커를 지우고 dispatchOrderEmail이 다시 판정·기록한다 (성공은 여전히 정확히 1회). */
+export async function retryFailedOrderEmails(
+  doc: GoogleSpreadsheet,
+  opts: { minAgeMinutes?: number } = {},
+): Promise<{ retried: number; resent: number }> {
+  const minAgeMs = Math.max(1, opts.minAgeMinutes ?? 10) * 60 * 1000;
+  const sheet = await getOrdersSheet(doc);
+  if (!sheet) return { retried: 0, resent: 0 };
+  await sheet.loadHeaderRow();
+  const rows = await sheet.getRows();
+  let retried = 0;
+  let resent = 0;
+  const now = Date.now();
+  for (const r of rows) {
+    for (const [tsCol, statusCol] of Object.values(MARKER_COLUMNS)) {
+      const status = String(r.get(statusCol) || "");
+      if (!status.startsWith("FAILED:")) continue;
+      const ts = String(r.get(tsCol) || "");
+      const age = ts ? now - new Date(ts).getTime() : Number.POSITIVE_INFINITY;
+      if (Number.isFinite(age) && age < minAgeMs) continue;
+      // 마커 해제 → 정규 dispatch 경로로 재발송 시도 (in-flight lock이 이중 재시도를 막는다)
+      r.set(tsCol, "");
+      r.set(statusCol, `RETRY:${status.slice(7)}`);
+      await r.save();
+      retried += 1;
+      const record = buildRecordFromRow(r, sheet.headerValues);
+      const kind = kindForMarkerColumns(tsCol, statusCol);
+      if (!kind || !record) continue;
+      const res = await dispatchOrderEmail(doc, record, kind);
+      if (res.sent) resent += 1;
+    }
+  }
+  return { retried, resent };
+}
+
+function kindForMarkerColumns(tsCol: string, statusCol: string): OrderEmailKind | null {
+  for (const [kind, [t, s]] of Object.entries(MARKER_COLUMNS) as [OrderEmailKind, [string, string]][]) {
+    if (t === tsCol && s === statusCol) return kind;
+  }
+  return null;
+}
+
+function buildRecordFromRow(
+  r: { get: (k: string) => unknown },
+  headers: string[],
+): OrderRecord | null {
+  const orderId = String(r.get("주문번호") || "");
+  if (!orderId) return null;
+  const raw: Record<string, string> = {};
+  for (const h of headers) raw[h] = String(r.get(h) ?? "");
+  return {
+    orderId,
+    orderTime: raw["주문일시"] || "",
+    paymentMethod: raw["결제수단"] || "",
+    paymentStatus: raw["결제상태"] || "",
+    depositor: raw["입금자명"] || "",
+    customerName: raw["고객명"] || "",
+    customerPhone: raw["연락처"] || "",
+    customerAddress: raw["배송지"] || "",
+    customerId: raw["고객ID"] || "",
+    itemsJson: raw["주문항목"] || "[]",
+    total: Number(String(raw["총결제금액"] || "0").replace(/[^\d]/g, "")) || 0,
+    shipType: raw["배송유형"] || "",
+    shipStatus: raw["배송상태"] || "",
+    carrier: raw["택배사"] || "",
+    trackingNo: raw["송장번호"] || "",
+    csMemo: raw["CS메모"] || "",
+    raw,
+  };
 }

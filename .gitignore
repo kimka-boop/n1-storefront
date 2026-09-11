@@ -22,3 +22,6 @@ node_modules/
 __pycache__/
 .next/
 *.log
+mission-20260909/_qa_env.local
+mission-20260909/_tg_updates.json
+mission-20260909/probe_*.html

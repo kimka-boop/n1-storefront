@@ -11,15 +11,38 @@
  *  - 콜백 처리기는 허용된 callback_data 접두사만 해석하고, 나머지는 조용히 무시한다.
  *    (Telegram 인바운드가 주문 상태를 함부로 바꾸지 않는다 — §53 검증 원칙)
  */
-import { getTelegramUpdates, sendTelegramMessage } from "@/lib/telegram";
+import { getTelegramUpdates, sendTelegramMessage, sendMessageWithKeyboard, answerCallbackQuery } from "@/lib/telegram";
 import { applyReturnTransition, stateFromLabel, RETURN_STATE_LABEL, type ReturnLifecycleState } from "@/lib/returnLifecycle";
 
 const APPROVAL_PREFIX = "n1ret";
+const PAYMENT_PREFIX = "n1pay"; // Owner Bank Transfer Flow §7 — 결제 승인 결정론 매핑
 
 export type OpsDecision = "approve" | "reject" | "check";
 
 export function approvalCallbackData(requestId: string, decision: OpsDecision): string {
   return `${APPROVAL_PREFIX}:${decision}:${requestId}`;
+}
+
+export function paymentCallbackData(reviewId: string, decision: "approve" | "reject"): string {
+  return `${PAYMENT_PREFIX}:${decision}:${reviewId}`;
+}
+
+/** §7 — 콜백 → (심사ID, 결정) 결정론 복원. "최근 주문/최근 메시지" 휴리스틱 금지. */
+export function parsePaymentCallback(data: string): { decision: "approve" | "reject"; reviewId: string } | null {
+  const parts = (data || "").split(":");
+  if (parts.length !== 3 || parts[0] !== PAYMENT_PREFIX) return null;
+  const decision = parts[1];
+  if (decision !== "approve" && decision !== "reject") return null;
+  const reviewId = parts[2].trim();
+  if (!reviewId.startsWith("PAY-")) return null;
+  return { decision, reviewId };
+}
+
+/** §8 — 오너 승인 채팅 검증: 승인 계열 콜백/답장은 구성된 채팅에서만 수용한다. */
+export function isAuthorizedOpsChat(chatId: number | string | undefined | null): boolean {
+  const configured = String(process.env.N1_PAYMENT_CHAT_ID || "").trim();
+  if (!configured || chatId === undefined || chatId === null) return false;
+  return String(chatId) === configured;
 }
 
 export function parseApprovalCallback(data: string): { decision: OpsDecision; requestId: string } | null {
@@ -104,7 +127,34 @@ export async function sendReturnApprovalRequest(input: ApprovalRequestInput): Pr
   return sendApprovalCard(token, chatId, renderApprovalCard(input), input.requestId);
 }
 
-// ── callback_query 폴링 처리기 — ops 런타임(N1_SHIPPING_WATCHER_ENABLED)과 함께 구동 ──
+/* ── Owner Bank Transfer Flow (2026-09-11) — 결제 승인 카드 §5·§7 ──
+   [승인]/[미승인] 인라인 버튼. 발송 성공 시 message_id 반환 → Payment_Reviews에
+   telegram_message_id로 바인딩한다 (답장 매핑 앵커 §9). 전송은 lib/telegram의
+   호스트 고정 가드(sendMessageWithKeyboard)를 경유한다. */
+export async function sendPaymentApprovalCard(
+  text: string,
+  reviewId: string,
+): Promise<{ ok: boolean; messageId?: number }> {
+  const token = process.env.N1_PAYMENT_BOT_TOKEN || "";
+  const chatId = process.env.N1_PAYMENT_CHAT_ID || "";
+  if (!token || !chatId) return { ok: false };
+  return sendMessageWithKeyboard(token, chatId, text, [
+    [
+      { text: "[승인]", callback_data: paymentCallbackData(reviewId, "approve") },
+      { text: "[미승인]", callback_data: paymentCallbackData(reviewId, "reject") },
+    ],
+  ]);
+}
+
+/** §9 — 자유 텍스트 답장 결정 (승인/미승인/O/X). 정확한 승인 카드 message_id에 대한 답장만. */
+export function decisionFromReplyText(text: string): "approve" | "reject" | null {
+  const t = (text || "").trim().replace(/\s+/g, "").toUpperCase();
+  if (t === "승인" || t === "O") return "approve";
+  if (t === "미승인" || t === "X") return "reject";
+  return null;
+}
+
+// ── callback_query/message 폴링 처리기 — ops 런타임(N1_SHIPPING_WATCHER_ENABLED)과 함께 구동 ──
 
 let opsPollStarted = false;
 let lastUpdateId = 0;
@@ -121,15 +171,7 @@ export function ensureOpsApprovalRuntime(openDoc: () => Promise<import("google-s
         for (const u of res.updates) {
           const uid = Number(u.update_id || 0);
           if (uid > lastUpdateId) lastUpdateId = uid;
-          const cb = u.callback_query;
-          if (!cb?.data) continue;
-          const parsed = parseApprovalCallback(cb.data);
-          if (!parsed) continue; // 미허용 콜백 — 조용히 무시 (검증 없는 변이 없음)
-          const verdict = await handleOwnerDecision(openDoc, parsed.requestId, parsed.decision);
-          if (cb.message?.message_id && chatOfToken(token)) {
-            // 승인 결과를 같은 카드 스레드에 기록 (결정론: callback이 온 메시지에 회신)
-            await sendTelegramMessage(token, chatOfToken(token) as string, verdict, cb.message.message_id);
-          }
+          await processOpsUpdate(openDoc, u);
         }
       }
     } catch {
@@ -139,6 +181,64 @@ export function ensureOpsApprovalRuntime(openDoc: () => Promise<import("google-s
   setInterval(poll, 5_000).unref?.();
   console.log("[telegramOps] 승인 콜백 폴링 구동 (5s)");
   return true;
+}
+
+/**
+ * 단일 Telegram update 처리 — 폴링 루프와 E2E 검증(§29)이 같은 경로를 쓴다.
+ * §8: 승인 계열 콜백/답장은 구성된 오너 채팅(N1_PAYMENT_CHAT_ID)에서만 수용.
+ * 미허용 접두사·타 채팅 콜백·매핑 없는 답장은 조용히 무시한다 (상태 변이 없음).
+ */
+export async function processOpsUpdate(
+  openDoc: () => Promise<import("google-spreadsheet").GoogleSpreadsheet>,
+  u: import("@/lib/telegram").TelegramUpdate,
+): Promise<void> {
+  const token = process.env.N1_PAYMENT_BOT_TOKEN || "";
+  const chatId = process.env.N1_PAYMENT_CHAT_ID || "";
+  if (!token || !chatId) return;
+
+  const cb = u.callback_query;
+  if (cb?.data) {
+    // §8 — 오너 채팅 검증 (버튼이 포워딩되면 chat이 달라진다 → 거부)
+    if (!isAuthorizedOpsChat(cb.message?.chat?.id)) {
+      console.warn("[telegramOps] 미승인 채팅 콜백 무시 (§8)");
+      return;
+    }
+
+    // ── 무통장입금 결제 승인 (n1pay) ──
+    const pay = parsePaymentCallback(cb.data);
+    if (pay) {
+      const { handlePaymentDecision } = await import("@/lib/paymentApproval");
+      const ack = await handlePaymentDecision(openDoc, pay.reviewId, pay.decision, { via: "callback" });
+      await answerCallbackQuery(token, cb.id, ack.replace(/\n+/g, " "));
+      if (cb.message?.message_id) {
+        await sendTelegramMessage(token, chatId, ack, cb.message.message_id);
+      }
+      return;
+    }
+
+    // ── 반품 승인 (n1ret — 기존 경로) ──
+    const parsed = parseApprovalCallback(cb.data);
+    if (!parsed) return; // 미허용 콜백 — 조용히 무시 (검증 없는 변이 없음)
+    const verdict = await handleOwnerDecision(openDoc, parsed.requestId, parsed.decision);
+    if (cb.message?.message_id) {
+      // 승인 결과를 같은 카드 스레드에 기록 (결정론: callback이 온 메시지에 회신)
+      await sendTelegramMessage(token, chatId, verdict, cb.message.message_id);
+    }
+    return;
+  }
+
+  // ── §9 자유 텍스트 답장: 정확한 승인 카드 message_id + 오너 채팅 + 결정 단어 ──
+  const msg = u.message;
+  if (!msg?.text || !msg.reply_to_message?.message_id) return;
+  if (!isAuthorizedOpsChat(msg.chat?.id)) return;
+  const decision = decisionFromReplyText(msg.text);
+  if (!decision) return;
+  const { resolveReviewByTelegramMessage } = await import("@/lib/paymentApproval");
+  const review = await resolveReviewByTelegramMessage(openDoc, msg.reply_to_message.message_id);
+  if (!review) return; // 매핑 없는 답장 — 무시 (§8)
+  const { handlePaymentDecision } = await import("@/lib/paymentApproval");
+  const ack = await handlePaymentDecision(openDoc, review, decision, { via: "reply", replyFromMessageId: msg.message_id });
+  await sendTelegramMessage(token, chatId, ack, msg.reply_to_message.message_id);
 }
 
 function chatOfToken(_token: string): string | null {

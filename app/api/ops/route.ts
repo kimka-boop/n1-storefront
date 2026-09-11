@@ -55,6 +55,23 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: true, result });
     }
 
+    if (action === "payment-review-decision") {
+      // Owner Bank Transfer Flow — HERMES 내부 심사 조작 레버 (§16 재심사·§17 구제 운용).
+      // 이중 게이트: ops 런타임 env + 대상 주문 TEST- 전용. 오너 Telegram 승인(§5·§10)을
+      // 대체하지 않는다 — TEST/E2E·운영 구제 전용 경로다.
+      const orderId = String(body?.order_id || "");
+      const bad = assertTestOrder(orderId);
+      if (bad) return NextResponse.json({ ok: false, error: bad }, { status: 400 });
+      const { handlePaymentDecision } = await import("@/lib/paymentApproval");
+      const decision = body?.decision === "reject" ? "reject" : "approve";
+      const reviewId = String(body?.review_id || "");
+      if (!reviewId.startsWith("PAY-")) {
+        return NextResponse.json({ ok: false, error: "review_id(PAY-) 필요" }, { status: 400 });
+      }
+      const ack = await handlePaymentDecision(openDoc, reviewId, decision, { via: "ops" });
+      return NextResponse.json({ ok: true, ack });
+    }
+
     if (action === "advance-test-shipping") {
       const orderId = String(body?.order_id || "");
       const bad = assertTestOrder(orderId);

@@ -33,6 +33,46 @@ export const COLLECTION_STRUCTURE = {
 /** 호환 별칭 — 기존 참조용. OUTFITS 개념은 폐기되었다(페어 수 아님, 목표치도 없음). */
 export const CATALOG_IDENTITY = { PIECES: COLLECTION_STRUCTURE.TOTAL_PIECES };
 
+// ── 무통장입금 정식 설정 (Owner Bank Transfer Flow §4·§23, 2026-09-11) ──
+// 단일 소스: 이 상수들 외에 어디에도(컴포넌트/JSX 포함) 계좌·기한을 두지 않는다.
+// 서버(env) 오버라이드만 허용 — 클라이언트는 /api/orders 응답 deposit_info(또는
+// /api/payment-channel)로 서버가 준 값만 표시한다. 계좌는 고객 입금 안내에 정당하게
+// 공개되는 정보다(관련 없는 뱅킹 자격증명은 프런트에 두지 않는다 — §23).
+export const BANK_TRANSFER_PAYMENT_WINDOW_HOURS = 24;
+
+export const BANK_TRANSFER_ACCOUNT = {
+  bank: "케이뱅크",
+  account: "100127890230",
+  holder: "김성빈",
+} as const;
+
+/** 서버 측 설정 판독 (env 오버라이드) — 클라이언트 번들은 상수 기본값만 본다 */
+export function bankTransferConfig(): {
+  bank: string; account: string; holder: string; windowHours: number;
+} {
+  const env = typeof process !== "undefined" ? process.env : undefined;
+  return {
+    bank: (env?.N1_BANK_NAME || BANK_TRANSFER_ACCOUNT.bank).trim(),
+    account: (env?.N1_BANK_ACCOUNT_NUMBER || BANK_TRANSFER_ACCOUNT.account).trim(),
+    holder: (env?.N1_BANK_ACCOUNT_HOLDER || BANK_TRANSFER_ACCOUNT.holder).trim(),
+    windowHours: Math.max(1, Number(env?.N1_BANK_TRANSFER_PAYMENT_WINDOW_HOURS || BANK_TRANSFER_PAYMENT_WINDOW_HOURS) || BANK_TRANSFER_PAYMENT_WINDOW_HOURS),
+  };
+}
+
+/** 주문 생성 시점의 입금기한 산출 — bank_transfer_due_at (§4) */
+export function bankTransferDueAt(placedAt: Date = new Date()): Date {
+  const { windowHours } = bankTransferConfig();
+  return new Date(placedAt.getTime() + windowHours * 60 * 60 * 1000);
+}
+
+/** 입금기한 고객 표기 — "YYYY.MM.DD HH:mm" (Telegram/이메일/팝업 공용) */
+export function formatDueLabel(v: Date | string): string {
+  const d = typeof v === "string" ? new Date(v) : v;
+  if (Number.isNaN(d.getTime())) return "";
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
 // ── 배송 안내 정직 카피 (§18 — 검증되지 않은 SLA·할증액 절대 표기 금지) ──
 export const PDP_SHIPPING_COPY = [
   "결제 또는 입금 확인 후 공급처 출고 일정에 따라 배송이 시작됩니다. 배송이 시작되면 운송장 정보와 함께 안내해 드립니다.",

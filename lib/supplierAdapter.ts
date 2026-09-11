@@ -169,7 +169,7 @@ export function getTestSupplierAdapter(): TestSupplierAdapter {
  */
 export function resolveSupplierAdapter(platform: string): SupplierOrderAdapter | null {
   const testInstance = (process.env.N1_PG_TEST_ONLY || "").trim().toLowerCase() === "true";
-  if (testInstance && (platform === "test_supplier" || platform === "도매꾹")) {
+  if (testInstance && (platform === "test_supplier" || platform === "도매꾹" || platform === "도매매 배송대행")) {
     return getTestSupplierAdapter();
   }
   return null; // 실공급사 어댑터 미연결 — MANUAL 경계로 처리된다 (§45)

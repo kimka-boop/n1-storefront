@@ -28,6 +28,8 @@ export type HermesEventType =
   | "PAYMENT_REQUEST_FAILED"
   | "PAYMENT_VERIFIED"
   | "PAYMENT_CONFIRMED"
+  | "BANK_TRANSFER_EXPIRED" // Owner Flow §17 — 무통장 기한 만료 (미지급)
+  | "PAYMENT_REVIEW_REJECTED" // Owner Flow §15 — 오너 미승인 (PAID 아님)
   | "PAYMENT_FAILED"
   | "PAYMENT_CANCELLED"
   // ── Master Acceptance §20–§47 — 주문 라이프사이클 확장 이벤트 ──

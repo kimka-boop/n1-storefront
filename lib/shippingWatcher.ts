@@ -98,7 +98,9 @@ function collectWatchRows(doc: GoogleSpreadsheet): Promise<WatchRow[]> {
           raw: {},
         },
         suppliers: Array.from(new Set(safeItems(row).map((i) => String(i.supplier || "")).filter(Boolean))),
-        paid: !/입금대기|결제대기/.test(cell(row, "결제상태")),
+        // §17 무결성 — paid는 allowlist(결제완료)로만 판정한다. 부정 매칭은 '입금기한만료'를
+        // paid로 오판해 미지급 주문에 발주하는 실측 결함을 냈다 (2026-09-11 E2E 발견).
+        paid: /결제완료/.test(cell(row, "결제상태")),
         hasSupplierOrderNo: Boolean(cell(row, "공급사주문번호")),
         shippedAt: cell(row, "출고시각"),
         inTransitAt: cell(row, "배송중시각"),
@@ -157,7 +159,26 @@ export async function runShippingWatcherCycle(
   }
   watcherCycleInFlight = true;
   try {
-    return await runShippingWatcherCycleInner(openDoc, opts);
+    // ── Owner Bank Transfer Flow (§17·§24) — 발주 스캔에 앞서 결제 수명 주기 정리.
+    //    기한 만료 스윕(입금기한만료)과 이메일 실패 재시도는 주 워처와 같은 직렬화 안에서.
+    let lifecycle: { expired?: number; reviewsExpired?: number; emailRetried?: number; emailResent?: number } = {};
+    try {
+      const doc = await openDoc();
+      const { expireOverdueBankTransfers } = await import("@/lib/paymentApproval");
+      const { retryFailedOrderEmails } = await import("@/lib/transactionalEmail");
+      const exp = await expireOverdueBankTransfers(openDoc, doc);
+      const retry = await retryFailedOrderEmails(doc);
+      lifecycle = { ...exp, emailRetried: retry.retried, emailResent: retry.resent };
+    } catch {
+      // 수명 주기 정리 실패가 발주/배송 스캔을 막지 않는다 — 다음 틱에 재시도
+    }
+    const cycle = await runShippingWatcherCycleInner(openDoc, opts);
+    if (lifecycle.expired || lifecycle.reviewsExpired || lifecycle.emailRetried) {
+      cycle.notes.push(
+        `bank-transfer lifecycle: expired=${lifecycle.expired ?? 0} reviewsExpired=${lifecycle.reviewsExpired ?? 0} emailRetry=${lifecycle.emailRetried ?? 0}/${lifecycle.emailResent ?? 0}`,
+      );
+    }
+    return cycle;
   } finally {
     watcherCycleInFlight = false;
   }

@@ -17,7 +17,6 @@ import { getDoc, getOrdersSheet } from "@/lib/sheets";
 import { withIdempotency } from "@/lib/idempotency";
 import { toCanonicalStatus } from "@/lib/orderState";
 import { confirmMemoAlreadyRequested } from "@/lib/orderView";
-import { sendTelegramMessage } from "@/lib/telegram";
 import { clientSafeFailure, logInternal } from "@/lib/errorSanitize";
 
 export const dynamic = "force-dynamic";
@@ -64,13 +63,16 @@ export async function POST(req: Request) {
       row.set("CS메모", prev ? `${prev}\n${entry}` : entry);
       await row.save();
 
-      // 봇2 알림
-      const r = await sendTelegramMessage(
-        process.env.N1_PAYMENT_BOT_TOKEN || "",
-        process.env.N1_PAYMENT_CHAT_ID || "",
-        `💰 입금 확인 요청\n주문번호: ${orderId}\n입금자: ${name || String(row.get("입금자명") || "-")}\n금액: ${String(row.get("총결제금액") || "-")}원\n→ 입금 대장 확인 후 결제상태를 갱신해주세요`,
-      );
-      if (!r.ok) console.warn("[orders/confirm] 봇2 알림 미발송");
+      // §16 — 고객 확인 요청 = (선택 가속장치) 심사 (재)개시: 미지급·기한 내·열린 심사 없음일 때
+      // 새 승인 카드 [승인]/[미승인] 발송. 정상 플로우(§21)는 고객 요청 없이도 오너 확인→승인으로 진행된다.
+      if (String(row.get("결제수단") || "") === "bank_transfer") {
+        try {
+          const { createPaymentReviewForOrder } = await import("@/lib/paymentApproval");
+          await createPaymentReviewForOrder(async () => doc, orderId);
+        } catch (e) {
+          console.warn("[orders/confirm] 승인 카드 발송 실패 (확인 요청 기록은 유지):", (e as Error).message);
+        }
+      }
       return { recorded: true };
     });
 

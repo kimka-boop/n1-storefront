@@ -12,6 +12,7 @@
 export const ORDER_STATUSES = [
   "DRAFT",
   "PAYMENT_PENDING",
+  "PAYMENT_EXPIRED", // 무통장입금 기한 만료 (Owner Flow §17) — 미지급 종착 아니라 구제 가능 상태
   "PAID",
   "PREPARING",
   "SHIPPED",
@@ -29,6 +30,7 @@ export type OrderStatus = (typeof ORDER_STATUSES)[number];
 const STATUS_LABELS: Record<OrderStatus, string> = {
   DRAFT: "임시 주문",
   PAYMENT_PENDING: "입금 대기",
+  PAYMENT_EXPIRED: "입금기한 만료",
   PAID: "결제 완료",
   PREPARING: "상품 준비 중",
   SHIPPED: "배송 중",
@@ -52,7 +54,9 @@ export function displayLabel(status: OrderStatus): string {
  */
 const ORDER_TRANSITIONS: Record<OrderStatus, readonly OrderStatus[]> = {
   DRAFT: ["PAYMENT_PENDING", "CANCELLED"],
-  PAYMENT_PENDING: ["PAID", "CANCEL_REQUESTED", "CANCELLED"],
+  PAYMENT_PENDING: ["PAID", "PAYMENT_EXPIRED", "CANCEL_REQUESTED", "CANCELLED"],
+  // §17 구제: 만료 구제는 명시적 HERMES 운영 조작(입금기한 재설정) 후에만 복귀한다
+  PAYMENT_EXPIRED: ["PAYMENT_PENDING", "CANCELLED"],
   PAID: ["PREPARING", "CANCEL_REQUESTED", "CANCELLED", "REFUND_PENDING"],
   PREPARING: ["SHIPPED", "CANCEL_REQUESTED", "CANCELLED", "REFUND_PENDING"],
   SHIPPED: ["DELIVERED", "RETURN_REQUESTED"],
@@ -114,6 +118,8 @@ export function toCanonicalStatus(pair: LegacyStatusPair): OrderStatus {
     return "REFUND_PENDING";
   }
   // 결제 완료 신호가 없는 구간 (V1: 입금대기/입금확인중/빈값)
+  // §17 — 입금기한 만료는 '대기'가 아니다 (스위퍼가 기록한 정식 상태)
+  if (pay.includes("기한") && pay.includes("만료")) return "PAYMENT_EXPIRED";
   if (
     !pay ||
     pay.includes("대기") ||

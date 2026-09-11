@@ -16,6 +16,53 @@ function buildApiUrl(token: string, method: string): URL | null {
   return url;
 }
 
+/** 인라인 키보드 전송 (Owner 승인 카드) — buildApiUrl 호스트 가드 경유 (§8·SSRF 방어) */
+export async function sendMessageWithKeyboard(
+  token: string,
+  chatId: string,
+  text: string,
+  keyboard: Array<Array<{ text: string; callback_data: string }>>,
+): Promise<{ ok: boolean; messageId?: number }> {
+  const url = buildApiUrl(token, "sendMessage");
+  if (!url) return { ok: false };
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text,
+        link_preview_options: { is_disabled: true },
+        reply_markup: { inline_keyboard: keyboard },
+      }),
+    });
+    if (!res.ok) return { ok: false };
+    const data = await res.json().catch(() => null);
+    const messageId = data?.result?.message_id;
+    return typeof messageId === "number" ? { ok: true, messageId } : { ok: true };
+  } catch {
+    return { ok: false };
+  }
+}
+
+/** callback_query 즉시 응답(스피너 해제) — best effort */
+export async function answerCallbackQuery(
+  token: string,
+  callbackQueryId: string | number | undefined,
+  text: string,
+): Promise<void> {
+  if (callbackQueryId === undefined) return;
+  const url = buildApiUrl(token, "answerCallbackQuery");
+  if (!url) return;
+  try {
+    await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ callback_query_id: String(callbackQueryId), text: text.slice(0, 190) }),
+    });
+  } catch {}
+}
+
 export interface TelegramSendResult {
   ok: boolean;
   messageId?: number;

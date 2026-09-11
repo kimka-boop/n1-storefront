@@ -34,7 +34,6 @@ interface CheckoutLine {
   raw_supplier_option?: { code: string; raw: string };
 }
 
-const DEPOSIT = { bank: "케이뱅크", account: "100127890230", holder: "김성빈" };
 const PENDING_ORDER_KEY = "n1_pending_order";
 // [Session C §7] 체크아웃 시도 단위 멱등키 — 더블 클릭/제출 실패 재시도에서 동일 키를 재사용하고,
 // 주문 생성 성공 시 폐기한다. 서버(lib/idempotency + Orders.멱등키 컬럼)가 최종 방어선.
@@ -79,6 +78,16 @@ const EMPTY_FORM: CheckoutForm = {
   name: "", phone: "", postal_code: "", address1: "", address2: "", delivery_memo: "", depositor: "", email: "",
 };
 
+interface DepositInfo {
+  bank: string;
+  account: string;
+  holder: string;
+  amount?: number;
+  depositor?: string;
+  due_at?: string;
+  due_label?: string;
+}
+
 interface PendingOrder {
   items: CheckoutLine[];
   form: CheckoutForm;
@@ -87,6 +96,8 @@ interface PendingOrder {
   source: Source;
   status?: string;
   splitNotice?: string;
+  /** §23 — 서버(/api/orders deposit_info)가 내려준 계좌·기한. 컴포넌트 하드코딩 없음 */
+  deposit_info?: DepositInfo;
 }
 
 function won(n: number): string {
@@ -126,6 +137,10 @@ export default function CheckoutFlow({ stage }: { stage: "form" | "payment" | "p
   const [payMethod, setPayMethod] = useState("bank_transfer");
   const [reviewed, setReviewed] = useState(false); // ④ 최종 주문 검토 확인
   const [submitting, setSubmitting] = useState(false);
+  // §3 — 주문 생성 직후 즉시 뜨는 무통장입금 안내 모달 (에러 다이얼로그 아님)
+  const [justOrdered, setJustOrdered] = useState<null | { orderId: string; total: number; deposit: DepositInfo }>(null);
+  // §23 폴백 — 저장된 pending에 deposit_info 없는 과거 주문 재열람용 공개 계좌
+  const [channelInfo, setChannelInfo] = useState<DepositInfo | null>(null);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false); // [SESSION L] 복사 실패를 성공으로 덮지 않는다
@@ -169,6 +184,18 @@ export default function CheckoutFlow({ stage }: { stage: "form" | "payment" | "p
       setForm((f) => (f.email ? f : { ...f, email: authEmail }));
     }
   }, [stage, authToken, authEmail]);
+
+  // §23 — 무통장 재열람(pending에 deposit_info 없는 과거 주문)용 공개 계좌 채널
+  useEffect(() => {
+    if (stage !== "payment" || channelInfo) return;
+    const pending = loadPending();
+    if (pending?.deposit_info) return;
+    fetch("/api/payment-channel")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (d?.ok) setChannelInfo({ bank: d.bank, account: d.account, holder: d.holder }); })
+      .catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stage]);
 
   // 구조화 주소 폼 동기화 — pending 복원(legacy flat) 이후에도 우편번호 검색 컴포넌트가 값을 공유
   useEffect(() => {
@@ -261,7 +288,16 @@ export default function CheckoutFlow({ stage }: { stage: "form" | "payment" | "p
 
       localStorage.setItem(PENDING_ORDER_KEY, JSON.stringify(pending));
       window.dispatchEvent(new Event("n1_order_update"));
-      router.push("/checkout/payment");
+      // §3 — 주문 생성 즉시 고객 입금안내 모달 (에러 다이얼로그 아님, N°1 언어).
+      //      계좌·기한은 서버 응답 deposit_info만 사용한다 (§23).
+      const dep = data.deposit_info as DepositInfo | undefined;
+      if (dep) {
+        pending.deposit_info = dep;
+        localStorage.setItem(PENDING_ORDER_KEY, JSON.stringify(pending));
+        setJustOrdered({ orderId: data.order_id, total: pending.total, deposit: dep });
+      } else {
+        router.push("/checkout/payment");
+      }
     } catch {
       setError("서버 연결 실패 — 잠시 후 다시 시도해주세요");
     } finally {
@@ -301,7 +337,9 @@ export default function CheckoutFlow({ stage }: { stage: "form" | "payment" | "p
   // [SESSION L · TASK 29] 복사 결과를 실제로 확인한다 — 실패를 "✓ 복사됨"으로 위장 금지
   const copyAccount = async () => {
     try {
-      await navigator.clipboard.writeText(DEPOSIT.account);
+      const dep = loadPending()?.deposit_info ?? channelInfo;
+      if (!dep?.account) return;
+      await navigator.clipboard.writeText(dep.account);
       setCopied(true);
       setCopyFailed(false);
     } catch {
@@ -436,6 +474,58 @@ export default function CheckoutFlow({ stage }: { stage: "form" | "payment" | "p
             </>
           )}
         </div>
+
+        {/* ── §3 주문 생성 직후 무통장입금 안내 모달 — 에러 다이얼로그가 아닌 N°1 안내.
+              계좌·기한은 서버 응답 deposit_info만 사용한다 (§23 하드코딩 금지). ── */}
+        {justOrdered && (
+          <div className="bt-modal-overlay" role="dialog" aria-modal="true" aria-label="무통장입금 안내">
+            <div className="bt-modal">
+              <p className="bt-modal-kicker">Payment</p>
+              <h2 className="bt-modal-title">무통장입금 안내</h2>
+              <div className="deposit-box-lg">
+                <div className="deposit-row"><span>주문번호</span><b>{justOrdered.orderId}</b></div>
+                <div className="deposit-row highlight"><span>입금금액</span><b>{won(justOrdered.total)}</b></div>
+                <div className="deposit-row"><span>은행</span><b>{justOrdered.deposit.bank}</b></div>
+                <div className="deposit-row">
+                  <span>계좌번호</span>
+                  <b className="account-num">
+                    {justOrdered.deposit.account}
+                    <button
+                      className="copy-btn"
+                      onClick={async () => {
+                        try { await navigator.clipboard.writeText(justOrdered.deposit.account); setCopied(true); }
+                        catch { setCopyFailed(true); }
+                      }}
+                    >
+                      {copied ? "✓ 복사됨" : "복사"}
+                    </button>
+                  </b>
+                </div>
+                <div className="deposit-row"><span>예금주</span><b>{justOrdered.deposit.holder}</b></div>
+                {justOrdered.deposit.due_label ? (
+                  <div className="deposit-row"><span>입금기한</span><b>{justOrdered.deposit.due_label}까지</b></div>
+                ) : null}
+              </div>
+              <p className="bt-modal-note">
+                입금기한까지 입금해 주세요.<br />
+                입금 확인 후 결제가 완료되며 배송 준비가 시작됩니다.
+              </p>
+              <div className="bt-modal-actions">
+                <Link href="/orders" className="bt-modal-btn ghost">주문내역 확인</Link>
+                <button
+                  type="button"
+                  className="bt-modal-btn solid"
+                  onClick={() => {
+                    setJustOrdered(null);
+                    router.push("/checkout/pending");
+                  }}
+                >
+                  확인
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       </main>
     );
   }
@@ -443,6 +533,9 @@ export default function CheckoutFlow({ stage }: { stage: "form" | "payment" | "p
   // ══════════ 화면 2: 무통장입금 안내 ══════════
   if (stage === "payment") {
     const pending = lines.length ? null : loadPending();
+    // §23 — 계좌는 서버 권위 값(deposit_info 우선, 없으면 공개 채널 API)
+    const deposit: DepositInfo | null =
+      pending?.deposit_info ?? channelInfo ?? null;
     // [SESSION L · TASK 29] pending 주문 없는 직접 진입(저장 만료·타 기기)에서
     // ₩0 입금 화면(무의미한 상태)을 렌더하지 않는다 — 실제 상태를 안내한다.
     if (!lines.length && !pending) {
@@ -487,21 +580,33 @@ export default function CheckoutFlow({ stage }: { stage: "form" | "payment" | "p
             <span className="total-label">입금하실 금액</span><b className="total-val">{won(total)}</b>
           </div>
 
+          {/* §31 — 초기 상태 안내: '결제 성공' 아님. 입금 확인 후 결제 완료. */}
           <div className="deposit-emphasis">
-            ⚠️ 계좌이체 완료 후 아래 [입금 완료 및 확인 요청] 버튼을 눌러주세요.<br />
-            입금 계좌는 우측 하단 장바구니 아이콘의 <b>'결제 진행 현황'</b>에서도 언제든 다시 확인하실 수 있습니다.
+            주문이 접수되었습니다.<br />
+            아래 계좌로 입금기한까지 입금해 주세요.<br />
+            입금 확인 후 결제가 완료되며 배송 준비가 시작됩니다.
           </div>
 
           <div className="deposit-box-lg">
-            <div className="deposit-row"><span>은행</span><b>{DEPOSIT.bank}</b></div>
-            <div className="deposit-row">
-              <span>계좌번호</span>
-              <b className="account-num">
-                {DEPOSIT.account}
-                <button className="copy-btn" onClick={copyAccount}>{copied ? "✓ 복사됨" : copyFailed ? "복사 실패" : "복사"}</button>
-              </b>
-            </div>
-            <div className="deposit-row"><span>예금주</span><b>{DEPOSIT.holder}</b></div>
+            <div className="deposit-row"><span>주문번호</span><b>{pending?.order_id || "-"}</b></div>
+            {deposit ? (
+              <>
+                <div className="deposit-row"><span>은행</span><b>{deposit.bank}</b></div>
+                <div className="deposit-row">
+                  <span>계좌번호</span>
+                  <b className="account-num">
+                    {deposit.account}
+                    <button className="copy-btn" onClick={copyAccount}>{copied ? "✓ 복사됨" : copyFailed ? "복사 실패" : "복사"}</button>
+                  </b>
+                </div>
+                <div className="deposit-row"><span>예금주</span><b>{deposit.holder}</b></div>
+                {deposit.due_label ? (
+                  <div className="deposit-row"><span>입금기한</span><b>{deposit.due_label}까지</b></div>
+                ) : null}
+              </>
+            ) : (
+              <div className="deposit-row"><span>계좌</span><b>계좌 안내를 불러오는 중…</b></div>
+            )}
             <div className="deposit-row"><span>입금자명</span><b>{form.depositor || form.name || "-"}</b></div>
             <div className="deposit-row highlight"><span>입금 금액</span><b>{won(total)}</b></div>
           </div>
@@ -551,7 +656,13 @@ export default function CheckoutFlow({ stage }: { stage: "form" | "payment" | "p
         <div className="deposit-box-lg">
           <div className="deposit-row"><span>주문번호</span><b>{pending?.order_id || "-"}</b></div>
           <div className="deposit-row"><span>입금 금액</span><b>{won(pending?.total ?? finalTotal)}</b></div>
-          <div className="deposit-row"><span>입금 계좌</span><b>{DEPOSIT.bank} {DEPOSIT.account}</b></div>
+          <div className="deposit-row">
+            <span>입금 계좌</span>
+            <b>{(() => { const d = pending?.deposit_info ?? channelInfo; return d ? `${d.bank} ${d.account}` : "-"; })()}</b>
+          </div>
+          {pending?.deposit_info?.due_label ? (
+            <div className="deposit-row"><span>입금기한</span><b>{pending.deposit_info.due_label}까지</b></div>
+          ) : null}
         </div>
         <p className="buy-note">이 페이지를 닫아도 우측 하단 장바구니 아이콘의 '결제 진행 현황'에서 상태를 확인할 수 있습니다.</p>
         {/* [Session I] 주문 조회·반품/교환 진입 — 회원 주문내역 / 게스트 주문번호+연락처 조회 */}

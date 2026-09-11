@@ -1532,3 +1532,49 @@ footer { text-align: center; padding: 44px; color: var(--muted); font-size: var(
     top: 1px; right: 1px; min-width: 14px; height: 14px; line-height: 14px; font-size: 9px;
   }
 }
+
+/* ═══ OWNER BANK TRANSFER FLOW (2026-09-11) — §3 입금안내 모달 (append-only) ═══ */
+.bt-modal-overlay {
+  position: fixed; inset: 0; z-index: 1200;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+  background: rgba(36, 39, 34, 0.24);
+  animation: lqBackdropIn 320ms ease-out;
+}
+.bt-modal {
+  width: 100%; max-width: 400px;
+  background: #faf9f7;
+  border: 1px solid #deddd5;
+  padding: 30px 28px 26px;
+  box-shadow: 0 8px 30px rgba(10, 10, 10, 0.12);
+}
+.bt-modal-kicker {
+  font-size: 10.5px; letter-spacing: 0.28em; text-transform: uppercase;
+  color: #66685f; margin: 0 0 6px;
+}
+.bt-modal-title {
+  font-size: 20px; font-weight: 500; letter-spacing: 0.02em;
+  color: #111111; margin: 0 0 20px;
+}
+.bt-modal .deposit-box-lg { margin-bottom: 18px; }
+.bt-modal-note {
+  font-size: 13px; line-height: 1.75; color: #55534e; margin: 0 0 22px;
+}
+.bt-modal-actions {
+  display: flex; gap: 8px;
+}
+.bt-modal-btn {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  min-height: 46px; padding: 12px 0;
+  font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase;
+  cursor: pointer; text-decoration: none;
+}
+.bt-modal-btn.solid {
+  background: #111111; color: #faf9f7; border: 1px solid #111111;
+}
+.bt-modal-btn.ghost {
+  background: transparent; color: #242722; border: 1px solid #242722;
+}
+.bt-modal-btn.ghost:hover { background: rgba(36, 39, 34, 0.05); }
+@media (max-width: 640px) {
+  .bt-modal { padding: 24px 20px 20px; }
+}

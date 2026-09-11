@@ -181,6 +181,14 @@ export const ORDER_EXTRA_COLUMNS = [
   "공급사주문번호", "공급사발주시각", "출고시각", "배송중시각", "도착시각", "최종배송확인시각",
   "배송이메일발송시각", "배송이메일상태",
   "주문확인이메일발송시각", "주문확인이메일상태",
+  // ── Owner Bank Transfer Flow (2026-09-11 §4·§10·§19) ──
+  "입금기한",            // bank_transfer_due_at (ISO)
+  "결제확정시각",        // paid_at (ISO) — 승인 전까지 빈 값
+  "결제확정주체",        // payment_confirmed_by (OWNER_TELEGRAM / PG_WEBHOOK …)
+  "심사ID",              // payment_review_id — Payment_Reviews 행 참조 (§7 결정론 매핑)
+  "승인카드메시지ID",    // telegram_message_id (§7)
+  "결제확인이메일발송시각", // §19 — 이메일 #2 독립 마커 (#1 주문확인과 분리)
+  "결제확인이메일상태",
   "취소이메일발송시각", "취소이메일상태",
   "환불이메일발송시각", "환불이메일상태",
 ] as const;

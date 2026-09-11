@@ -50,25 +50,10 @@ import { sendTelegramMessage } from "@/lib/telegram";
 import { checkoutFinalStockCheck, decrementStagingStock, sheetOptionQty } from "@/lib/stockCheckout";
 import { gateFromStockCheck, gateFromSheetStock, GateLine } from "@/lib/stockGate";
 import { clientSafeRejection, clientSafeFailure, logInternal } from "@/lib/errorSanitize";
+import { bankTransferConfig, bankTransferDueAt, formatDueLabel } from "@/lib/businessRules";
+import { createPaymentReviewForOrder } from "@/lib/paymentApproval";
 
 export const dynamic = "force-dynamic";
-
-const DEPOSIT_ACCOUNT = {
-  bank: "케이뱅크",
-  account: "100127890230",
-  holder: "김성빈",
-  due_hours: 24,
-};
-
-// ── 디렉터 텔레그램 알림 (신규 주문 인입, 봇2: 결제·발주 전담) ──
-async function notifyNewOrder(orderId: string, name: string, amount: number, shipType: string, itemsDesc: string) {
-  const r = await sendTelegramMessage(
-    process.env.N1_PAYMENT_BOT_TOKEN || "",
-    process.env.N1_PAYMENT_CHAT_ID || "",
-    `🛎️ N°1 신규 주문!\n\n주문번호: ${orderId}\n고객: ${name}\n상품: ${itemsDesc}\n금액: ${amount.toLocaleString()}원\n배송: ${shipType}\n→ 입금 확인 후 출고해주세요`,
-  );
-  if (!r.ok) console.warn("[orders] 디렉터 텔레그램 알림 미발송 (토큰 미설정 또는 전송 실패)");
-}
 
 interface OrderBody {
   customer?: {
@@ -197,9 +182,11 @@ async function createOrderRecord(body: OrderBody): Promise<CreateResult> {
               : undefined,
           },
           deposit_info: {
-            ...DEPOSIT_ACCOUNT,
+            ...bankTransferConfig(),
             amount: replayPayable,
             depositor: existing.depositor || existing.customerName,
+            due_at: String(existing.raw?.["입금기한"] || "") || undefined,
+            due_label: formatDueLabel(String(existing.raw?.["입금기한"] || "")) || undefined,
           },
         },
       };
@@ -207,6 +194,8 @@ async function createOrderRecord(body: OrderBody): Promise<CreateResult> {
   }
 
   // ── 4~6. 임계구역: 재고 게이트 → 주문 인입 → 재고 차감 (경합 직렬화 — 미션 §10) ──
+  // §4 — 입금기한은 주문 생성 요청 시점에 1회 산출 (행 기록·응답 동일값)
+  const dueAt = bankTransferDueAt();
   const createOutcome = await withOrderLock(async () => {
     // ── 4. [SESSION H · TASK 13] 결제 개시 직전 최종 재고 확인 ──
     const gateLines: GateLine[] = resolved.map((r) => ({ sku: r.sku, color: r.color, size: r.size, qty: r.qty, name: r.name }));
@@ -256,6 +245,11 @@ async function createOrderRecord(body: OrderBody): Promise<CreateResult> {
       "주문일시": now.toISOString(),
       "결제수단": paymentMethod,
       "결제상태": paymentMethod === "pg_card" ? "결제대기" : "입금대기",
+      // ── Owner Bank Transfer Flow (§1·§4·§10) — 생성 시점 계약 필드.
+      //    paid_at(결제확정시각)은 승인 전까지 NULL, supplier order는 시작하지 않는다(빈값=NOT_STARTED).
+      ...(paymentMethod === "bank_transfer" ? { "입금기한": dueAt.toISOString() } : {}),
+      "결제확정시각": "",
+      "결제확정주체": "",
       "입금자명": customer.depositor || customer.name,
       "PG거래ID": "",
       "고객ID": customerId,
@@ -326,10 +320,15 @@ async function createOrderRecord(body: OrderBody): Promise<CreateResult> {
     },
   });
 
-  // ── 9. 봇2 알림 — 무통장만 즉시 (PG는 결제 확정 알림이 webhook 경로에서 간다) ──
+  // ── 9. §5 오너 Telegram 승인 카드 — 무통장 주문 즉시 심사 개시 (PENDING + [승인]/[미승인]).
+  //     카드 발송 실패가 주문을 막지 않는다 — 심사 행은 남고, 재발송은 재심사 경로(§16)로.
   const itemsDesc = resolved.map((r) => `${r.sku}(${r.color}${r.size ? " " + r.size : ""})x${r.qty}`).join(", ");
   if (paymentMethod === "bank_transfer") {
-    await notifyNewOrder(orderId, customer.name!, payable, shipType, itemsDesc);
+    try {
+      await createPaymentReviewForOrder(async () => doc, orderId);
+    } catch (e) {
+      console.warn("[orders] 결제 승인 카드 발송 실패 (주문은 유효):", (e as Error).message);
+    }
   }
 
   // §54·§62 — 주문 확인 이메일 (멱등 마커, bridge 큐). 실패가 주문을 바꾸지 않는다.
@@ -355,6 +354,9 @@ async function createOrderRecord(body: OrderBody): Promise<CreateResult> {
         "고객이메일": String(customer.email || ""),
         "상품금액": String(subtotal),
         "배송비": String(shippingFee),
+        // §2 — 주문접수 메일 필드: 주문일시·입금기한 (raw 경로로 dispatch가 읽는다)
+        "주문일시": new Date().toISOString(),
+        ...(paymentMethod === "bank_transfer" ? { "입금기한": dueAt.toISOString() } : {}),
       },
     };
     await dispatchOrderEmail(await getDoc(), emailRecord, "order_confirmation");
@@ -381,10 +383,16 @@ async function createOrderRecord(body: OrderBody): Promise<CreateResult> {
   };
 
   if (paymentMethod === "bank_transfer") {
-    basePayload.deposit_info = {
-      ...DEPOSIT_ACCOUNT,
+    const cfg = bankTransferConfig();
+    basePayload.deposit_info = { // §4 — 행에 기록한 것과 동일한 dueAt
+      bank: cfg.bank,
+      account: cfg.account,
+      holder: cfg.holder,
+      window_hours: cfg.windowHours,
       amount: payable,
       depositor: customer.depositor || customer.name,
+      due_at: dueAt.toISOString(),
+      due_label: formatDueLabel(dueAt),
     };
     return { duplicate: false, payload: basePayload };
   }
