@@ -1,0 +1,4771 @@
+{
+ "run": "WEEKLY_COMPOSITION_20260911_ALT_POOL",
+ "input": "sourcing_pool_v2/candidate_pool_v2_20260911.json",
+ "summary": {
+  "QUALIFIED": 0,
+  "REJECTED": 0,
+  "UNVERIFIED": 136
+ },
+ "verdicts": [
+  {
+   "product_id": "OWNERCLAN:WFPGGTX",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.378927+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFMR4R7",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.379928+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFGUYLQ",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.380937+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFLENCF",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.381928+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFQU4VQ",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.381928+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFFNIDK",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.382941+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFLPPRN",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.382941+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WD700B1",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.383936+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFO9YAB",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.383936+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFNFCFQ",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.384943+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFO6IEV",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.385943+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFQJ4IA",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.385943+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFPEB2N",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.386944+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFH9KR7",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.386944+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFNURDI",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.387943+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:W39EC81",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.387943+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WEE5747",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.388943+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFJO90W",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.388943+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFNSOLL",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.389945+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFL0ONP",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.390931+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFOEXE5",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.391933+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WCF4E85",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.392941+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFNLOHW",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.392941+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFPFQXK",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.393931+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WD982C9",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.394947+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WD629CA",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.394947+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFKBXG8",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.395945+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFNPT1L",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.395945+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFN5FTL",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.396945+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFNQLKO",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.397939+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFP6YLN",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.397939+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFOZS2Y",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.398932+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFLEV2L",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.398932+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFP77FP",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.399931+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFKW7I7",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.400932+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFKY0MI",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.400932+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:W8ED55C",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.401933+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFPNH53",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.401933+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFQ7KTD",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.402933+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFLSKJB",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.402933+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFKKU0M",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.403932+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFP6XQ5",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.404933+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WD8C67D",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.404933+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFNE5Z4",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.405934+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFLQ2J2",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.405934+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFB814F",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.406934+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFHENL3",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.408937+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFPKBHA",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.409934+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFPYBWL",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.409934+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFPSRQ4",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.410934+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WF7B2D7",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.411934+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFFJJKG",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.411934+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFOKWXS",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.412935+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFP64NH",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.412935+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFGLGI0",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.413935+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFHDP7B",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.414937+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFP0GU9",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.414937+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WD9842E",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.415937+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFPT7TN",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.415937+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFNH0CM",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.416937+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFLEMU0",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.416937+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFQMME9",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.417955+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFNKLEX",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.417955+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFPVDVA",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.418950+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFNV17T",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.419950+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFMZW4P",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.419950+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFO0GVX",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.420955+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFQ7AK1",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.420955+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFI41DJ",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.421956+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFIK0FQ",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.421956+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFPI67X",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.422956+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFIEYK6",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.422956+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFOP2HQ",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.424941+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:W78C2A3",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.425939+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFNUM6N",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.426942+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WF79909",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.426942+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFQSMSZ",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.427939+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFN0B6E",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.428948+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFPGJQ7",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.428948+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFMZWPL",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.429946+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFMV38B",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.429946+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFGT2J1",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.430953+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WAE4BCA",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.430953+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFKWPZ1",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.431954+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFQ47BP",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.432953+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFO9RXF",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.432953+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFPEXIN",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.433954+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFIAM86",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.433954+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFOGJ98",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.434954+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFQSH5Y",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.434954+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFNI0JH",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.435955+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFLMEL0",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.436944+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFOUU1V",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.436944+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:W78972B",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.437954+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:W7DFDD5",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.437954+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFM2LN8",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.438941+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFH75YI",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.438941+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WD37F02",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.439948+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:W6FFB43",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.441944+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFGB73M",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.442941+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFMZCYK",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.443950+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFQA404",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.443950+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFH2R86",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.444949+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WEE8EAE",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.444949+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFH2AG9",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.445944+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFOR3MQ",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.446943+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFPGQAT",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.446943+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:W73440C",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.447943+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFN1PU5",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.447943+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFFOY35",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.448943+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WC00F6F",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.448943+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFFOAWN",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.449944+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFGULBG",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.449944+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFOTFDC",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.450944+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFPC6FS",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.451943+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:W9E61B7",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.451943+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFNGVEO",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.452944+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "OWNERCLAN:WFNL9XJ",
+   "supplier_platform": "오너클랜",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.452944+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "CONIA:1644988647",
+   "supplier_platform": "conia(SOGUE)",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.453945+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "CONIA:1644987807",
+   "supplier_platform": "conia(SOGUE)",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.453945+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "CONIA:1644986972",
+   "supplier_platform": "conia(SOGUE)",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.454945+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "CONIA:1637558101",
+   "supplier_platform": "conia(SOGUE)",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.454945+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "CONIA:1637632991",
+   "supplier_platform": "conia(SOGUE)",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.455944+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "CONIA:1637633007",
+   "supplier_platform": "conia(SOGUE)",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.456944+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "CONIA:1637633003",
+   "supplier_platform": "conia(SOGUE)",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.458947+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "CONIA:1637633000",
+   "supplier_platform": "conia(SOGUE)",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.458947+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "CONIA:1637632996",
+   "supplier_platform": "conia(SOGUE)",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.459947+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "CONIA:1637560935",
+   "supplier_platform": "conia(SOGUE)",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.460945+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "CONIA:1637560417",
+   "supplier_platform": "conia(SOGUE)",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.460945+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "CONIA:1637559937",
+   "supplier_platform": "conia(SOGUE)",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.461946+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "CONIA:1582186599",
+   "supplier_platform": "conia(SOGUE)",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.462946+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "CONIA:1618560560",
+   "supplier_platform": "conia(SOGUE)",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.462946+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "CONIA:1656393132",
+   "supplier_platform": "conia(SOGUE)",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.463946+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "CONIA:1656393140",
+   "supplier_platform": "conia(SOGUE)",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.463946+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "CONIA:1660876901",
+   "supplier_platform": "conia(SOGUE)",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.464947+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  },
+  {
+   "product_id": "CONIA:1618558333",
+   "supplier_platform": "conia(SOGUE)",
+   "supplier_channel": "UNKNOWN",
+   "checks": {
+    "channel_eligible": false,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": false,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": null,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel UNKNOWN not dropship-eligible by default",
+    "dropship_supported=EMPTY != TRUE",
+    "single_unit_order_supported=EMPTY != TRUE",
+    "end_customer_direct_shipping=EMPTY != TRUE",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 None는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.464947+00:00",
+   "api_operability": {
+    "supplier_channel": "UNKNOWN",
+    "scorecard_found": false,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": true
+   }
+  }
+ ]
+}

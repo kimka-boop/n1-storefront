@@ -1,0 +1,101 @@
+{
+ "artifact": "WEEKLY_PUBLISHABLE_COMPOSITION",
+ "composed_at": "2026-09-11T15:03:30.181918+00:00",
+ "week": "2026-09-11 (TREND_RESEARCH→MONDAY 2026-09-14 00:00 KST RELEASE 대상 주)",
+ "input": {
+  "primary_pool": "catalog_dropsiph_20260911.json (60 pieces, DOMEMAE_DROPSHIP)",
+  "alternative_pools": "sourcing_pool_v2/candidate_pool_v2_20260911.json (OwnerClan 118 + conia 18)"
+ },
+ "targets": {
+  "MEN": 20,
+  "WOMEN": 20,
+  "GENDERLESS": 20,
+  "TOTAL": 60
+ },
+ "supplier_gate_v2": {
+  "primary": {
+   "QUALIFIED": 0,
+   "REJECTED": 0,
+   "UNVERIFIED": 60
+  },
+  "primary_per_segment": {
+   "MALE": {
+    "QUALIFIED": 0,
+    "UNVERIFIED": 20,
+    "REJECTED": 0
+   },
+   "FEMALE": {
+    "QUALIFIED": 0,
+    "UNVERIFIED": 20,
+    "REJECTED": 0
+   },
+   "GENDERLESS": {
+    "QUALIFIED": 0,
+    "UNVERIFIED": 20,
+    "REJECTED": 0
+   }
+  },
+  "alternative": {
+   "QUALIFIED": 0,
+   "REJECTED": 0,
+   "UNVERIFIED": 136
+  },
+  "confidence_threshold": 0.8,
+  "blockers": [
+   "N1_CHANNEL_ONBOARDING.json 부재 — 채널 온보딩 미확인 (게이트 필요조건 2)",
+   "운영 필드 evidence_kind 누락 — V2 증거 종류 계약 위반 (게이트 필요조건 3)",
+   "live_order_tested 미확인 — 실주문 라이프사이클 증거 부재 (게이트 필요조건 4)",
+   "gate-computed confidence 0.00 < 0.80 — DOMEMAE_DROPSHIP scorecard 0점/PENDING (게이트 필요조건 5)"
+  ]
+ },
+ "publishable_set": {
+  "MEN": [],
+  "WOMEN": [],
+  "GENDERLESS": [],
+  "TOTAL_PIECES": 0,
+  "verdict": "INSUFFICIENT_QUALIFIED_PRODUCTS",
+  "basis": "제B조·제P조·제Q조 — 게이트 QUALIFIED 0/60. 약한 상품·무검증 상품·타채널 무음 폴백으로 20/20/20을 채우는 것은 금지다."
+ },
+ "doctrine_guard": {
+  "verdict": "FAIL",
+  "fail_checks": [
+   "G WHY THIS PRODUCT — 고유 사유",
+   "J PURCHASE READY — 옵션·사이즈·상세 완전성",
+   "O HERMES AUTHORITY — 사업 콘텐츠 출처",
+   "P/Q NO SILENT FALLBACK / NO FILLER — 자격 수 < 구조 수",
+   "R CUSTOMER-FACING TRUTH — 미자격 서빙",
+   "T AUTOMATION OVER MANUAL — 채택 채널 자동화 수준"
+  ],
+  "artifact": "doctrine_guard_weekly_compose_20260911.json"
+ },
+ "release_gate": {
+  "release": "HOLD",
+  "hold_count": 10,
+  "control_room": {
+   "MEN_PIECES": "20/20",
+   "WOMEN_PIECES": "20/20",
+   "GENDERLESS_PIECES": "20/20",
+   "TOTAL_PIECES": "60/60",
+   "TREND_EVIDENCE": "60/60",
+   "WHY": "27/60",
+   "SUPPLIER_QUALIFIED": "0/60",
+   "PURCHASE_READY": "0/60",
+   "RECOMMENDED_PAIRS": "17 pairs",
+   "PDF": "READY",
+   "TELEGRAM": "PENDING"
+  },
+  "artifact": "release_gate_weekly_compose_20260911.json"
+ },
+ "required_before_recomposition": [
+  "HERMES/Owner: 도매매 배송대행·오너클랜 파트너 온보딩 → mission-20260909/N1_CHANNEL_ONBOARDING.json 작성 (브리지 지시 [4]-1)",
+  "HERMES: 실주문 라이프사이클 테스트 1건/채널 → live_order_tested 증거 ([4]-3)",
+  "HERMES: scorecard 실측 갱신 — DOMEMAE_DROPSHIP PENDING/0점 해소 ([4]-2)",
+  "HERMES MD: 60품 고유 why_this_product + why_source(HERMES_MD) 재저자 — 제G조·제O조 (33건 템플릿 중복·10건 결손 정정)",
+  "HERMES: 라이브 시트 정정 (자격 3열 UNVERIFIED·publish_ready FALSE·audit_status SUPPLIER_UNVERIFIED) — 브리지 지시 [3]",
+  "이후 재선별 → 재판정 → doctrine_guard PASS → release_gate READY 만이 유일한 발행 조건"
+ ],
+ "delivery": {
+  "pdf": "READY (N1_CURRENT_COLLECTION_EVIDENCE_RECONSTRUCTION.pdf)",
+  "telegram": "PENDING — 전송은 HERMES 전용 권한(제N조), 확인 레코드 브리지 기록 대기"
+ }
+}

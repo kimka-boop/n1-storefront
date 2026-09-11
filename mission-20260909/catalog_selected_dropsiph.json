@@ -14,8 +14,8 @@
    "top_bottom": "의류-상의",
    "sub": "SHIRT",
    "cost": 6770,
-   "retail": 128600,
-   "margin_pct": 94.7,
+   "retail": 12900,
+   "margin_pct": 47.5,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -36,11 +36,12 @@
    "ship_info": "{'who': 'P', 'fee': '8000', 'add': 'true', 'fromOversea': 'true'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/61838706",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -51,8 +52,8 @@
    "top_bottom": "의류-상의",
    "sub": "KNIT",
    "cost": 5500,
-   "retail": 104500,
-   "margin_pct": 94.7,
+   "retail": 10500,
+   "margin_pct": 47.6,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -72,11 +73,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/62742363",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -87,8 +89,8 @@
    "top_bottom": "의류-상의",
    "sub": "SHIRT",
    "cost": 5100,
-   "retail": 96900,
-   "margin_pct": 94.7,
+   "retail": 9700,
+   "margin_pct": 47.4,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -109,11 +111,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/63267987",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -124,8 +127,8 @@
    "top_bottom": "의류-상의",
    "sub": "SHIRT",
    "cost": 6160,
-   "retail": 117000,
-   "margin_pct": 94.7,
+   "retail": 11700,
+   "margin_pct": 47.4,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -146,11 +149,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/64097957",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -161,8 +165,8 @@
    "top_bottom": "의류-상의",
    "sub": "SHIRT",
    "cost": 6100,
-   "retail": 115900,
-   "margin_pct": 94.7,
+   "retail": 11600,
+   "margin_pct": 47.4,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -183,11 +187,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/64894054",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -198,8 +203,8 @@
    "top_bottom": "의류-상의",
    "sub": "KNIT",
    "cost": 6200,
-   "retail": 117800,
-   "margin_pct": 94.7,
+   "retail": 11800,
+   "margin_pct": 47.5,
    "colors": [
     "블랙"
    ],
@@ -221,11 +226,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/65643961",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -236,8 +242,8 @@
    "top_bottom": "의류-상의",
    "sub": "KNIT",
    "cost": 6280,
-   "retail": 119300,
-   "margin_pct": 94.7,
+   "retail": 11900,
+   "margin_pct": 47.2,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -257,11 +263,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/66292745",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -272,8 +279,8 @@
    "top_bottom": "의류-상의",
    "sub": "KNIT",
    "cost": 6280,
-   "retail": 119300,
-   "margin_pct": 94.7,
+   "retail": 11900,
+   "margin_pct": 47.2,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -293,11 +300,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/66352733",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -308,8 +316,8 @@
    "top_bottom": "의류-하의",
    "sub": "PANTS",
    "cost": 5000,
-   "retail": 95000,
-   "margin_pct": 94.7,
+   "retail": 9500,
+   "margin_pct": 47.4,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -329,11 +337,12 @@
    "ship_info": "{'who': 'C', 'fee': '2500', 'add': 'true', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/34115079",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -344,8 +353,8 @@
    "top_bottom": "의류-하의",
    "sub": "SWEATPANTS",
    "cost": 6050,
-   "retail": 115000,
-   "margin_pct": 94.7,
+   "retail": 11500,
+   "margin_pct": 47.4,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -365,11 +374,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/40291699",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -380,8 +390,8 @@
    "top_bottom": "의류-하의",
    "sub": "SLACKS",
    "cost": 6820,
-   "retail": 129600,
-   "margin_pct": 94.7,
+   "retail": 13000,
+   "margin_pct": 47.5,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -401,11 +411,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/40296435",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -416,8 +427,8 @@
    "top_bottom": "의류-하의",
    "sub": "PANTS",
    "cost": 5300,
-   "retail": 100700,
-   "margin_pct": 94.7,
+   "retail": 10100,
+   "margin_pct": 47.5,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -437,11 +448,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/42757303",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -452,8 +464,8 @@
    "top_bottom": "의류-하의",
    "sub": "PANTS",
    "cost": 5830,
-   "retail": 110800,
-   "margin_pct": 94.7,
+   "retail": 11100,
+   "margin_pct": 47.5,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -473,11 +485,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/47800880",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -488,8 +501,8 @@
    "top_bottom": "의류-하의",
    "sub": "PANTS",
    "cost": 6500,
-   "retail": 123500,
-   "margin_pct": 94.7,
+   "retail": 12400,
+   "margin_pct": 47.6,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -509,11 +522,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'true', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/50867790",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -524,8 +538,8 @@
    "top_bottom": "의류-하의",
    "sub": "SWEATPANTS",
    "cost": 5700,
-   "retail": 108300,
-   "margin_pct": 94.7,
+   "retail": 10800,
+   "margin_pct": 47.2,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -545,11 +559,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/61683524",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -560,8 +575,8 @@
    "top_bottom": "의류-하의",
    "sub": "SWEATPANTS",
    "cost": 5700,
-   "retail": 108300,
-   "margin_pct": 94.7,
+   "retail": 10800,
+   "margin_pct": 47.2,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -581,11 +596,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/61683527",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -596,8 +612,8 @@
    "top_bottom": "의류-하의",
    "sub": "SWEATPANTS",
    "cost": 5730,
-   "retail": 108900,
-   "margin_pct": 94.7,
+   "retail": 10900,
+   "margin_pct": 47.4,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -617,11 +633,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/61683529",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -632,8 +649,8 @@
    "top_bottom": "의류-상의",
    "sub": "SHIRT",
    "cost": 5400,
-   "retail": 102600,
-   "margin_pct": 94.7,
+   "retail": 10300,
+   "margin_pct": 47.6,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -654,11 +671,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'true', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/44584144",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -669,8 +687,8 @@
    "top_bottom": "의류-상의",
    "sub": "CARDIGAN",
    "cost": 6500,
-   "retail": 123500,
-   "margin_pct": 94.7,
+   "retail": 12400,
+   "margin_pct": 47.6,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -690,11 +708,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/46734581",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -705,8 +724,8 @@
    "top_bottom": "의류-상의",
    "sub": "CARDIGAN",
    "cost": 5500,
-   "retail": 104500,
-   "margin_pct": 94.7,
+   "retail": 10500,
+   "margin_pct": 47.6,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -726,11 +745,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/53582339",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -741,8 +761,8 @@
    "top_bottom": "의류-상의",
    "sub": "SHIRT",
    "cost": 6780,
-   "retail": 128800,
-   "margin_pct": 94.7,
+   "retail": 12900,
+   "margin_pct": 47.4,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -763,11 +783,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/57495545",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -778,8 +799,8 @@
    "top_bottom": "의류-상의",
    "sub": "KNIT",
    "cost": 6000,
-   "retail": 114000,
-   "margin_pct": 94.7,
+   "retail": 11400,
+   "margin_pct": 47.4,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -799,11 +820,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/62013612",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -814,8 +836,8 @@
    "top_bottom": "의류-상의",
    "sub": "KNIT",
    "cost": 6670,
-   "retail": 126700,
-   "margin_pct": 94.7,
+   "retail": 12700,
+   "margin_pct": 47.5,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -835,11 +857,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/62644714",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -850,8 +873,8 @@
    "top_bottom": "의류-상의",
    "sub": "KNIT",
    "cost": 6310,
-   "retail": 119900,
-   "margin_pct": 94.7,
+   "retail": 12000,
+   "margin_pct": 47.4,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -871,11 +894,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/62816687",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -886,8 +910,8 @@
    "top_bottom": "의류-상의",
    "sub": "KNIT",
    "cost": 6800,
-   "retail": 129200,
-   "margin_pct": 94.7,
+   "retail": 12900,
+   "margin_pct": 47.3,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -907,11 +931,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/62830480",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -922,8 +947,8 @@
    "top_bottom": "의류-상의",
    "sub": "CARDIGAN",
    "cost": 6200,
-   "retail": 117800,
-   "margin_pct": 94.7,
+   "retail": 11800,
+   "margin_pct": 47.5,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -943,11 +968,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/63454862",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -958,8 +984,8 @@
    "top_bottom": "의류-상의",
    "sub": "SHIRT",
    "cost": 6680,
-   "retail": 126900,
-   "margin_pct": 94.7,
+   "retail": 12700,
+   "margin_pct": 47.4,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -980,11 +1006,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/64485266",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -995,8 +1022,8 @@
    "top_bottom": "의류-하의",
    "sub": "PANTS",
    "cost": 5000,
-   "retail": 95000,
-   "margin_pct": 94.7,
+   "retail": 9500,
+   "margin_pct": 47.4,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -1016,11 +1043,12 @@
    "ship_info": "{'who': 'C', 'fee': '2500', 'add': 'true', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/35526544",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -1031,8 +1059,8 @@
    "top_bottom": "의류-하의",
    "sub": "PANTS",
    "cost": 6400,
-   "retail": 121600,
-   "margin_pct": 94.7,
+   "retail": 12200,
+   "margin_pct": 47.5,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -1052,11 +1080,12 @@
    "ship_info": "{'who': 'C', 'fee': '3000', 'add': 'true', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/44215388",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -1067,8 +1096,8 @@
    "top_bottom": "의류-하의",
    "sub": "PANTS",
    "cost": 5500,
-   "retail": 104500,
-   "margin_pct": 94.7,
+   "retail": 10500,
+   "margin_pct": 47.6,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -1088,11 +1117,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'true', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/44569823",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -1103,8 +1133,8 @@
    "top_bottom": "의류-하의",
    "sub": "PANTS",
    "cost": 5900,
-   "retail": 112100,
-   "margin_pct": 94.7,
+   "retail": 11200,
+   "margin_pct": 47.3,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -1124,11 +1154,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'true', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/59159656",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -1139,8 +1170,8 @@
    "top_bottom": "의류-하의",
    "sub": "SKIRT",
    "cost": 5800,
-   "retail": 110200,
-   "margin_pct": 94.7,
+   "retail": 11000,
+   "margin_pct": 47.3,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -1160,11 +1191,12 @@
    "ship_info": "{'who': 'P', 'fee': '2500', 'add': 'true', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/59772470",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -1175,8 +1207,8 @@
    "top_bottom": "의류-하의",
    "sub": "JEANS",
    "cost": 5610,
-   "retail": 106600,
-   "margin_pct": 94.7,
+   "retail": 10700,
+   "margin_pct": 47.6,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -1197,11 +1229,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/61787953",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -1212,8 +1245,8 @@
    "top_bottom": "의류-하의",
    "sub": "SKIRT",
    "cost": 6000,
-   "retail": 114000,
-   "margin_pct": 94.7,
+   "retail": 11400,
+   "margin_pct": 47.4,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -1233,11 +1266,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/63672197",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -1248,8 +1282,8 @@
    "top_bottom": "의류-하의",
    "sub": "JEANS",
    "cost": 5500,
-   "retail": 104500,
-   "margin_pct": 94.7,
+   "retail": 10500,
+   "margin_pct": 47.6,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -1270,11 +1304,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/64559166",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -1285,8 +1320,8 @@
    "top_bottom": "의류-하의",
    "sub": "JEANS",
    "cost": 5800,
-   "retail": 110200,
-   "margin_pct": 94.7,
+   "retail": 11000,
+   "margin_pct": 47.3,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -1307,11 +1342,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/65076728",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -1322,8 +1358,8 @@
    "top_bottom": "의류-하의",
    "sub": "JEANS",
    "cost": 5550,
-   "retail": 105500,
-   "margin_pct": 94.7,
+   "retail": 10500,
+   "margin_pct": 47.1,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -1344,11 +1380,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/65166292",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -1359,8 +1396,8 @@
    "top_bottom": "의류-상의",
    "sub": "SWEATSHIRT",
    "cost": 5800,
-   "retail": 110200,
-   "margin_pct": 94.7,
+   "retail": 11000,
+   "margin_pct": 47.3,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -1381,11 +1418,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/50418831",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -1396,8 +1434,8 @@
    "top_bottom": "의류-상의",
    "sub": "TSHIRT",
    "cost": 5240,
-   "retail": 99600,
-   "margin_pct": 94.7,
+   "retail": 10000,
+   "margin_pct": 47.6,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -1417,11 +1455,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'true', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/59595020",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -1432,8 +1471,8 @@
    "top_bottom": "의류-상의",
    "sub": "TSHIRT",
    "cost": 6680,
-   "retail": 126900,
-   "margin_pct": 94.7,
+   "retail": 12700,
+   "margin_pct": 47.4,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -1453,11 +1492,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/60464211",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -1468,8 +1508,8 @@
    "top_bottom": "의류-상의",
    "sub": "SWEATSHIRT",
    "cost": 6300,
-   "retail": 119700,
-   "margin_pct": 94.7,
+   "retail": 12000,
+   "margin_pct": 47.5,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -1490,11 +1530,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/61096841",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -1505,8 +1546,8 @@
    "top_bottom": "의류-상의",
    "sub": "TSHIRT",
    "cost": 5400,
-   "retail": 102600,
-   "margin_pct": 94.7,
+   "retail": 10300,
+   "margin_pct": 47.6,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -1526,11 +1567,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/61112463",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -1541,8 +1583,8 @@
    "top_bottom": "의류-상의",
    "sub": "SHIRT",
    "cost": 5700,
-   "retail": 108300,
-   "margin_pct": 94.7,
+   "retail": 10800,
+   "margin_pct": 47.2,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -1562,11 +1604,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/61572754",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -1577,8 +1620,8 @@
    "top_bottom": "의류-상의",
    "sub": "SHIRT",
    "cost": 5000,
-   "retail": 95000,
-   "margin_pct": 94.7,
+   "retail": 9500,
+   "margin_pct": 47.4,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -1598,11 +1641,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/61949931",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -1613,8 +1657,8 @@
    "top_bottom": "의류-상의",
    "sub": "SHIRT",
    "cost": 6000,
-   "retail": 114000,
-   "margin_pct": 94.7,
+   "retail": 11400,
+   "margin_pct": 47.4,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -1634,11 +1678,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/62912912",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -1649,8 +1694,8 @@
    "top_bottom": "의류-상의",
    "sub": "TSHIRT",
    "cost": 5660,
-   "retail": 107500,
-   "margin_pct": 94.7,
+   "retail": 10800,
+   "margin_pct": 47.6,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -1670,11 +1715,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/64358491",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -1685,8 +1731,8 @@
    "top_bottom": "의류-상의",
    "sub": "SWEATSHIRT",
    "cost": 6460,
-   "retail": 122700,
-   "margin_pct": 94.7,
+   "retail": 12300,
+   "margin_pct": 47.5,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -1707,11 +1753,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/65040912",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -1722,8 +1769,8 @@
    "top_bottom": "의류-하의",
    "sub": "PANTS",
    "cost": 5800,
-   "retail": 110200,
-   "margin_pct": 94.7,
+   "retail": 11000,
+   "margin_pct": 47.3,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -1743,11 +1790,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/59444644",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -1758,8 +1806,8 @@
    "top_bottom": "의류-하의",
    "sub": "PANTS",
    "cost": 5200,
-   "retail": 98800,
-   "margin_pct": 94.7,
+   "retail": 9900,
+   "margin_pct": 47.5,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -1779,11 +1827,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'true', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/61678158",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -1794,8 +1843,8 @@
    "top_bottom": "의류-하의",
    "sub": "JEANS",
    "cost": 5300,
-   "retail": 100700,
-   "margin_pct": 94.7,
+   "retail": 10100,
+   "margin_pct": 47.5,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -1815,11 +1864,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/63589285",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -1830,8 +1880,8 @@
    "top_bottom": "의류-하의",
    "sub": "JEANS",
    "cost": 5300,
-   "retail": 100700,
-   "margin_pct": 94.7,
+   "retail": 10100,
+   "margin_pct": 47.5,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -1851,11 +1901,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/63797143",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -1866,8 +1917,8 @@
    "top_bottom": "의류-하의",
    "sub": "PANTS",
    "cost": 6630,
-   "retail": 126000,
-   "margin_pct": 94.7,
+   "retail": 12600,
+   "margin_pct": 47.4,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -1887,11 +1938,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/64330002",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -1902,8 +1954,8 @@
    "top_bottom": "의류-하의",
    "sub": "PANTS",
    "cost": 6530,
-   "retail": 124100,
-   "margin_pct": 94.7,
+   "retail": 12400,
+   "margin_pct": 47.3,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -1923,11 +1975,12 @@
    "ship_info": "{'who': 'P', 'fee': '3000', 'add': 'false', 'fromOversea': 'false'}",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/65200077",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -1938,8 +1991,8 @@
    "top_bottom": "의류-상의",
    "sub": "KNIT",
    "cost": 6280,
-   "retail": 119300,
-   "margin_pct": 94.7,
+   "retail": 11900,
+   "margin_pct": 47.2,
    "colors": [
     "그레이"
    ],
@@ -1961,11 +2014,12 @@
    "ship_info": "",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/66374806",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -1976,8 +2030,8 @@
    "top_bottom": "의류-상의",
    "sub": "KNIT",
    "cost": 5700,
-   "retail": 108300,
-   "margin_pct": 94.7,
+   "retail": 10800,
+   "margin_pct": 47.2,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -1997,11 +2051,12 @@
    "ship_info": "",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/66684161",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -2012,8 +2067,8 @@
    "top_bottom": "의류-하의",
    "sub": "JEANS",
    "cost": 6300,
-   "retail": 119700,
-   "margin_pct": 94.7,
+   "retail": 12000,
+   "margin_pct": 47.5,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -2034,11 +2089,12 @@
    "ship_info": "",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/66536495",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -2049,8 +2105,8 @@
    "top_bottom": "의류-상의",
    "sub": "KNIT",
    "cost": 6600,
-   "retail": 125400,
-   "margin_pct": 94.7,
+   "retail": 12500,
+   "margin_pct": 47.2,
    "colors": [
     "베이지"
    ],
@@ -2072,11 +2128,12 @@
    "ship_info": "",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/62925288",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -2087,8 +2144,8 @@
    "top_bottom": "의류-상의",
    "sub": "KNIT",
    "cost": 6600,
-   "retail": 125400,
-   "margin_pct": 94.7,
+   "retail": 12500,
+   "margin_pct": 47.2,
    "colors": [
     "블랙"
    ],
@@ -2110,11 +2167,12 @@
    "ship_info": "",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/62925285",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -2125,8 +2183,8 @@
    "top_bottom": "의류-상의",
    "sub": "KNIT",
    "cost": 6200,
-   "retail": 117800,
-   "margin_pct": 94.7,
+   "retail": 11800,
+   "margin_pct": 47.5,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -2146,11 +2204,12 @@
    "ship_info": "",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/12092550",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   },
   {
@@ -2161,8 +2220,8 @@
    "top_bottom": "의류-상의",
    "sub": "TSHIRT",
    "cost": 6170,
-   "retail": 117200,
-   "margin_pct": 94.7,
+   "retail": 11700,
+   "margin_pct": 47.3,
    "colors": [],
    "sizes": [],
    "material": "UNKNOWN",
@@ -2182,11 +2241,12 @@
    "ship_info": "",
    "qualification": {
     "channel": "DOMEMAE_DROPSHIP",
-    "dropship_supported": "TRUE",
-    "single_unit_order_supported": "TRUE",
-    "end_customer_direct_shipping": "TRUE",
+    "dropship_supported": "UNVERIFIED",
+    "single_unit_order_supported": "UNVERIFIED",
+    "end_customer_direct_shipping": "UNVERIFIED",
     "evidence_url": "http://domeggook.com/63254147",
-    "verified_at": ""
+    "verified_at": "",
+    "gate_verdict": "UNVERIFIED"
    }
   }
  ]

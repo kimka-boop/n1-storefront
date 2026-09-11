@@ -1,0 +1,190 @@
+{
+ "guard_version": "1.0",
+ "catalog": "catalog_selected_dropsiph.json",
+ "verdict": "FAIL",
+ "hold_reasons": [
+  "G WHY THIS PRODUCT — 고유 사유 — [\"결손/단편=['PRD-N1-01', 'PRD-N1-02', 'PRD-N1-03', 'PRD-N1-04', 'PRD-N1-05', 'PRD-N1-06', 'PRD-N1-07', 'PRD-N1-08']\", '중복={}', '템플릿 마커=[]']",
+  "J PURCHASE READY — 옵션·사이즈·상세 완전성 — [\"미완 10건=['PRD-N1-01[색상][사이즈]', 'PRD-N1-02[색상][사이즈]', 'PRD-N1-03[색상][사이즈]', 'PRD-N1-04[색상][사이즈]', 'PRD-N1-05[색상][사이즈]', 'PRD-N1-06[사이즈]', 'PRD-N1-07[색상][사이즈]', 'PRD-N1-08[색상][사이즈]', 'PRD-N1-09[색상][사이즈]'\"]",
+  "O HERMES AUTHORITY — 사업 콘텐츠 출처 — ['HERMES_MD 출처 표기 0/60']",
+  "P/Q NO SILENT FALLBACK / NO FILLER — 자격 수 < 구조 수 — ['rows=60 게이트 QUALIFIED=0']",
+  "R CUSTOMER-FACING TRUTH — 미자격 서빙 — ['서빙 중 미자격 60품']",
+  "T AUTOMATION OVER MANUAL — 채택 채널 자동화 수준 — [\"['DOMEMAE_DROPSHIP(NONE/UNKNOWN)']\"]"
+ ],
+ "checks": [
+  {
+   "id": "B",
+   "name": "20/20/20/60 하드 불변식",
+   "verdict": "PASS",
+   "details": [
+    "dist={'MALE': 20, 'FEMALE': 20, 'GENDERLESS': 20} total=60"
+   ]
+  },
+  {
+   "id": "A",
+   "name": "TREND FIRST — 클러스터 보유",
+   "verdict": "PASS",
+   "details": [
+    "미보유=[]",
+    "미지 클러스터=[]"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "PAIRS DERIVED — 목표/용어 잔존 없음",
+   "verdict": "PASS",
+   "details": [
+    "코드 히트=[]",
+    "PAIR_TARGET null=True"
+   ]
+  },
+  {
+   "id": "D/F",
+   "name": "자격=게이트 판정 일치 (저자 TRUE·플랫폼 추론 금지)",
+   "verdict": "PASS",
+   "details": [
+    "무판정 TRUE 주장=[]",
+    "게이트 QUALIFIED=0/60",
+    "채널분포={'DOMEMAE_DROPSHIP': 60}"
+   ]
+  },
+  {
+   "id": "D/F",
+   "name": "채널 농도 70% 초과 REVIEW",
+   "verdict": "WARN",
+   "details": [
+    "최다 채널 점유율=1.0 — 설명 의무(대체 소스 경합 기록)"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "API-FIRST — scorecard 존재(≥2 채널)",
+   "verdict": "PASS",
+   "details": [
+    "entries=3"
+   ]
+  },
+  {
+   "id": "G",
+   "name": "WHY THIS PRODUCT — 고유 사유",
+   "verdict": "FAIL",
+   "details": [
+    "결손/단편=['PRD-N1-01', 'PRD-N1-02', 'PRD-N1-03', 'PRD-N1-04', 'PRD-N1-05', 'PRD-N1-06', 'PRD-N1-07', 'PRD-N1-08']",
+    "중복={}",
+    "템플릿 마커=[]"
+   ]
+  },
+  {
+   "id": "H",
+   "name": "COMMERCIAL MERIT — 가격 캐논·마진 플로어",
+   "verdict": "PASS",
+   "details": [
+    "캐논 위반=[]",
+    "마진<30.0%=[]"
+   ]
+  },
+  {
+   "id": "H",
+   "name": "매입 밴드 하한 경고",
+   "verdict": "WARN",
+   "details": [
+    "매입<8000=['PRD-N1-01(매입 6770)', 'PRD-N1-02(매입 5500)', 'PRD-N1-03(매입 5100)', 'PRD-N1-04(매입 6160)', 'PRD-N1-05(매입 6100)', 'PRD-N1-06(매입 6200)', 'PRD-N1-07(매입 6280)', 'PRD-N1-08(매입 6280)']"
+   ]
+  },
+  {
+   "id": "I",
+   "name": "FIRST CHOICE≠FINAL — 대체 소스 시도 아티팩트",
+   "verdict": "PASS",
+   "details": [
+    "C:\\Users\\MY-PC\\Documents\\n1-storefront\\mission-20260909\\sourcing_pool_v2"
+   ]
+  },
+  {
+   "id": "J",
+   "name": "PURCHASE READY — 옵션·사이즈·상세 완전성",
+   "verdict": "FAIL",
+   "details": [
+    "미완 10건=['PRD-N1-01[색상][사이즈]', 'PRD-N1-02[색상][사이즈]', 'PRD-N1-03[색상][사이즈]', 'PRD-N1-04[색상][사이즈]', 'PRD-N1-05[색상][사이즈]', 'PRD-N1-06[사이즈]', 'PRD-N1-07[색상][사이즈]', 'PRD-N1-08[색상][사이즈]', 'PRD-N1-09[색상][사이즈]'"
+   ]
+  },
+  {
+   "id": "K",
+   "name": "SIZE ENRICHMENT — 실측 위조 금지",
+   "verdict": "PASS",
+   "details": [
+    "provenance 없는 실측 라벨=[]"
+   ]
+  },
+  {
+   "id": "K",
+   "name": "SIZE ENRICHMENT — 데이터 확보율",
+   "verdict": "WARN",
+   "details": [
+    "사이즈 보유 0/60 — 제K조 확보 의무"
+   ]
+  },
+  {
+   "id": "L",
+   "name": "SHEET/MASTER DELIVERABLE — readback 증거",
+   "verdict": "PASS",
+   "details": [
+    "readback rows=60 vs catalog=60"
+   ]
+  },
+  {
+   "id": "M",
+   "name": "PDF EVIDENCE — 전수+기각 섹션",
+   "verdict": "PASS",
+   "details": [
+    "문제=[]"
+   ]
+  },
+  {
+   "id": "N",
+   "name": "TELEGRAM DELIVERY — 전송 확인",
+   "verdict": "WARN",
+   "details": [
+    "Telegram 전송 확인 레코드 부재 — PDF 생성·전송 요청만으로는 DONE 아님 (전송 확인은 HERMES가 브리지에 기록)"
+   ]
+  },
+  {
+   "id": "O",
+   "name": "HERMES AUTHORITY — 사업 콘텐츠 출처",
+   "verdict": "FAIL",
+   "details": [
+    "HERMES_MD 출처 표기 0/60"
+   ]
+  },
+  {
+   "id": "P/Q",
+   "name": "NO SILENT FALLBACK / NO FILLER — 자격 수 < 구조 수",
+   "verdict": "FAIL",
+   "details": [
+    "rows=60 게이트 QUALIFIED=0"
+   ]
+  },
+  {
+   "id": "R",
+   "name": "CUSTOMER-FACING TRUTH — 미자격 서빙",
+   "verdict": "FAIL",
+   "details": [
+    "서빙 중 미자격 60품"
+   ]
+  },
+  {
+   "id": "S",
+   "name": "REPLACEMENT CONTEXT — 페어 무결성",
+   "verdict": "PASS",
+   "details": [
+    "페어 고아 0건"
+   ]
+  },
+  {
+   "id": "T",
+   "name": "AUTOMATION OVER MANUAL — 채택 채널 자동화 수준",
+   "verdict": "FAIL",
+   "details": [
+    "['DOMEMAE_DROPSHIP(NONE/UNKNOWN)']"
+   ]
+  }
+ ]
+}

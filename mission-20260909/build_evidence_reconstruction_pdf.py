@@ -275,6 +275,47 @@ def build():
     ]))
     el.append(qt)
     el.append(Spacer(1, 8))
+
+    # ── 가격/메리트 (DOCTRINE H — 2026-09-11 철학 감사 보강 섹션) ──
+    el.append(Paragraph("5. 가격 · 메리트 — 캐논 재계산 검증 (§H)", S["h2"]))
+    merit_note = (
+        "가격 캐논: 소비자가 = round(매입 × 1.9), 100원 단위. 2026-09-11 감사에서 직전 승격분이 "
+        "×19(10배 과대)로 기재됐음이 확정돼 스테이징 입력을 캐논값으로 재계산했다. 아래 수치는 "
+        "캐논 재계산 기준이며, 소매 경쟁(무신사) 전수 재감사는 공급사 재자격화·재선별 후 실시한다 — "
+        "그 전까지 본 섹션은 '캐논 정합'까지만 판정한다(경쟁 메리트 판정 유보).")
+    el.append(Paragraph(merit_note, S["body"]))
+    el.append(Spacer(1, 4))
+    merit_rows = [
+        ("캐논 재계산 적용", "60/60", PASS_G, "×19 → ×1.9 · 판매가 9,000–13,000원대 · 마진 ≈47%"),
+        ("마진 플로어 30%", "60/60 충족", PASS_G, "캐논 마진 47.3–47.6% — 단독 불충분 원칙 유지"),
+        ("소매 경쟁 재감사", "PENDING", WARN_B, "무신사 전수 재감사는 재선별 확정 후 (구 감사는 구 카탈로그 10표본)"),
+        ("절대 기여액 검증", "PENDING", WARN_B, "배송비 차감 기여마진 — 재선별 후 동적 가격 정책 적용"),
+    ]
+    md_ = [[Paragraph(f"<b>{a}</b>", S["cell"]),
+            Paragraph(f"<font color='{c}'><b>{b}</b></font>", S["cell"]),
+            Paragraph(dd, S["cellm"])] for a, b, c, dd in merit_rows]
+    mt = Table(md_, colWidths=[52 * mm, 34 * mm, 90 * mm])
+    mt.setStyle(TableStyle([
+        ("ROWBACKGROUNDS", (0, 0), (-1, -1), [colors.white, TABLE_BG]),
+        ("BOX", (0, 0), (-1, -1), 0.5, BORDER), ("INNERGRID", (0, 0), (-1, -1), 0.3, BORDER),
+        ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+    ]))
+    el.append(mt)
+    el.append(Spacer(1, 8))
+
+    # ── 기각된 제품 (DOCTRINE M — 전수 계약의 대우사) ──
+    el.append(Paragraph("6. 기각된 제품 — Selection Exclusions (§M)", S["h2"]))
+    excluded_note = (
+        "현재 페어 감사에서 BELOW_THRESHOLD로 고객 뷰에서 제외된 페어 "
+        f"{AUDIT['summary']['pairs_removed_below_threshold']}쌍(주 노출 금지 유지). "
+        "선정 단위 기각 장부: 직전 선정 감사(candidate_audit.json)는 후보 풀 725그룹에서 "
+        "스코프·가격밴드·타이틀·노이즈 사유로 기각된 건의 사유를 전수 기록했다. "
+        "반면 2026-09-11 드롭십 재구축 런은 per-item 기각 장부를 저장하지 않았다 — 이는 "
+        "결함으로 기록되며, doctrine_guard가 선별 산출물에 기각 근거 아티팩트를 의무화해 "
+        "재발을 차단한다. 기각 장부 없는 선정은 §I(1순위≠최종) 위반으로 판정된다.")
+    el.append(Paragraph(excluded_note, S["body"]))
+    el.append(Spacer(1, 8))
+
     el.append(Paragraph("결론", S["h2"]))
     el.append(Paragraph("현재 컬렉션의 <b>구조(20/20/20=60)와 트렌드 근거 체인은 재검증에 통과</b>했으며, "
                         "추천 코디 17쌍은 정당한 파생 결과다. 다만 공급사 드롭십 자격(0/60), why_this_product 중복(33건), "

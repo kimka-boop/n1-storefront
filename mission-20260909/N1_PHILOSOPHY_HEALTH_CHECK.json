@@ -1,0 +1,102 @@
+{
+ "check": "N1_PHILOSOPHY_HEALTH_CHECK",
+ "generated_at": "2026-09-11T14:50:50.796614+00:00",
+ "catalog": "catalog_selected_dropsiph.json",
+ "overall": "UNHEALTHY",
+ "doctrine_guard_verdict": "FAIL",
+ "release_hold_reasons": [
+  "G WHY THIS PRODUCT — 고유 사유 — [\"결손/단편=['PRD-N1-01', 'PRD-N1-02', 'PRD-N1-03', 'PRD-N1-04', 'PRD-N1-05', 'PRD-N1-06', 'PRD-N1-07', 'PRD-N1-08']\", '중복={}', '템플릿 마커=[]']",
+  "J PURCHASE READY — 옵션·사이즈·상세 완전성 — [\"미완 10건=['PRD-N1-01[색상][사이즈]', 'PRD-N1-02[색상][사이즈]', 'PRD-N1-03[색상][사이즈]', 'PRD-N1-04[색상][사이즈]', 'PRD-N1-05[색상][사이즈]', 'PRD-N1-06[사이즈]', 'PRD-N1-07[색상][사이즈]', 'PRD-N1-08[색상][사이즈]', 'PRD-N1-09[색상][사이즈]'\"]",
+  "O HERMES AUTHORITY — 사업 콘텐츠 출처 — ['HERMES_MD 출처 표기 0/60']",
+  "P/Q NO SILENT FALLBACK / NO FILLER — 자격 수 < 구조 수 — ['rows=60 게이트 QUALIFIED=0']",
+  "R CUSTOMER-FACING TRUTH — 미자격 서빙 — ['서빙 중 미자격 60품']",
+  "T AUTOMATION OVER MANUAL — 채택 채널 자동화 수준 — [\"['DOMEMAE_DROPSHIP(NONE/UNKNOWN)']\"]"
+ ],
+ "areas": [
+  {
+   "area": "collection_structure",
+   "requirement": "20/20/20/60 하드 불변식",
+   "status": "PASS",
+   "evidence": [
+    "20/20/20/60 하드 불변식: PASS"
+   ]
+  },
+  {
+   "area": "trend_traceability",
+   "requirement": "클러스터→증거→출처 체인",
+   "status": "PASS",
+   "evidence": [
+    "TREND FIRST — 클러스터 보유: PASS"
+   ]
+  },
+  {
+   "area": "supplier_qualification",
+   "requirement": "게이트 판정 일치·저자 금지",
+   "status": "WARN",
+   "evidence": [
+    "자격=게이트 판정 일치 (저자 TRUE·플랫폼 추론 금지): PASS",
+    "채널 농도 70% 초과 REVIEW: WARN"
+   ]
+  },
+  {
+   "area": "api_operability_scoring",
+   "requirement": "scorecard 존재·채택 채널 자동화",
+   "status": "FAIL",
+   "evidence": [
+    "API-FIRST — scorecard 존재(≥2 채널): PASS",
+    "AUTOMATION OVER MANUAL — 채택 채널 자동화 수준: FAIL"
+   ]
+  },
+  {
+   "area": "purchase_readiness",
+   "requirement": "옵션·사이즈·상세 완전성",
+   "status": "FAIL",
+   "evidence": [
+    "PURCHASE READY — 옵션·사이즈·상세 완전성: FAIL"
+   ]
+  },
+  {
+   "area": "why_this_product",
+   "requirement": "고유 사유·HERMES 저자 출처",
+   "status": "FAIL",
+   "evidence": [
+    "WHY THIS PRODUCT — 고유 사유: FAIL",
+    "HERMES AUTHORITY — 사업 콘텐츠 출처: FAIL"
+   ]
+  },
+  {
+   "area": "sheet_master_sync",
+   "requirement": "readback 아티팩트·건수 일치",
+   "status": "PASS",
+   "evidence": [
+    "SHEET/MASTER DELIVERABLE — readback 증거: PASS"
+   ]
+  },
+  {
+   "area": "report_generation",
+   "requirement": "증거 PDF 전수·기각/메리트 섹션",
+   "status": "PASS",
+   "evidence": [
+    "PDF EVIDENCE — 전수+기각 섹션: PASS"
+   ]
+  },
+  {
+   "area": "telegram_delivery",
+   "requirement": "전송 확인 레코드",
+   "status": "WARN",
+   "evidence": [
+    "TELEGRAM DELIVERY — 전송 확인: WARN"
+   ]
+  },
+  {
+   "area": "pair_semantics",
+   "requirement": "목표 부재·페어 무결성",
+   "status": "PASS",
+   "evidence": [
+    "PAIRS DERIVED — 목표/용어 잔존 없음: PASS",
+    "REPLACEMENT CONTEXT — 페어 무결성: PASS"
+   ]
+  }
+ ],
+ "control_room_note": "HERMES Control Room은 본 파일을 읽기전용으로 노출한다 (파일 소비만 — 아키텍처 변경 아님, 브리지 지시 2026-09-11 참조)."
+}

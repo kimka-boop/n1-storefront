@@ -1,0 +1,2310 @@
+{
+ "run": "WEEKLY_COMPOSITION_20260911",
+ "input_catalog": "catalog_dropsiph_20260911.json",
+ "gate_version": "V2",
+ "evaluated_at": "2026-09-11T15:02:04.369925+00:00",
+ "summary": {
+  "QUALIFIED": 0,
+  "REJECTED": 0,
+  "UNVERIFIED": 60
+ },
+ "per_segment": {
+  "MALE": {
+   "QUALIFIED": 0,
+   "UNVERIFIED": 20,
+   "REJECTED": 0
+  },
+  "FEMALE": {
+   "QUALIFIED": 0,
+   "UNVERIFIED": 20,
+   "REJECTED": 0
+  },
+  "GENDERLESS": {
+   "QUALIFIED": 0,
+   "UNVERIFIED": 20,
+   "REJECTED": 0
+  }
+ },
+ "verdicts": [
+  {
+   "product_id": "PRD-N1-01",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.329923+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-02",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.329923+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-03",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.330917+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-04",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.330917+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-05",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.331930+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-06",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.332924+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-07",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.333918+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-08",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.334924+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-09",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.335918+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-10",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.335918+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-11",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.336918+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-12",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.336918+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-13",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.337917+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-14",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.337917+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-15",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.338918+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-16",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.339918+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-17",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.340920+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-18",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.342918+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-19",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.342918+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-20",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.343919+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-21",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.343919+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-22",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.344919+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-23",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.345919+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-24",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.345919+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-25",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.346920+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-26",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.346920+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-27",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.347920+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-28",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.348920+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-29",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.348920+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-30",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.349928+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-31",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.350920+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-32",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.350920+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-33",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.351921+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-34",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.351921+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-35",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.352922+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-36",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.352922+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-37",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.353922+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-38",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.354922+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-39",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.354922+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-40",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.355921+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-41",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.355921+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-42",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.356923+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-43",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.358924+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-44",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.358924+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-45",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.359923+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-46",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.360923+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-47",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.360923+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-48",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.361923+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-49",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.362923+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-50",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.362923+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-51",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.363923+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-52",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.364925+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-53",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.365924+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-54",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.365924+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-55",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.366924+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-56",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.366924+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-57",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.367925+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-58",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.367925+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-59",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.368925+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  },
+  {
+   "product_id": "PRD-N1-60",
+   "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
+   "supplier_channel": "DOMEMAE_DROPSHIP",
+   "checks": {
+    "channel_eligible": true,
+    "onboarding_confirmed": false,
+    "dropship_supported": false,
+    "single_unit_order_supported": false,
+    "end_customer_direct_shipping": false,
+    "live_order_tested": false,
+    "tracking_readable": true,
+    "confidence_threshold": false
+   },
+   "confidence": 0.0,
+   "author_supplied_confidence": 0.8,
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "channel DOMEMAE_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+    "dropship_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "single_unit_order_supported: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "end_customer_direct_shipping: evidence_kind 누락 — 증거 종류 계약 위반 (V2)",
+    "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+    "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.8는 미사용)"
+   ],
+   "gate_version": "V2",
+   "evaluated_at": "2026-09-11T15:02:04.369925+00:00",
+   "api_operability": {
+    "supplier_channel": "DOMEMAE_DROPSHIP",
+    "supplier_name": "도매매 배송대행 (domemae.com — 지앤지커머스)",
+    "scorecard_found": true,
+    "overall_operability_score": 0.0,
+    "automation_level": "NONE",
+    "manual_steps_required": "UNKNOWN",
+    "deprioritized": false,
+    "verified_at": "2026-09-11T00:00:00Z"
+   }
+  }
+ ]
+}
