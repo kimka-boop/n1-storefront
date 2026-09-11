@@ -48,7 +48,9 @@ export const GARMENT_KO: Record<string, string> = {
 
 const OUTER_KW = /(블루종|자켓|점퍼|가디건|코트|아우터|항공점퍼|패딩|야상)/i;
 const SIZE_ORDER = ["S", "M", "L", "XL", "2XL", "3XL"];
-const NUM_TO_ALPHA: Record<string, string> = { "95": "S", "100": "L", "105": "XL", "110": "2XL" };
+// 한국 호수↔알파 매핑 — Smart Fit 플로우의 표기(95(M)·100(L)·105(XL)·110(2XL))와 동일 기준 (§15 체인 일치)
+const NUM_TO_ALPHA: Record<string, string> = { "90": "S", "95": "M", "100": "L", "105": "XL", "110": "2XL", "115": "3XL" };
+const ALPHA_TO_NUM: Record<string, string> = { S: "90", M: "95", L: "100", XL: "105", "2XL": "110", "3XL": "115" };
 
 export function isOuterwear(name: string): boolean {
   return OUTER_KW.test(name || "");
@@ -72,6 +74,83 @@ export function fitPresetSize(name: string, size: string, fit: string, sizeOptio
   idx = Math.max(0, Math.min(idx + preferenceShift(name, fit), SIZE_ORDER.length - 1));
   const target = SIZE_ORDER[idx];
   return (sizeOptions || []).find((o) => o.toUpperCase() === target) ?? "";
+}
+
+/* ── Smart Fit → PDP 사이즈 추천 (§11·§15 — 2026-09-11 Owner repair)
+   프로필이 없거나 확신할 수 없으면 "" — 추천을 만들어내지 않는다(§13).
+   옵션 표기 3형식("2XL(95)", "90", "30~31")을 정규화해 비교한다. ── */
+
+/** 옵션/문맥 사이즈 문자열 → 비교용 기본 토큰: "2XL(95)"→"2XL", "95"→"M", "free"→"FREE" */
+function sizeBaseToken(v: string): string {
+  const raw = (v || "").trim().replace(/\(.*\)/, "").toUpperCase();
+  if (!raw) return "";
+  if (/^FREE|F$|^1\s*SIZE$|^원사이즈$/.test(raw)) return "FREE";
+  return NUM_TO_ALPHA[raw] || raw;
+}
+
+/** 두 사이즈 토큰이 같은 치수를 가리키는지 — "M" vs "95" vs "M(95)" 모두 동일 처리 */
+function sameSize(a: string, b: string): boolean {
+  const ta = sizeBaseToken(a);
+  const tb = sizeBaseToken(b);
+  if (!ta || !tb) return false;
+  if (ta === tb) return true;
+  // 알파↔호수 상호 매칭 (매핑 표에 없는 원값은 문자열 일치만 인정)
+  return (ALPHA_TO_NUM[ta] ?? "") === tb || (ALPHA_TO_NUM[tb] ?? "") === ta;
+}
+
+/** 하의 범위("30~31") 포함 판정 — 사용자 범위/단일 호수가 옵션 범위와 겹치는지 */
+function bottomRangeOverlap(user: string, option: string): boolean {
+  const nums = (v: string) => (v.match(/\d{2,3}/g) || []).map(Number);
+  const u = nums(user), o = nums(option);
+  if (!u.length || !o.length) return false;
+  const uMin = Math.min(...u), uMax = Math.max(...u);
+  const oMin = Math.min(...o), oMax = Math.max(...o);
+  return uMin <= oMax && oMin <= uMax;
+}
+
+export interface SizeRecommendation {
+  size: string;        // 상품 sizeOptions에 실제 있는 값 — 없으면 ""
+  basis: "usual+fit" | "usual"; // 선호 핏 보정을 적용했는지 (표시 문구용)
+}
+
+/** Smart Fit 추천 사이즈 — 프로필(선호 핏+평소 사이즈)이 있고 옵션에서 확정될 때만 반환(§11) */
+export function recommendSize(
+  product: Pick<FitProductInput, "name" | "category" | "sizeOptions" | "optionStock">,
+  ctx: FitContext | null | undefined,
+): SizeRecommendation | null {
+  if (!ctx || !ctx.preferredFit) return null;
+  const category = categoryOf(product);
+  if (category === "accessory") return null;
+  const userSize = (category === "bottom" ? ctx.bottomSize : ctx.topSize) || "";
+  if (!userSize) return null;
+  const options = (product.sizeOptions || []).filter(Boolean);
+  if (!options.length) return null;
+  // FREE 원사이즈만 있는 옵션군 — 개인 추천이 아니라 단일 선택이므로 추천을 만들지 않는다
+  if (options.length === 1 && sizeBaseToken(options[0]) === "FREE") return null;
+
+  const pick = (target: string): SizeRecommendation | null => {
+    const hit = options.find((o) => sameSize(o, target));
+    return hit ? { size: hit, basis: "usual+fit" } : null;
+  };
+
+  if (category === "bottom") {
+    // 정확 일치 → 범위 겹침(평소 호수 기준) — 선호 핏 보정은 하의 범위에 적용하지 않는다(치수 산수 근거 없음)
+    const exact = options.find((o) => o === userSize || sameSize(o, userSize));
+    if (exact) return { size: exact, basis: "usual" };
+    const overlap = options.find((o) => bottomRangeOverlap(userSize, o));
+    return overlap ? { size: overlap, basis: "usual" } : null;
+  }
+
+  // 상의 — 평소 사이즈 + 선호 핏 보정(preferenceShift) → 대상 알파 토큰
+  const base = sizeBaseToken(userSize);
+  let idx = SIZE_ORDER.indexOf(base);
+  if (idx === -1) return null;
+  idx = Math.max(0, Math.min(idx + preferenceShift(product.name, ctx.preferredFit), SIZE_ORDER.length - 1));
+  const shifted = pick(SIZE_ORDER[idx]);
+  if (shifted) return shifted;
+  // 보정 대상이 옵션에 없으면 평소 사이즈 그대로 — 이보다 큰 추정은 만들지 않는다
+  const usual = options.find((o) => sameSize(o, userSize));
+  return usual ? { size: usual, basis: "usual" } : null;
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -262,19 +341,20 @@ export function interpretFit(
   if (!factParts.length) factParts.push("아직 확인된 핏 정보가 부족해요");
   const productFact = factParts.join(". ") + ".";
 
-  /* ── INTERPRETATION — 방향 비교 (실루엣 근거가 있을 때만) ── */
+  /* ── INTERPRETATION — 방향 비교 (§14: 개인화 결과는 '핏', 의류 형태 분석은 '실루엣')
+     실루엣(sil)과 선호 핏의 차이를 고객의 핏 결과 언어로 서술한다 ── */
   let interpretation: string;
   if (!sil) {
-    interpretation = "이 상품의 실루엣 표기가 아직 확인 중이에요 — 착용 컷으로 먼저 봐주세요.";
+    interpretation = "이 상품의 실루엣 표기가 확인되지 않았어요 — 착용 컷으로 먼저 봐주세요.";
   } else if (sil === "mixed") {
     interpretation = "상품 표기에 서로 다른 핏 단어가 섞여 있어 실루엣을 단정하지 않을게요.";
   } else {
     const diff = RANK[sil] - RANK[ctx.preferredFit];
-    if (diff === 0) interpretation = "선호하시는 방향과 가까운 실루엣이에요.";
-    else if (diff === 1) interpretation = "선호하시는 것보다 한 단계 여유가 있는 실루엣이에요.";
-    else if (diff > 1) interpretation = "선호하시는 것보다 여유가 많은 실루엣이에요.";
-    else if (diff === -1) interpretation = "선호하시는 것보다 몸에 닿는 실루엣이에요.";
-    else interpretation = "꽤 몸에 닿는 실루엣이에요.";
+    if (diff === 0) interpretation = "선호하시는 핏과 가까운 핏이에요.";
+    else if (diff === 1) interpretation = "선호하시는 핏보다 한 단계 여유 있게 떨어지는 핏이에요.";
+    else if (diff > 1) interpretation = "선호하시는 핏보다 여유가 많은 핏이에요.";
+    else if (diff === -1) interpretation = "선호하시는 핏보다 몸에 더 닿는 핏이에요.";
+    else interpretation = "선호하시는 핏보다 꽤 몸에 닿는 핏이에요.";
   }
 
   /* ── SIZE HINT — READY에서만, 수치표에 실제 있는 행 기준 (§3: 확정 아닌 기준 안내) ── */
@@ -289,9 +369,9 @@ export function interpretFit(
     }
   }
 
-  /* ── LIMITATION — 현재 데이터로 확정할 수 없는 부분 (§28: 상태를 자연스럽게) ── */
+  /* ── LIMITATION — 현재 데이터로 확정할 수 없는 부분 (§28: 상태를 자연스럽게, §38: '준비 중' 금지) ── */
   const lims: string[] = [];
-  if (!chart.real) lims.push("실측 수치표가 아직 준비 중이라 호수는 확정해 드리기 어려워요 — 착용 컷과 함께 확인해 주세요");
+  if (!chart.real) lims.push("이 상품은 공개된 실측 수치가 없어요 — 착용 컷과 표기 정보로 함께 확인해 주세요");
   if (!userSize) lims.push("평소 사이즈를 알려주시면 더 가까이 안내할 수 있어요");
   if (sil === "mixed") lims.push("상품 표기의 핏 단어가 섞여 있어 신중한 확인이 필요해요");
   if (soldOut) lims.push("다만 지금은 품절 상태예요 — 참고용으로 봐주세요");

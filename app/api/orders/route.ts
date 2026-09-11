@@ -76,7 +76,11 @@ interface OrderBody {
     postal_code?: string; address1?: string; address2?: string; delivery_memo?: string;
     depositor?: string; email?: string; member?: boolean;
   };
-  items?: { sku?: string; color?: string; size?: string; qty?: number; colorIndex?: number }[];
+  items?: {
+    sku?: string; color?: string; size?: string; qty?: number; colorIndex?: number;
+    /** 공급사 원시 옵션 추적 (Owner repair §10·§36) — PDP에서 선택 옵션과 함께 전달 */
+    option_code?: string; option_raw?: string;
+  }[];
   source?: string;
   payment_method?: string;
   idempotency_key?: string;
@@ -143,14 +147,21 @@ async function createOrderRecord(body: OrderBody): Promise<CreateResult> {
   // 이전까지 시트 total은 상품금만이었으나, 결제 대금은 서버가 끝까지 계산하는 것이 계약이다
   // (근거 분해는 상품금액/배송비/할인 컬럼으로 함께 기록).
   let subtotal = 0;
-  const resolved: { sku: string; color: string; size: string; qty: number; unit_price: number; supplier: string; supplier_product_id: string; colorIndex: number; name: string }[] = [];
+  const resolved: { sku: string; color: string; size: string; qty: number; unit_price: number; supplier: string; supplier_product_id: string; colorIndex: number; name: string; option_code?: string; option_raw?: string }[] = [];
   for (const it of items) {
     const p = pRows.find((r) => r.get("상품ID") === it.sku);
     if (!p) throw Object.assign(new Error(`존재하지 않는 상품: ${it.sku}`), { status: 400 });
     const price = Number(String(p.get("판매가") || "0").replace(/[^\d]/g, "")) || 0;
     const qty = Math.max(1, Math.min(10, Number(it.qty) || 1));
     subtotal += price * qty;
-    resolved.push({ sku: it.sku, color: it.color || "", size: it.size || "", qty, unit_price: price, supplier: String(p.get("공급사명") || ""), supplier_product_id: String(p.get("공급사코드") || ""), colorIndex: (typeof it.colorIndex === "number" ? it.colorIndex : -1), name: String(p.get("상품명") || it.sku) });
+    resolved.push({
+      sku: it.sku, color: it.color || "", size: it.size || "", qty, unit_price: price,
+      supplier: String(p.get("공급사명") || ""), supplier_product_id: String(p.get("공급사코드") || ""),
+      colorIndex: (typeof it.colorIndex === "number" ? it.colorIndex : -1),
+      name: String(p.get("상품명") || it.sku),
+      ...(typeof it.option_code === "string" && it.option_code ? { option_code: it.option_code } : {}),
+      ...(typeof it.option_raw === "string" && it.option_raw ? { option_raw: it.option_raw } : {}),
+    });
   }
   const shippingFee = getShippingFee(subtotal);
   const discount = 0;

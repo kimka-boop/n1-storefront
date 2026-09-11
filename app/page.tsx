@@ -645,7 +645,6 @@ export default function Home() {
   const closeDetail = () => setSelected(null);
   const nextSlide = (e?: React.MouseEvent) => { e?.stopPropagation(); setSlide((s) => (s + 1) % Math.max(slideIds.length, 1)); };
   const prevSlide = (e?: React.MouseEvent) => { e?.stopPropagation(); setSlide((s) => (s - 1 + slideIds.length) % Math.max(slideIds.length, 1)); };
-  const openCs = () => window.dispatchEvent(new Event("n1:open-cs"));
 
   // ── Apple 01 원칙의 N°1 번역: hero 텍스트가 스크롤에 조용히 물러나며
   //    컬렉션으로 핸드오프 — transform/opacity만, rAF 스로틀 ──
@@ -989,21 +988,21 @@ export default function Home() {
                   <>
                     <div className="stock-line">
                       <span className={`stock-badge ${selected.stockStatus === "판매중" ? "in" : "out"}`}>
-                        {buyState === "unconfirmed" ? "재고 확인 중" : selected.stockStatus}
+                        {buyState === "preparing" ? "옵션 확인 중" : selected.stockStatus}
                       </span>
                     </div>
                     {buyState === "ready" ? (
                       <button className="buy-btn" onClick={() => setOrderStage("form")}>구매하기</button>
                     ) : buyState === "soldout" ? (
-                      <button className="buy-btn" disabled>품절</button>
+                      <button className="buy-btn" disabled>일시 품절</button>
                     ) : buyState === "choose" ? (
                       <button className="buy-btn" disabled>{optTouched ? "옵션을 선택해 주세요" : "옵션 선택"}</button>
                     ) : (
+                      /* §8 — '문의하기'는 구매 CTA가 아니다: 데이터 미비 시 정직한 대기 상태만 */
                       <div className="unconfirmed-box">
                         <p className="unconfirmed-note">
-                          옵션별 재고가 확인 중입니다 — 고객센터로 문의해 주시면 준비를 도와드립니다.
+                          공급 옵션 확인이 필요한 상품이에요 — 잠시 후 다시 열어봐 주세요.
                         </p>
-                        <button className="buy-btn buy-btn-quiet" onClick={openCs}>고객센터로 문의하기</button>
                       </div>
                     )}
                     {buyState === "ready" && <p className="buy-note">결제 완료 후 신속하게 출고됩니다</p>}

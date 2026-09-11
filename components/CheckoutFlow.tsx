@@ -30,6 +30,8 @@ interface CheckoutLine {
   qty: number;
   unit_price: number;
   image?: string;
+  /** 공급사 원시 옵션 (Owner repair §10·§36) — CartItem에서 그대로 전달 */
+  raw_supplier_option?: { code: string; raw: string };
 }
 
 const DEPOSIT = { bank: "케이뱅크", account: "100127890230", holder: "김성빈" };
@@ -151,6 +153,7 @@ export default function CheckoutFlow({ stage }: { stage: "form" | "payment" | "p
         cartItems.map((i) => ({
           sku: i.sku, name: i.name, color: i.color, size: i.size,
           qty: i.qty, unit_price: i.unit_price, image: i.image,
+          raw_supplier_option: i.raw_supplier_option,
         })),
       );
       setSource("cart");
@@ -210,7 +213,10 @@ export default function CheckoutFlow({ stage }: { stage: "form" | "payment" | "p
             email: form.email, // 게스트도 주문 이메일은 저장 (§13·§15·§62)
             member: isMember,
           },
-          items: lines.map((i) => ({ sku: i.sku, color: i.color, size: i.size, qty: i.qty })),
+          items: lines.map((i) => ({
+            sku: i.sku, color: i.color, size: i.size, qty: i.qty,
+            ...(i.raw_supplier_option ? { option_code: i.raw_supplier_option.code, option_raw: i.raw_supplier_option.raw } : {}),
+          })),
           source,
           payment_method: payMethod, // 서버가 어댑터 상태로 최종 결정 (클라이언트는 요청일 뿐)
           idempotency_key: currentIdempotencyKey(), // 동일 시도 재제출 = 동일 키 → 서버가 1회만 생성

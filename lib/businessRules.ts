@@ -40,6 +40,9 @@ export const PDP_SHIPPING_COPY = [
   "도서·산간 지역은 추가 배송비 또는 배송기간이 발생할 수 있으며 주문 확인 후 안내됩니다.",
 ] as const;
 
+/** PDP 구매 섹션 배송 규칙 한 줄 (Owner repair §7) — 위 상수에서만 파생 */
+export const PDP_OPTION_SHIPPING_LINE = `기본 배송비 ${SHIPPING_FEE_LABEL} · ${Math.floor(FREE_SHIPPING_OVER / 10000)}만원 이상 구매 시 ${FREE_SHIPPING_LABEL}`;
+
 export const PDP_RETURN_COPY = [
   "상품 수령 후 7일 이내 마이페이지 또는 고객센터 문의로 신청할 수 있습니다.",
   "택 제거·착용 흔적·세탁 등 상품 가치가 훼손된 경우 교환/반품이 제한될 수 있습니다.",

@@ -36,6 +36,8 @@ export interface CartItem {
   unit_price: number;
   image?: string;
   stock_snapshot?: number | null; // 담기 시점 옵션 재고 (표시 참고용 — 서버가 원본)
+  /** 공급사 원시 옵션 추적 (Owner repair §10·§36) — 주문 생성 시 공급 옵션 코드·원문 */
+  raw_supplier_option?: { code: string; raw: string };
   added_at?: string;
 }
 
@@ -138,6 +140,9 @@ export function parseCart(raw: string | null | undefined): CartItem[] {
           added_at: typeof it.added_at === "string" ? it.added_at : undefined,
         };
         if (typeof it.image === "string" && it.image) clean.image = it.image;
+        if (it.raw_supplier_option && typeof it.raw_supplier_option.code === "string" && typeof it.raw_supplier_option.raw === "string") {
+          clean.raw_supplier_option = { code: it.raw_supplier_option.code, raw: it.raw_supplier_option.raw };
+        }
         if (typeof it.stock_snapshot === "number") clean.stock_snapshot = it.stock_snapshot;
         return clean;
       });

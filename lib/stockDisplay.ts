@@ -145,23 +145,19 @@ export function pdpStockState(
   return { ...NEUTRAL_OK, fresh: true, sizes };
 }
 
-export type EffectiveBuy = "ready" | "choose" | "soldout" | "unconfirmed";
+export type EffectiveBuy = "ready" | "choose" | "soldout" | "preparing";
 
 /**
- * PDP 구매 CTA 상태 — B 재고 파이프라인 판정을 우선하고, 확인 데이터가 없을 때만
- * 기존 purchaseState(Products 시트 옵션별재고) 폴백을 쓴다.
+ * PDP 구매 CTA 상태 — Owner repair §8·§26 (2026-09-11).
+ * CTA의 기준은 Product Master(시트 공급사 옵션 가용)다. 재고 파이프라인은
+ * FRESH 확인 품절만 덧씌우고, 숫자 카운트 표시는 FRESH 수치에만 허용한다.
+ * STALE/조회 실패가 CTA를 가리는 구조(구 unconfirmed 강제)는 폐지 —
+ * 룩북 수준의 재고 신선도가 구매 가능 여부를 결정하지 않는다.
  */
 export function effectiveBuyState(
   sheetBuy: EffectiveBuy,
   stock: PdpStockState,
-  sizeChoices: string[],
-  selSize: string,
 ): EffectiveBuy {
-  if (stock.soldout) return "soldout";
-  if (stock.lookup === "failed") return "unconfirmed";
-  if (stock.buyable) {
-    // 사이즈를 골라야 옵션이 확정된다 — 미선택이면 choose
-    return sizeChoices.length > 1 && !selSize ? "choose" : "ready";
-  }
+  if (stock.soldout) return "soldout"; // 재고 파이프라인이 FRESH하게 확인한 품절만 덧씌운다
   return sheetBuy;
 }

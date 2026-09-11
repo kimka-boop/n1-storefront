@@ -677,3 +677,76 @@
 @media (max-width: 640px) {
   .colorChip { min-height: 44px; padding: 10px 16px; }
 }
+
+/* ═══ OWNER PDP REPAIR (2026-09-11) — append-only ═══ */
+
+/* §7 — 구매 섹션: 가격 + 배송 규칙이 옵션 레이어 안에 함께 있다 */
+.optionMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 26px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #edeae4;
+}
+.optionPrice {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #111;
+}
+.shipRule {
+  font-size: 12.5px;
+  color: #66685f;
+}
+
+/* §7 — 색상/사이즈 행 라벨 — 조용한 킥커 + Smart Fit 추천 배지 (§11) */
+.optGroup { margin-bottom: 24px; }
+.optLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #66685f;
+}
+.fitPickBadge {
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: #555e4c;
+  border: 1px solid #b9bfae;
+  border-radius: 999px;
+  padding: 2px 9px;
+  background: rgba(85, 94, 76, 0.06);
+  white-space: nowrap;
+}
+
+/* §4·§5 — 상품 정보: 라벨 열 + 내용 열이 같은 x에서 시작하는 시맨틱 그리드.
+   다중 행 행에서 라벨은 내용 블록 상단에 정렬. 행 리듬은 대칭 패딩으로만. */
+.facts {
+  grid-template-columns: 132px minmax(0, 1fr);
+  column-gap: 36px;
+  row-gap: 0;
+  align-items: start;
+}
+.facts dt {
+  margin: 0;
+  padding: 16px 0 0;
+  align-self: start;
+}
+.facts dd {
+  margin: 0;
+  padding: 16px 0;
+}
+@media (max-width: 640px) {
+  /* §5 — 모바일: 라벨이 내용 위에 스택 — 데스크톱 고정폭을 복사하지 않는다 */
+  .facts {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+  }
+  .facts dt { padding: 14px 0 0; }
+  .facts dd { padding: 6px 0 0; }
+}

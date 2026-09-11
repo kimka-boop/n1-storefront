@@ -8,7 +8,7 @@
  * - 챕터별 실제 샷 바인딩(기존 1장 반복 → 정면/45°/옆면/후면/제품컷, lib/media.ts)
  * - 각도는 수동 선택(자동 회전 금지), 전환은 200ms 크로스페이드
  * - M-51 45° 컷 제외(라운드넥 불일치), W-52 스트립은 1컷만(변환 단계)
- * - purchaseState(ready/choose/soldout/unconfirmed) 기반 정직한 구매 상태 —
+ * - purchaseState(ready/choose/soldout/preparing) 기반 정직한 구매 상태 —
  *   재고 데이터가 없으면 구매 가능처럼 보이지 않는다 (미션 §10)
  * - 선택 색상의 원시 값(raw)이 구매 모달까지 전달 (quickBuyUrl)
  * - 소재 영역 AI 이미지 고지(스타일링 참고용)
@@ -26,7 +26,7 @@ import SmartFitFlow from "@/components/SmartFitFlow";
 import { useAuth } from "@/components/AuthProvider";
 import { useCart } from "@/components/CartProvider";
 import { stashBuyNow } from "@/lib/checkout";
-import { PDP_SHIPPING_COPY } from "@/lib/businessRules";
+import { PDP_OPTION_SHIPPING_LINE, PDP_SHIPPING_COPY } from "@/lib/businessRules";
 import type { CartItem } from "@/lib/cart";
 import { PRODUCT_STORY } from "@/lib/productContent";
 import { mediaFor } from "@/lib/media";
@@ -34,10 +34,9 @@ import { productColors, purchaseState, quickBuyUrl } from "@/lib/experience";
 import {
   pdpStockState,
   effectiveBuyState,
-  STOCK_LOOKUP_FAILURE_NOTE,
   StockViewLite,
 } from "@/lib/stockDisplay";
-import { interpretFit, categoryOf, chartInfo } from "@/lib/fit";
+import { interpretFit, categoryOf, chartInfo, recommendSize } from "@/lib/fit";
 import { MY_DIMENSIONS_LABEL, pairFitLine } from "@/lib/fitDisplay";
 import {
   genderKo,
@@ -84,6 +83,8 @@ interface Product {
   colorOptions?: string[];
   sizeOptions?: string[];
   optionStock?: Record<string, number>;
+  /** 공급사 원시 옵션 (§10) — lib/catalog가 공급옵션원본에서 파싱 */
+  rawSupplierOptions?: Array<{ code: string; raw: string; color?: string; size?: string; price?: number; status?: string }>;
   /** 왜 이 제품인가 — 소싱 파이프라인 생성 (§30). 없으면 데이터 QA 위반 */
   whyThisProduct?: string;
 }
@@ -124,6 +125,9 @@ export default function ProductPage() {
   const router = useRouter();
   const [showFitFlow, setShowFitFlow] = useState(false);
   const [buyQty, setBuyQty] = useState(1);
+  // ── Owner repair §11·§12 — Smart Fit 추천 사이즈: 자동 선택되지만 고객 수동 선택이 이긴다 ──
+  const [fitPick, setFitPick] = useState("");
+  const [sizeOverridden, setSizeOverridden] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -206,7 +210,7 @@ export default function ProductPage() {
     [stockView, stockLookupFailed, selColor, selSize],
   );
   const sheetBuy = useMemo(
-    () => (product ? purchaseState(product, selColor, selSize) : ("unconfirmed" as const)),
+    () => (product ? purchaseState(product, selColor, selSize) : ("preparing" as const)),
     [product, selColor, selSize],
   );
   // 사이즈 후보 — 시트 sizeOptions 우선, 재고 파이프라인이 확인한 사이즈로 보완
@@ -222,6 +226,35 @@ export default function ProductPage() {
   useEffect(() => {
     if (buyQty > maxQty) setBuyQty(maxQty);
   }, [maxQty, buyQty]);
+
+  // ── Owner repair §11 — Smart Fit 추천 사이즈 계산 → 자동 선택 (프로필 없으면 추천 없음 §13).
+  //    고객이 수동으로 사이즈를 고르면(§12) sizeOverridden가 세트되어 이후 재계산이 덮지 않는다. ──
+  const fitProductRef = useMemo(
+    () =>
+      product
+        ? {
+            name: product.name,
+            category: product.category,
+            fitShape: product.fit?.shape,
+            stretch: product.fit?.stretch,
+            sizeChart: product.sizeChart,
+            sizeOptions: product.sizeOptions,
+            optionStock: product.optionStock,
+            stockStatus: product.stockStatus,
+            modelInfo: product.modelInfo,
+          }
+        : null,
+    [product],
+  );
+  const fitRec = useMemo(
+    () => (fitProductRef ? recommendSize(fitProductRef, authFit) : null),
+    [fitProductRef, authFit],
+  );
+  useEffect(() => {
+    const rec = fitRec?.size ?? "";
+    setFitPick(rec);
+    if (rec && !sizeOverridden) setSelSize(rec);
+  }, [fitRec, sizeOverridden]);
 
   if (state === "loading") {
     return <main className={styles.page}><p className={styles.loading}>불러오는 중</p></main>;
@@ -258,18 +291,9 @@ export default function ProductPage() {
 
   // ── 나에게 맞게 보기: interpretFit 4층 해석 (FACT → CONTEXT → INTERPRETATION →
   //    LIMITATION 순서, lib/fit.ts). 컨텍스트는 AuthProvider가 소유하므로 Scene을
-  //    벗어나 돌아와도 즉시 재계산되고, 상품을 바꿔도 설정은 유지된다 (§22). ──
-  const fitInput = {
-    name: product.name,
-    category: product.category,
-    fitShape: (product as { fit?: FitInfo }).fit?.shape,
-    stretch: (product as { fit?: FitInfo }).fit?.stretch,
-    sizeChart: product.sizeChart,
-    sizeOptions: product.sizeOptions,
-    optionStock: product.optionStock,
-    stockStatus: product.stockStatus,
-    modelInfo: product.modelInfo,
-  };
+  //    벗어나 돌아와도 즉시 재계산되고, 상품을 바꿔도 설정은 유지된다 (§22).
+  //    fitInput은 위 fitProductRef와 동일 형태 — 훅 순서 때문에 early-return 전용 별도 참조. ──
+  const fitInput = fitProductRef!;
   const fitCategory = categoryOf({ name: product.name, category: product.category });
   const fitInterp = authFit ? interpretFit(fitInput, authFit) : null;
   const chartReal = chartInfo(product.sizeChart, fitCategory).real;
@@ -287,17 +311,20 @@ export default function ProductPage() {
 
   const colors = productColors(product.colorOptions); // {value: 원시, label: 표시}
   const activeView = media?.views.find((v) => v.key === viewKey) ?? media?.views[0];
-  const effBuy = effectiveBuyState(sheetBuy, stockUi, sizeChoices, selSize);
-  // §34 VALIDATING — /api/stock 응답 대기 구간. sheetBuy 폴백이 잠깐 잘못된 CTA를
-  // 그리는 플리커를 막는다 (결과 전까지는 어떤 구매 약속도 하지 않는다)
-  const stockValidating = stockView === null && !stockLookupFailed;
+  const effBuy = effectiveBuyState(sheetBuy, stockUi);
+  // §8 — 시트 옵션 가용이 CTA 기준. /api/stock 응답 대기가 CTA를 가리지 않는다(§26 근본원인 제거).
+  // FRESH 숫자 카운트(stockUi.countLabel)와 FRESH 확인 품절(effectiveBuyState)만 파이프라인이 덧씌운다.
 
-  // ── 구매 (미션 §6): 장바구니에 담기 / 바로 구매 — 원시 옵션 값 그대로 전달 (미션 §8) ──
+  // ── 구매 (Owner repair §7·§21): 색상·사이즈·수량·가격·배송 → 장바구니 담기 / 바로 구매.
+  //    선택 옵션은 공급사 원시 옵션(code·raw)과 함께 전달 — 주문 스냅샷 추적성 (§10·§36) ──
   const variantStockSnap =
     stockUi.count ??
     (typeof product.optionStock?.[selColor && selSize ? `${selColor}_${selSize}` : selSize] === "number"
       ? product.optionStock![selColor && selSize ? `${selColor}_${selSize}` : selSize]
       : null);
+  const rawOptionMatch = (product.rawSupplierOptions || []).find(
+    (o) => (o.color || "") === (selColor || "") && (o.size || "") === (selSize || ""),
+  );
   const buildCartItem = (): CartItem => ({
     sku: product.id,
     name: product.name,
@@ -307,6 +334,7 @@ export default function ProductPage() {
     unit_price: product.price,
     image: media?.front,
     stock_snapshot: variantStockSnap,
+    ...(rawOptionMatch ? { raw_supplier_option: { code: rawOptionMatch.code, raw: rawOptionMatch.raw } } : {}),
   });
   const handleAddToCart = () => {
     addCartLine(buildCartItem());
@@ -316,10 +344,30 @@ export default function ProductPage() {
     stashBuyNow(buildCartItem()); // 현재 선택만 — 카트의 다른 상품 미포함
     router.push("/checkout");
   };
+  const handleColorPick = (value: string) => {
+    setSelColor(value);
+    // 색상이 바뀌면 선택 사이즈가 그 색상에서 판매종료인지 확인 — 맞으면 추천(또는 초기화)
+    if (!selSize) return;
+    const flag = product.optionStock?.[`${value}_${selSize}`];
+    if (typeof flag === "number" && flag <= 0) {
+      const rec = fitRec?.size ?? "";
+      const recFlag = rec ? product.optionStock?.[`${value}_${rec}`] : undefined;
+      if (rec && (typeof recFlag !== "number" || recFlag > 0)) {
+        setSelSize(rec);
+        setSizeOverridden(false);
+      } else {
+        setSelSize("");
+        setSizeOverridden(false);
+      }
+    }
+  };
+  const handleSizePick = (size: string) => {
+    setSelSize(size); // 고객의 명시적 선택 — 카트/바로구매는 이 값으로만 (§12)
+    setSizeOverridden(true);
+  };
 
   const scrollToDecision = () =>
     decisionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  const openCs = () => window.dispatchEvent(new Event("n1:open-cs"));
 
   return (
     <main className={styles.page}>
@@ -403,40 +451,59 @@ export default function ProductPage() {
         </div>
       </SceneSection>
 
-      {/* ── Scene 6 DECISION — 옵션 · 상태 · 구매 (Glass ③ — 불투명 패널) ── */}
+      {/* ── Scene 6 DECISION — 옵션 · 상태 · 구매 (Glass ③ — 불투명 패널)
+          Owner repair §7: 색상 · 사이즈 · 수량 · 가격 · 배송 규칙 · 장바구니 담기 · 바로 구매.
+          §8: '문의하기'는 구매 CTA가 아니다 — 자격 있는 활성 상품은 항상 실제 구매 플로우. ── */}
       <div ref={decisionRef}>
         <SceneSection id="scene6" kicker="Decision" title="구매">
           <div className={styles.optionLayer}>
+            <div className={styles.optionMeta}>
+              <p className={styles.optionPrice}>{won(product.price)}</p>
+              <p className={styles.shipRule}>{PDP_OPTION_SHIPPING_LINE}</p>
+            </div>
             {colors.length ? (
-              <div className={styles.colorRow} role="radiogroup" aria-label="색상 선택">
-                {colors.map((c) => (
-                  <button
-                    key={c.value}
-                    type="button"
-                    role="radio"
-                    aria-checked={selColor === c.value}
-                    className={`${styles.colorChip} ${selColor === c.value ? styles.colorChipOn : ""}`}
-                    onClick={() => setSelColor(c.value)}
-                  >
-                    {c.label}
-                  </button>
-                ))}
+              <div className={styles.optGroup}>
+                <p className={styles.optLabel}>색상</p>
+                <div className={styles.colorRow} role="radiogroup" aria-label="색상 선택">
+                  {colors.map((c) => (
+                    <button
+                      key={c.value}
+                      type="button"
+                      role="radio"
+                      aria-checked={selColor === c.value}
+                      className={`${styles.colorChip} ${selColor === c.value ? styles.colorChipOn : ""}`}
+                      onClick={() => handleColorPick(c.value)}
+                    >
+                      {c.label}
+                    </button>
+                  ))}
+                </div>
               </div>
             ) : null}
             {sizeChoices.length ? (
-              <div className={styles.sizeRow} role="radiogroup" aria-label="사이즈 선택">
-                {sizeChoices.map((s) => (
-                  <button
-                    key={s}
-                    type="button"
-                    role="radio"
-                    aria-checked={selSize === s}
-                    className={`${styles.sizeChip} ${selSize === s ? styles.colorChipOn : ""}`}
-                    onClick={() => setSelSize(s)}
-                  >
-                    {s}
-                  </button>
-                ))}
+              <div className={styles.optGroup}>
+                <p className={styles.optLabel}>
+                  사이즈
+                  {fitPick && selSize === fitPick ? (
+                    <span className={styles.fitPickBadge} title="스마트 핏 프로필 기준 추천 사이즈">
+                      Smart Fit 추천
+                    </span>
+                  ) : null}
+                </p>
+                <div className={styles.sizeRow} role="radiogroup" aria-label="사이즈 선택">
+                  {sizeChoices.map((s) => (
+                    <button
+                      key={s}
+                      type="button"
+                      role="radio"
+                      aria-checked={selSize === s}
+                      className={`${styles.sizeChip} ${selSize === s ? styles.colorChipOn : ""}`}
+                      onClick={() => handleSizePick(s)}
+                    >
+                      {s}
+                    </button>
+                  ))}
+                </div>
               </div>
             ) : null}
             {/* [SESSION H · TASK 11] 검증된 숫자 옵션 재고만 표시 — 작고 조용한 metadata.
@@ -444,31 +511,23 @@ export default function ProductPage() {
             {stockUi.countLabel ? (
               <p className={styles.stockCount}>{stockUi.countLabel}</p>
             ) : null}
-            {/* ── §34 구매 CTA 상태 — OPTIONS_REQUIRED / READY / OUT_OF_STOCK / VALIDATING /
-                ERROR(+ 데이터 미스테이징 quiet path). 단일 disabled 남발 금지 ── */}
-            {stockValidating && effBuy !== "soldout" ? (
-              <button type="button" className={styles.cta} disabled aria-live="polite">재고 확인 중</button>
-            ) : effBuy === "soldout" || soldOut ? (
+            {/* ── §8 구매 CTA 상태 — READY / CHOOSE / SOLDOUT / PREPARING.
+                '구매 가능 여부 문의하기' 폐지 — 자격 있는 상품은 문의가 아니라 구매다. ── */}
+            {effBuy === "soldout" || soldOut ? (
               <>
-                <button type="button" className={styles.cta} disabled>품절</button>
-                <p className={styles.holdNotice}>공급 확인 정보가 보강 중인 상품입니다.</p>
+                <button type="button" className={styles.cta} disabled>일시 품절</button>
+                <p className={styles.holdNotice}>
+                  선택한 옵션이 지금 품절이에요 — 다른 옵션이나 색상을 확인해 주세요.
+                </p>
               </>
             ) : effBuy === "choose" ? (
               <button type="button" className={styles.cta} disabled>옵션을 선택해 주세요</button>
-            ) : effBuy === "unconfirmed" ? (
+            ) : effBuy === "preparing" ? (
               <>
-                {stockUi.lookup === "failed" ? (
-                  <>
-                    {/* §34 ERROR — 조회 실패는 미확인과 다른, 실패대로의 상태 */}
-                    <button type="button" className={styles.cta} disabled>구매 가능 여부를 확인할 수 없습니다</button>
-                    <p className={styles.holdNotice}>{STOCK_LOOKUP_FAILURE_NOTE}</p>
-                  </>
-                ) : (
-                  /* 데이터 미스테이징(재고 레코드 없음) — 구매 가능처럼 보이지 않는 조용한 문의 경로 */
-                  <button type="button" className={`${styles.cta} ${styles.ctaQuiet}`} onClick={openCs}>
-                    구매 가능 여부 문의하기
-                  </button>
-                )}
+                <button type="button" className={styles.cta} disabled>옵션 확인 중</button>
+                <p className={styles.holdNotice}>
+                  이 상품은 공급 옵션 확인이 필요해요 — 잠시 후 다시 열어봐 주세요.
+                </p>
               </>
             ) : (
               <>
@@ -496,7 +555,7 @@ export default function ProductPage() {
                 </div>
                 <div className={styles.buyRow}>
                   <button type="button" className={styles.cta} onClick={handleAddToCart}>
-                    장바구니에 담기
+                    장바구니 담기
                   </button>
                   <button type="button" className={`${styles.cta} ${styles.ctaBuyNow}`} onClick={handleBuyNow}>
                     바로 구매
@@ -563,7 +622,7 @@ export default function ProductPage() {
             <p className={styles.yourFitKicker}>Your fit</p>
             <p className={styles.yourFitText}>선호하는 핏과 평소 사이즈를 알려주시면 이 상품을 나에게 맞게 읽어드려요.</p>
             {!chartReal && (
-              <p className={styles.yourFitNote}>이 상품은 실측 수치표가 아직 준비 중이에요 — 착용 컷과 표기 정보로 함께 확인해 주세요.</p>
+              <p className={styles.yourFitNote}>이 상품은 공개된 실측 수치가 없어요 — 착용 컷과 표기 정보로 함께 확인해 주세요.</p>
             )}
             <button className={styles.yourFitEntry} style={{ marginTop: 14 }} onClick={() => setShowFitFlow(true)}>
               스마트 핏 →
@@ -589,10 +648,12 @@ export default function ProductPage() {
               <dd><MaterialComposition material={material} /></dd>
             </>
           ) : null}
-          {sizes ? (
+          {/* §20 — 실측 표가 실제로 존재할 때만 치수 행을 렌더한다. 확인된 라벨이 없으면
+              행 자체를 생략한다 — 내용 없는 "실측치 공개 — 위 표 참조" 주장 금지(§17). */}
+          {sizes && chartReal ? (
             <>
               <dt>치수</dt>
-              <dd>{sizes}{(product.sizeChart || "").trim() ? " — 위 표 참조" : ""}</dd>
+              <dd>{sizes} — 사이즈별 실측 수치는 위 핏 섹션의 수치표에 있어요.</dd>
             </>
           ) : null}
           {washing ? (

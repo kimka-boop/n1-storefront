@@ -25,6 +25,8 @@ export interface CatalogProduct {
   colorOptions: string[];
   sizeOptions: string[];
   optionStock: Record<string, number>;
+  /** 공급사 원시 옵션 (§10 보존) — 공급옵션원본 컬럼 JSON, 주문 스냅샷 추적성용 */
+  rawSupplierOptions: Array<{ code: string; raw: string; color?: string; size?: string; price?: number; status?: string }>;
   /** 왜 이 제품인가 — 소싱 파이프라인이 생성(§30), 시트 선정이유 컬럼 */
   whyThisProduct: string;
   /** 근거 출처 (§29): SUPPLIER / HERMES_MD / MATERIAL_GUIDANCE / SUPPLIER_HTML / UNKNOWN */
@@ -77,6 +79,7 @@ export async function fetchCatalog(): Promise<CatalogProduct[]> {
     colorOptions: (r.get("색상옵션") || "").split(",").map((s: string) => s.trim()).filter(Boolean),
     sizeOptions: (r.get("사이즈옵션") || "").split(",").map((s: string) => s.trim()).filter(Boolean),
     optionStock: parseStock(r.get("옵션별재고") || ""),
+    rawSupplierOptions: parseRawOptions(r.get("공급옵션원본") || ""),
     whyThisProduct: UNKNOWN(r.get("선정이유")),
     materialSource: UNKNOWN(r.get("소재출처")),
     careSource: UNKNOWN(r.get("세탁출처")),
@@ -84,6 +87,21 @@ export async function fetchCatalog(): Promise<CatalogProduct[]> {
     stockSource: UNKNOWN(r.get("재고출처")),
     whySource: UNKNOWN(r.get("선정이유출처")),
   }));
+}
+
+/** 공급옵션원본 JSON 파싱 — 손상/외래 값은 조용히 폐기 (창작 없음) */
+function parseRawOptions(raw: string): Array<{ code: string; raw: string; color?: string; size?: string; price?: number; status?: string }> {
+  const v = (raw || "").trim();
+  if (!v) return [];
+  try {
+    const arr = JSON.parse(v);
+    if (!Array.isArray(arr)) return [];
+    return arr
+      .filter((o) => o && typeof o.code === "string" && typeof o.raw === "string")
+      .map((o) => ({ code: o.code, raw: o.raw, color: o.color, size: o.size, price: o.price, status: o.status }));
+  } catch {
+    return [];
+  }
 }
 
 function parseStock(raw: string): Record<string, number> {

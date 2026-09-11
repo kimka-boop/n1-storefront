@@ -179,11 +179,12 @@ export function materialText(raw?: string): string {
     .join(" / ");
 }
 
-/** 치수 요약 — "1번(88까지) · 2번(99까지)" 형태로 라벨만 추출 */
+/** 치수 요약 — 실측 라벨이 확인될 때만 문자열을 만든다 (Owner repair §20:
+ *  내용 없는 "실측치 공개" 주장 금지 — 확인 불가면 빈 값으로 치수 행 자체를 생략) */
 export function sizeSummary(sizeChart?: string): string {
   const v = (sizeChart || "").trim();
-  if (!v) return "";
+  if (!v || /^UNKNOWN/i.test(v)) return "";
   const labels = v.match(/\d+\s*번\s*\([^)]*\)/g);
   if (labels && labels.length) return labels.map((s) => s.replace(/\s+/g, "")).join(" · ");
-  return "실측치 공개";
+  return "";
 }

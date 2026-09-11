@@ -41,6 +41,10 @@ export function takeBuyNow(): CartItem | null {
       unit_price: Number(item.unit_price) || 0,
       image: typeof item.image === "string" ? item.image : undefined,
       stock_snapshot: typeof item.stock_snapshot === "number" ? item.stock_snapshot : null,
+      // 공급사 원시 옵션 보존 (Owner repair §10·§36) — 주문 스냅샷 추적성
+      ...(item.raw_supplier_option && typeof item.raw_supplier_option.code === "string" && typeof item.raw_supplier_option.raw === "string"
+        ? { raw_supplier_option: { code: item.raw_supplier_option.code, raw: item.raw_supplier_option.raw } }
+        : {}),
     };
   } catch {
     return null;

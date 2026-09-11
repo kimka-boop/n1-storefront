@@ -24,6 +24,11 @@ import os
 import sys
 from datetime import datetime, timezone
 
+try:
+    import api_operability  # Owner repair §33 — 발행 게이트가 API scorecard를 소비한다
+except ImportError:  # scorecard 모듈 부재 시 게이트 본래 기능은 유지
+    api_operability = None
+
 CONFIDENCE_THRESHOLD = float(os.environ.get("N1_SUPPLIER_CONFIDENCE_THRESHOLD", "0.80"))
 
 # §5 — 채널 정규화. 같은 회사라도 이행 채널이 다르면 하나의 라벨로 뭉개지 않는다.
@@ -99,7 +104,7 @@ def evaluate(candidate):
     else:
         # 증거 없는 미확정 — 발행 후보 집합에서 제거된다 (§8)
         verdict = "UNVERIFIED"
-    return {
+    verdict = {
         "product_id": pid,
         "supplier_platform": candidate.get("supplier_platform") or candidate.get("공급사명") or "",
         "supplier_channel": channel,
@@ -109,6 +114,12 @@ def evaluate(candidate):
         "reasons": reasons,
         "evaluated_at": datetime.now(timezone.utc).isoformat(),
     }
+    # §33 — verdict에 API operability 첨부(게이트가 scorecard를 실제 소비).
+    # operability는 서열 참고값이며 하드 게이트 조건은 아니지만, MANUAL_OPERATION_HIGH·
+    # 미평가 채널은 rank_candidates()에서 상업 동급 우선순위에서 밀린다(§29·§31·§34).
+    if api_operability is not None:
+        verdict = api_operability.attach_to_gate_verdict(verdict)
+    return verdict
 
 
 def assert_publishable(candidate):

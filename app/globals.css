@@ -1507,3 +1507,28 @@ footer { text-align: center; padding: 44px; color: var(--muted); font-size: var(
   .gtab-track { gap: 8px; }
   .gtab { padding: 10px 9px; font-size: 10.5px; }
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   OWNER VISUAL QA REPAIR (2026-09-11) — append-only 블록
+   §1·§2 DESKTOP FLOATING UTILITY — CATEGORY_DOCKED_STATE (데스크톱)
+   모바일 전용이었던 n1-cat-stuck 도킹을 데스크톱으로 확장.
+   카테고리 밴드(.collection-nav, sticky·상하 hairline) 도킹 시:
+   상단 헤어라인에서 6px 안쪽 → 유틸리티 전체(보더 포함)가 밴드 하단
+   헤어라인 안쪽에 머문다. 초기 상태(top 12)는 그대로 — 상태 전이만.
+   geometry: 밴드 74px(패딩 14×2 + gtab 44 + 보더 2) / 독 top 6 + 총높이 64 = 70 ≤ 74.
+   §2 히트 영역: 보이는 버튼 30px + ::after 확장(-7px/-8px) → 실효 44px+. ── */
+@media (min-width: 641px) {
+  html.n1-cat-stuck .util-dock {
+    top: 6px;
+    width: 40px;
+    height: 62px;
+    border-radius: 13px 12px 12px 13px / 14px 13px 13px 14px;
+  }
+  html.n1-cat-stuck .util-dock .util-dock-btn { height: 30px; }
+  html.n1-cat-stuck .util-dock .util-dock-btn svg { transform: scale(0.82); }
+  html.n1-cat-stuck .util-dock .util-dock-divider { margin: 0 8px; }
+  html.n1-cat-stuck .util-dock .util-dock-btn::after { content: ""; position: absolute; inset: -7px -9px; }
+  html.n1-cat-stuck .util-dock .util-dock-count {
+    top: 1px; right: 1px; min-width: 14px; height: 14px; line-height: 14px; font-size: 9px;
+  }
+}
