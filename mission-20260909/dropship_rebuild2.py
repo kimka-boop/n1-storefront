@@ -127,12 +127,17 @@ def main():
                 adult = str(it.get("adultOnly", "")).lower() == "true"
                 title = str(it.get("title") or "")
                 cost = pick_int(it.get("price"))
-                if not (supply and unit1 and not adult and title and cost >= 3000):
+                if not (supply and unit1 and not adult and title and cost >= 8000):
+                    # 매입 하한 8,000 — N1_FINAL_TREND_MATRIX §2 세그먼트 매입 밴드 최저값.
+                    # 그 아래 원가는 밴드 위반 후보(DOCTRINE A/H)로, 선별에서 제외한다.
                     continue
                 if EXCLUDE.search(title):
                     continue
-                retail = ((cost * 19 + 50) // 100) * 100
-                if retail < 15000 or retail > 130000:
+                # 가격 캐논(N1_FINAL_TREND_MATRIX §5): 소비자가 = round(매입가 × 1.9), 100원 단위.
+                # 2026-09-11 감사: ×19 버그(10배 과대)가 94.7% 허위 마진·9.6만~13만원 가격을
+                # 만들었다 — 무신사 벤치마크(2~5만원) 대비 상업 메리트 소멸(DOCTRINE H).
+                retail = ((cost * 19 + 500) // 1000) * 100
+                if retail < 9000 or retail > 60000:
                     continue
                 seen.add(no)
                 pool[no] = {
@@ -168,7 +173,9 @@ def main():
             need = 10
             cands = sorted(
                 [c for (s2, t2, _s3), lst in by_role.items() if s2 == seg and t2 == tb for c in lst],
-                key=lambda c: (0 if 40000 <= c["retail"] <= 90000 else 1, -c["margin_pct"], c["no"]))
+                # 선호 소비자 밴드 15,000~50,000 — 트렌드 매트릭스 매입 밴드(8,000~25,000+)×1.9 파생값.
+                # (구 40,000~90,000 밴드는 ×19 가격 버그에 맞춰진 것이었다 — DOCTRINE H)
+                key=lambda c: (0 if 15000 <= c["retail"] <= 50000 else 1, -c["margin_pct"], c["no"]))
             sub_count = Counter()
             for c in cands:
                 if need <= 0:
@@ -210,24 +217,26 @@ def main():
     dist = Counter(c["gender"] for c in selected)
     print("distribution:", dict(dist))
 
-    # ── 3. 자격 부여 (§2 A-H — 증거 기반, 미검증 필드는 정직 표기) ──
+    # ── 3. 자격 기록 (DOCTRINE D/F — 선별자는 자격을 저자할 수 없다) ──
+    # 2026-09-11 감사 확정 결함: 이 자리에서 TRUE×3 + confidence 0.80을 저자하고 같은
+    # 레코드로 게이트를 통과한 것이 무자격 스왑의 원인이었다. V2 게이트는 온보딩
+    # 아티팩트·채널 도메인 증거·실주문 라이프사이클 없이는 절대 QUALIFIED하지 않으며,
+    # 신뢰도도 게이트가 계산한다. 선별 단계의 역할은 "아직 자격 없음"을 정직히 기록하는 것.
     qual_records = []
     for c in selected:
         qual_records.append({
             "product_id": c["product_id"],
             "supplier_platform": "도매꾹/도매매 (지앤지커머스 통합 계정)",
             "supplier_channel": "DOMEMAE_DROPSHIP",
-            "dropship_supported": "TRUE",
-            "single_unit_order_supported": "TRUE",
-            "end_customer_direct_shipping": "TRUE",
-            "tracking_readable": "TRUE",
-            "supplier_operational_confidence": 0.80,
-            "evidence_url_dropship": c["url"],
-            "evidence_url_single_unit": c["url"] + " (OpenAPI unitQty=1 · supply=true 실측 " + c.get("detail_verified_at", now_iso()) + ")",
-            "evidence_url_direct_shipping": DOMEMAE_MODEL_DOC,
+            "dropship_supported": "UNVERIFIED",
+            "single_unit_order_supported": "UNVERIFIED",
+            "end_customer_direct_shipping": "UNVERIFIED",
             "evidence_url": c["url"],
             "verified_at": now_iso(),
-            "ext_notes": "실주문 라이프사이클(주문 전송→운송장 수집) 라이브 테스트는 미실시 — 채널 운영 문서 기반. getItem 상세 API는 권한 403(§18 BLOCKED) → 상세 필드는 공개 페이지 파싱으로 대체 검증.",
+            "ext_notes": "선별 단계 자격 저자 금지(DOCTRINE D/F). 채널 온보딩 확인 + domemae.com "
+                         "상품 단위 증거 + 실주문 라이프사이클(주문전송→운송장)이 HERMES 측에서 "
+                         "기록된 뒤에야 supplier_gate V2가 판정한다. 단건 후보성(unitQty=1 API 필드)은 "
+                         "참고일 뿐 자격이 아니다.",
         })
     verdicts = supplier_gate.evaluate_all(qual_records)
     gsum = supplier_gate.summary(verdicts)

@@ -73,7 +73,8 @@ def synthesize_case(audit, case):
     return a, None  # C/G/POSITIVE는 실입력 사용
 
 
-def evaluate(audit, pdf_ready, telegram_delivered, purchase_ready, ui_outfit_hardcode=False):
+def evaluate(audit, pdf_ready, telegram_delivered, purchase_ready, ui_outfit_hardcode=False,
+             doctrine=None):
     st = audit["structure"]
     hold, warnings = [], []
 
@@ -97,6 +98,15 @@ def evaluate(audit, pdf_ready, telegram_delivered, purchase_ready, ui_outfit_har
         hold.append("Telegram PDF 전송 미완 — REPORT_DELIVERY_PENDING (§26)")
     if ui_outfit_hardcode:
         hold.append("SEMANTIC QA FAIL — UI가 하드코딩 '20 Outfits'를 렌더 (§35 CASE G)")
+    # DOCTRINE GUARD (Post-Mission Audit 2026-09-11) — 영구 철학 A–J 위반은 절대 HOLD.
+    # doctrine_guard.json의 FAIL 항목은 그 자체로 릴리즈 차단 사유다.
+    if doctrine is not None:
+        d_verdict = doctrine.get("verdict")
+        if d_verdict == "FAIL":
+            for r in doctrine.get("hold_reasons", []):
+                hold.append(f"DOCTRINE FAIL — {r}")
+        elif d_verdict == "REVIEW":
+            warnings.append("DOCTRINE REVIEW — 경고 항목 존재, 설명 의무 (doctrine_guard.json)")
     if audit["recommended_pair_count"] == 0:
         warnings.append("추천 코디 0쌍 — 머천다이징 검토 권고 (§35 CASE E). 제품 수 불변식과 무관.")
     # §28 금지 조항 — 페어 수는 결코 HOLD 사유가 아님 (명시적 단정)
@@ -130,9 +140,14 @@ def main():
     ap.add_argument("--telegram", default="pending", choices=["delivered", "pending"])
     ap.add_argument("--purchase-ready", type=int, default=0)
     ap.add_argument("--case", default="", choices=["", "A", "B", "C", "D", "E", "F", "G", "POSITIVE"])
+    ap.add_argument("--doctrine", default="",
+                    help="doctrine_guard.json 경로 — FAIL이면 릴리즈 HOLD (영구 철학 A–J)")
     args = ap.parse_args()
 
     audit = json.load(open(args.audit, encoding="utf-8"))
+    doctrine = None
+    if args.doctrine:
+        doctrine = json.load(open(args.doctrine, encoding="utf-8"))
     pdf, tg, pr = (args.pdf == "ready"), (args.telegram == "delivered"), args.purchase_ready
     hardcode_ui = False
     if args.case in ("A", "B", "C", "D", "E", "F", "POSITIVE"):
@@ -142,7 +157,7 @@ def main():
     elif args.case == "G":
         hardcode_ui = True  # UI가 '20 Outfits' 하드코딩 렌더 중인 상태를 모사
 
-    verdict = evaluate(audit, pdf, tg, pr, ui_outfit_hardcode=hardcode_ui)
+    verdict = evaluate(audit, pdf, tg, pr, ui_outfit_hardcode=hardcode_ui, doctrine=doctrine)
     out = {"case": args.case or "CURRENT_LIVE", "test_only": args.case != "", **verdict}
     sys.stdout.reconfigure(encoding="utf-8")
     json.dump(out, sys.stdout, ensure_ascii=False, indent=1)

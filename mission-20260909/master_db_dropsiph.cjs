@@ -32,12 +32,45 @@ const SUB_KO = {
   JEANS: "데님", SLACKS: "슬랙스", PANTS: "팬츠", SWEATPANTS: "트레이닝", SKIRT: "스커트",
   POLO: "폴로", VEST: "니트 조끼",
 };
-function whyThis(c) {
-  const names = (c.cluster_ids || []).map((t) => CLUSTER_NAME[t] || t).filter(Boolean);
-  const mood = names.length ? names.join(" · ") + " 흐름과 맞는" : "베이스 유연성을 보완하는";
-  const sub = SUB_KO[c.sub] || c.sub;
-  return `${mood} ${sub} 코어 아이템 — 도매매 배송대행 단건 공급으로 무재고 운영. 원가 ${c.cost.toLocaleString()}원 → 소비자가 ${c.retail.toLocaleString()}원(마진 ${c.margin_pct}%).`;
+// DOCTRINE G (2026-09-11 감사): 템플릿 why 생성기(구 whyThis)는 33/60 중복 선정이유를
+// 양산했다. 선정이유는 입력 카탈로그의 상품별 고유 사유만 사용하며, 없거나 중복이면
+// 스테이징 작성 자체를 중단한다(HERMES MD 생성 선행).
+function requireUniqueWhys(catalog) {
+  const seen = new Map();
+  const missing = [];
+  for (const c of catalog) {
+    const w = String(c.why || "").trim();
+    if (!w) { missing.push(c.product_id); continue; }
+    if (!seen.has(w)) seen.set(w, []);
+    seen.get(w).push(c.product_id);
+  }
+  const dups = [...seen.entries()].filter(([, ids]) => ids.length > 1);
+  if (missing.length) throw new Error(
+    "DOCTRINE_G_WHY_MISSING: " + missing.slice(0, 8).join(",") +
+    " — 상품별 고유 선정이유 필요(템플릿 생성 금지). HERMES MD 생성 후 재실행.");
+  if (dups.length) throw new Error(
+    "DOCTRINE_G_WHY_DUPLICATED: " + dups.slice(0, 5).map(([, ids]) => ids.join("+")).join(" / ") +
+    " — 중복 템플릿 사유 발견. HERMES MD 고유 사유로 교체 후 재실행.");
 }
+
+// DOCTRINE D/F: 자격의 유일한 출처는 supplier_gate V2 판정 파일이다. 판정 파일이
+// 말하지 않는 한 그 어떤 필드도 TRUE로 쓰지 않는다.
+function loadGateVerdicts() {
+  const verdicts = {};
+  for (const f of fs.readdirSync(".")) {
+    if (!/^qualification_.*\.json$/.test(f)) continue;
+    try {
+      const data = JSON.parse(fs.readFileSync(f, "utf-8"));
+      for (const v of data.verdicts || []) verdicts[v.product_id] = v.verdict;
+    } catch (e) { /* 판독 불가 파일은 무시 — 없으면 전부 UNVERIFIED */ }
+  }
+  return verdicts;
+}
+const qualCols = (verdict) => ({
+  "드롭십적격": verdict === "QUALIFIED" ? "TRUE" : "UNVERIFIED",
+  "단건주문": verdict === "QUALIFIED" ? "TRUE" : "UNVERIFIED",
+  "소비자직배송": verdict === "QUALIFIED" ? "TRUE" : "UNVERIFIED",
+});
 
 async function resizeSheet(auth, sheetId, rowCount, columnCount) {
   await auth.authorize();
@@ -54,6 +87,8 @@ async function resizeSheet(auth, sheetId, rowCount, columnCount) {
 (async () => {
   const cat = JSON.parse(fs.readFileSync("catalog_selected_dropsiph.json", "utf-8"));
   const prs = JSON.parse(fs.readFileSync("pairing_results_dropsiph.json", "utf-8"));
+  requireUniqueWhys(cat.catalog); // DOCTRINE G — 중복/템플릿 why는 쓰기 전에 차단
+  const gateVerdicts = loadGateVerdicts();
   const pairOf = {};
   for (const p of prs.pairs) {
     if (p.tier === "BELOW_THRESHOLD") continue;
@@ -83,6 +118,7 @@ async function resizeSheet(auth, sheetId, rowCount, columnCount) {
   const rows = cat.catalog.map((c) => {
     const p = pairOf[c.product_id];
     const q = qual[c.product_id] || {};
+    const verdict = gateVerdicts[c.product_id] || "UNVERIFIED";
     const clusters = (c.cluster_ids || []).join(",");
     return {
       "상품ID": c.product_id, "상품명": c.name, "카테고리": c.top_bottom,
@@ -104,16 +140,15 @@ async function resizeSheet(auth, sheetId, rowCount, columnCount) {
       pair_score: p ? p.pair_score_internal : "",
       pair_reason: p ? p.pair_reason_short : "",
       data_quality: "PARTIAL(고시 일부 UNKNOWN — 공개페이지 파싱)",
-      audit_status: "DROPSHIP_QUALIFIED",
+      // DOCTRINE D/F — 자격·발행 상태는 게이트 판정의 전사일 뿐이다.
+      audit_status: verdict === "QUALIFIED" ? "DROPSHIP_QUALIFIED" : "SUPPLIER_" + verdict,
       image_status: "SOURCE_ONLY",
-      publish_ready: "TRUE",
+      publish_ready: verdict === "QUALIFIED" ? "TRUE" : "FALSE",
       "공급채널": "DOMEMAE_DROPSHIP",
-      "드롭십적격": q.dropship_supported || "TRUE",
-      "단건주문": q.single_unit_order_supported || "TRUE",
-      "소비자직배송": q.end_customer_direct_shipping || "TRUE",
+      ...qualCols(verdict),
       "자격증거URL": q.evidence_url || c.source_url,
       "자격검증일": q.verified_at || NOW,
-      "선정이유": whyThis(c),
+      "선정이유": c.why, // DOCTRINE G — 입력 고유 사유 그대로(중복은 requireUniqueWhys가 차단)
     };
   });
   await staging.addRows(rows);
@@ -137,23 +172,32 @@ async function resizeSheet(auth, sheetId, rowCount, columnCount) {
   const pubPairs = prs.pairs.filter((p) => p.tier !== "BELOW_THRESHOLD");
   console.log("Pairs tab rewritten: " + prs.pairs.length + " rows (published " + pubPairs.length + ")");
 
-  // READBACK + VALIDATE (§11)
+  // READBACK + VALIDATE (§11) — 자격 열은 게이트 판정 전사와 일치해야 한다 (TRUE 요구 금지)
   await staging.loadHeaderRow();
   const got = await staging.getRows();
   if (got.length !== 60) throw new Error("row count " + got.length);
   const ids = new Set();
   const errs = [];
+  let qualifiedCount = 0;
   for (const r of got) {
     ids.add(r.get("상품ID"));
     if (!r.get("상품명") || !r.get("공급사코드") || !r.get("판매가") || !r.get("매입가") || !r.get("공급사URL")) {
       errs.push(r.get("상품ID") + " 필수 결손");
     }
+    if (!r.get("선정이유")) errs.push(r.get("상품ID") + " 선정이유 결손 (DOCTRINE G)");
     if (r.get("공급사명") !== "도매매 배송대행") errs.push(r.get("상품ID") + " 공급사명 이상");
-    if (r.get("드롭십적격") !== "TRUE" || r.get("단건주문") !== "TRUE" || r.get("소비자직배송") !== "TRUE") {
-      errs.push(r.get("상품ID") + " 자격 필드 미충족");
+    const v = gateVerdicts[r.get("상품ID")] || "UNVERIFIED";
+    const qcols = qualCols(v);
+    for (const [h, want] of Object.entries(qcols)) {
+      if (r.get(h) !== want) errs.push(r.get("상품ID") + " " + h + "≠게이트판정(" + v + ")");
     }
+    if (r.get("publish_ready") !== (v === "QUALIFIED" ? "TRUE" : "FALSE")) {
+      errs.push(r.get("상품ID") + " publish_ready≠게이트판정");
+    }
+    if (v === "QUALIFIED") qualifiedCount++;
   }
   if (ids.size !== 60) throw new Error("duplicate ids " + ids.size);
   if (errs.length) throw new Error(errs.slice(0, 8).join("; "));
-  console.log("STAGING OK: " + got.length + " rows x " + (BASE_HEADERS.length + EXT_HEADERS.length + QUAL_HEADERS.length) + " cols · qualified 60/60 · published pairs " + pubPairs.length);
+  console.log("STAGING OK: " + got.length + " rows x " + (BASE_HEADERS.length + EXT_HEADERS.length + QUAL_HEADERS.length) +
+    " cols · gate-qualified " + qualifiedCount + "/60 (DOCTRINE D/F — 미자격 분은 UNVERIFIED 전사) · published pairs " + pubPairs.length);
 })().catch((e) => { console.error("ERR:", e.message); process.exit(1); });

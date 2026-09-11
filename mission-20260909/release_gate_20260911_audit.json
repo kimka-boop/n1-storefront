@@ -1,0 +1,31 @@
+{
+ "case": "CURRENT_LIVE",
+ "test_only": false,
+ "release": "HOLD",
+ "hold_reasons": [
+  "why_this_product 27/60 — 중복 템플릿 33건 포함 (§10)",
+  "supplier qualification 0/60 (§17)",
+  "purchase readiness 0/60 (§32)",
+  "Evidence PDF 미생성 (§20)",
+  "Telegram PDF 전송 미완 — REPORT_DELIVERY_PENDING (§26)",
+  "DOCTRINE FAIL — D/F 자격=게이트 판정 일치 (저자 TRUE·플랫폼 추론 금지) — [\"무판정 TRUE 주장=['PRD-N1-01', 'PRD-N1-02', 'PRD-N1-03', 'PRD-N1-04', 'PRD-N1-05', 'PRD-N1-06', 'PRD-N1-07', 'PRD-N1-08']\", '게이트 QUALIFIED=0/60', \"채널분포={'DOMEMAE_DROPSHIP': 60}\"]",
+  "DOCTRINE FAIL — G WHY THIS PRODUCT — 고유 사유 — [\"결손/단편=['PRD-N1-01', 'PRD-N1-02', 'PRD-N1-03', 'PRD-N1-04', 'PRD-N1-05', 'PRD-N1-06', 'PRD-N1-07', 'PRD-N1-08']\", '중복={}', '템플릿 마커=[]']",
+  "DOCTRINE FAIL — H COMMERCIAL MERIT — 가격 캐논·마진 플로어 — [\"캐논 위반=['PRD-N1-01(retail 128600≠캐논 12900)', 'PRD-N1-02(retail 104500≠캐논 10500)', 'PRD-N1-03(retail 96900≠캐논 9700)', 'PRD-N1-04(retail 117000≠캐논 11700)', 'PRD-N1-05(retail 115900≠캐논 11600)', 'PRD-N1-06\", '마진<30.0%=[]']",
+  "DOCTRINE FAIL — J PURCHASE READY — 옵션·사이즈·상세 완전성 — [\"미완 10건=['PRD-N1-01[색상][사이즈]', 'PRD-N1-02[색상][사이즈]', 'PRD-N1-03[색상][사이즈]', 'PRD-N1-04[색상][사이즈]', 'PRD-N1-05[색상][사이즈]', 'PRD-N1-06[사이즈]', 'PRD-N1-07[색상][사이즈]', 'PRD-N1-08[색상][사이즈]', 'PRD-N1-09[색상][사이즈]'\"]"
+ ],
+ "warnings": [],
+ "pair_count_note": "추천 코디 17쌍 — 파생값, 정보 제공용. 페어 수는 HOLD 사유가 아니다 (§0·§28).",
+ "control_room": {
+  "MEN_PIECES": "20/20",
+  "WOMEN_PIECES": "20/20",
+  "GENDERLESS_PIECES": "20/20",
+  "TOTAL_PIECES": "60/60",
+  "TREND_EVIDENCE": "60/60",
+  "WHY": "27/60",
+  "SUPPLIER_QUALIFIED": "0/60",
+  "PURCHASE_READY": "0/60",
+  "RECOMMENDED_PAIRS": "17 pairs",
+  "PDF": "PENDING",
+  "TELEGRAM": "PENDING"
+ }
+}
