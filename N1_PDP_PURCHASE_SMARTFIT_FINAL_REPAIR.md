@@ -105,7 +105,26 @@
 - 수집 증거: `mission-20260909/n1_option_ingest_result.json` (60품 옵션·og:title·가용 플래그)
 - 스코어카드 셀프테스트: 본 보고 §8 출력
 
-## 11. 남은 과제 (비차단)
+## 11. §1–§8 보완 검증 (2차 — Owner 재확인 요청)
+
+1차 실행에서 §1·§2·§4·§6·§7·§8은 완료·검증되었으나 §3·§5의 검증 범위에 누락이 있어
+`qa_supplement_s1_8.cjs`로 전량 보완했다 — **20/20 PASS** (430은 일시적 시트 429 후 재시도 통과):
+
+| 항목 | 결과 |
+| --- | --- |
+| §3 approaching (밴드 −400/−200/−60px) | PASS — 독 초기 상태(top12·w44) 유지, stuck 플래그 없음 |
+| §3 스케일 점프 없음 | PASS — `top/width/height`가 240ms 토큰 트랜지션으로 전이(계산값 실측) |
+| §3 도킹 정밀 기하 | PASS — top=6.0·w=40·h=62 (스크린샷 `sup_1440_docked_hover.png`) |
+| §3 지터 없음 | PASS — 도킹 후 미세 스크롤 8회 top 전부 6.0px 고정 |
+| §3 클리핑 없음 | PASS — 독 전체가 뷰포트 내부 |
+| §3 카테고리 라벨 비-겹침 | PASS — 1280/1440/1920 전폭, 독 rect ∩ 전 .gtab rect = 없음 |
+| §3 hover | PASS — glass hover 규칙 2건 존재 + hover 후 클릭(카트 드로어) 동작 |
+| §3 PDP 구간(Fit/Info/Purchase) | PASS — PDP엔 밴드가 없어 초기 상태(top12) 유지·stuck 없음·클리핑 없음 (스크린샷 `sup_1440_pdp_purchase_dock.png`·`sup_1440_pdp_info_dock.png`) |
+| §5 모바일 정보 그리드 전 폭 | PASS — 320/360/375/390/430 전 폭: 라벨 위·내용 아래 1열 스택(dt.x=dd.x=20), 수평 오버플로 없음 (스크린샷 `sup_mob320_info.png`·`sup_mob430_info.png`) |
+
+계측 원본: `N1_PDP_REPAIR_SHOTS/sup_results.json` + 스크립트 `qa_supplement_s1_8.cjs`.
+
+## 12. 남은 과제 (비차단)
 
 1. 공급사 실측 치수 취득 — 상세 이미지 내 표의 구조화 추출(§16 3단계) 또는 치수 제공 공급사 우선 재소싱.
 2. domem 채널 발주 자동화(현재 MANUAL_OPERATION_HIGH) — scorecard상 order_api=FALSE가 유지되는 한 동점 상품에서 오너클랜류가 우선된다.
