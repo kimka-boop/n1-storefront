@@ -1,0 +1,66 @@
+{
+ "probe": "DOMEMAE_DROPSHIP_DIRECT_SURFACE",
+ "purpose": "잠금 기간 중 domemae.com 독립 경로의 회원장벽 여부 실측 (봇월 우회 없음 §18)",
+ "executed_at": "2026-09-12T08:53:04.404633+00:00",
+ "hosts": [
+  {
+   "host": "www.domemae.com",
+   "root": {
+    "status": null,
+    "bytes": 69,
+    "redirect_to": "",
+    "title": "",
+    "login_signals": []
+   },
+   "search_probe": null,
+   "attempts": [
+    {
+     "path": "/shop/search.php",
+     "status": null
+    },
+    {
+     "path": "/search.php",
+     "status": null
+    },
+    {
+     "path": "/main/",
+     "status": null
+    },
+    {
+     "path": "/index.php",
+     "status": null
+    }
+   ]
+  },
+  {
+   "host": "domemae.com",
+   "root": {
+    "status": null,
+    "bytes": 69,
+    "redirect_to": "",
+    "title": "",
+    "login_signals": []
+   },
+   "search_probe": null,
+   "attempts": [
+    {
+     "path": "/shop/search.php",
+     "status": null
+    },
+    {
+     "path": "/search.php",
+     "status": null
+    },
+    {
+     "path": "/main/",
+     "status": null
+    },
+    {
+     "path": "/index.php",
+     "status": null
+    }
+   ]
+  }
+ ],
+ "verdict": "UNREACHABLE_OR_WALLED — 상세는 hosts[].root 참조"
+}

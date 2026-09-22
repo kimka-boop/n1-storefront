@@ -1,0 +1,18 @@
+[
+ {
+  "order": "ORDER2_emergency_containment",
+  "sent_at": "2026-09-15T18:56:21.617Z",
+  "chat_id": "763031093",
+  "delivery_result": "DELIVERED",
+  "telegram_message_id": 1027
+ },
+ {
+  "order": "ORDER3_favicon_preview",
+  "sent_at": "2026-09-15T18:56:33.039Z",
+  "chat_id": "763031093",
+  "delivery_result": "DELIVERED",
+  "telegram_message_id": 1028,
+  "asset_hash_sha256_16": "5b557b7475283bb6",
+  "owner_selection": "PENDING"
+ }
+]

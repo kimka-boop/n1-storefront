@@ -1,0 +1,16 @@
+{
+ "at": "2026-09-12T11:45:09.550Z",
+ "orders_deleted": [
+  "ORD-20260912-28759",
+  "ORD-20260912-30542",
+  "ORD-20260912-28186",
+  "ORD-20260912-70842"
+ ],
+ "restore": [
+  "PRD-N1-01:qty 985→986",
+  "PRD-N1-02:qty left at 0 (floored-ambiguous)",
+  "PRD-N1-03:qty 57→59",
+  "PRD-N1-04:qty 97→98",
+  "PRD-N1-05:qty left at 0 (floored-ambiguous)"
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "ranAt": "2026-09-12T16:13:54.079Z",
+ "test_only": true,
+ "scope": "fixups-2",
+ "summary": {
+  "total": 5,
+  "pass": 1,
+  "fail": 4
+ },
+ "results": [
+  {
+   "case": "(A0) 반품 요청 주문 확정",
+   "pass": true,
+   "detail": "TEST-20260912-85689"
+  },
+  {
+   "case": "(A) 전이 RETURN_RECEIVED",
+   "pass": false,
+   "detail": "{\"ok\":false,\"requestId\":\"RET-20260912-479BB208\",\"from\":\"RETURN_EXTERNAL_ACTION_REQUIRED\",\"to\":\"RETURN_RECEIVED\",\"error\":"
+  },
+  {
+   "case": "(A) §17 REFUNDED 완주 + 환불이메일",
+   "pass": false,
+   "detail": "환불상태=undefined 이메일=undefined"
+  },
+  {
+   "case": "(B) §19 환불완료 메일(kind, refId=주문)",
+   "pass": false,
+   "detail": "미발견"
+  },
+  {
+   "case": "(C0) 회원 준비",
+   "pass": false,
+   "detail": "token=false products=49"
+  }
+ ]
+}

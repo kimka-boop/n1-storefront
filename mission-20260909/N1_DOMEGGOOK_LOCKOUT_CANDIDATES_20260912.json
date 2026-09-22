@@ -1,0 +1,4836 @@
+{
+ "artifact": "N1_DOMEGGOOK_LOCKOUT_CANDIDATES",
+ "generated_at": "2026-09-11T17:56:52.661Z",
+ "lockout_policy": "N1_SOURCE_ROUTING_POLICY.json v1.0",
+ "note_why_this_product": "HERMES MD 저자 권한(제G·제O조) — ZCode는 템플릿 생성 금지(AGENTS §2-2). 값은 HERMES 입력 대기.",
+ "note_dropship_fields": "dropship/single_unit/direct_shipping 값은 채널 스코어카드(기록 증거)의 채널 수준 상태다 — 상품 단위 검증은 아니며 게이트 판정(UNVERIFIED)과 혼동하지 않는다.",
+ "counts": {
+  "nondomeggook_suppliers_searched": 2,
+  "nondomeggook_suppliers_extracted": 2,
+  "nondomeggook_product_candidates": 76,
+  "gate_qualified_candidates": 0
+ },
+ "records": [
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFM8QJL",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFM8QJL",
+   "product_name": "퍼프 반팔 티셔츠 여름상의 블라우스",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 60670,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "바이올렛XL 55 66",
+     "final_price": 60670,
+     "supplier_option_idx": "122883167",
+     "soldout": false
+    },
+    {
+     "raw_option": "바이올렛XXL 66 77",
+     "final_price": 60670,
+     "supplier_option_idx": "122883168",
+     "soldout": false
+    },
+    {
+     "raw_option": "그린XL 55 66",
+     "final_price": 60670,
+     "supplier_option_idx": "122883169",
+     "soldout": false
+    },
+    {
+     "raw_option": "그린XXL 66 77",
+     "final_price": 60670,
+     "supplier_option_idx": "122883170",
+     "soldout": false
+    },
+    {
+     "raw_option": "네이비XL 55 66",
+     "final_price": 60670,
+     "supplier_option_idx": "122883171",
+     "soldout": false
+    },
+    {
+     "raw_option": "베이지XL 55 66",
+     "final_price": 60670,
+     "supplier_option_idx": "122883172",
+     "soldout": false
+    },
+    {
+     "raw_option": "베이지XXL 66 77",
+     "final_price": 60670,
+     "supplier_option_idx": "122883173",
+     "soldout": false
+    },
+    {
+     "raw_option": "핑크XL 55 66",
+     "final_price": 60670,
+     "supplier_option_idx": "122883174",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFM8QJL",
+    "extracted_at": "2026-09-11T17:50:56.204404+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T06"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFNL2B9",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFNL2B9",
+   "product_name": "시스루 펀칭 스트링 리본 가디건 크롭가디건 이너 레이어드 롱슬리브 긴팔 패션 가디건",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 30260,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "크림옐로우",
+     "final_price": 30260,
+     "supplier_option_idx": "130522861",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFNL2B9",
+    "extracted_at": "2026-09-11T17:50:57.460276+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T02"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFOTEGA",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFOTEGA",
+   "product_name": "기본핏 여자니트티 니트티 코디 빅사이즈라운드넥 티",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 25170,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "블루 FREE",
+     "final_price": 25170,
+     "supplier_option_idx": "139599974",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙 FREE",
+     "final_price": 25170,
+     "supplier_option_idx": "139599975",
+     "soldout": false
+    },
+    {
+     "raw_option": "화이트 FREE",
+     "final_price": 25170,
+     "supplier_option_idx": "139599976",
+     "soldout": false
+    },
+    {
+     "raw_option": "베이지 FREE",
+     "final_price": 25170,
+     "supplier_option_idx": "139599977",
+     "soldout": false
+    },
+    {
+     "raw_option": "브라운 FREE",
+     "final_price": 25170,
+     "supplier_option_idx": "139599978",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFOTEGA",
+    "extracted_at": "2026-09-11T17:50:58.525073+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T02"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WBBD9C3",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WBBD9C3",
+   "product_name": "여성 옆라인 핀턱 조커 트레이닝 바지",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 23870,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "블랙",
+     "final_price": 23870,
+     "supplier_option_idx": "60396337",
+     "soldout": true
+    },
+    {
+     "raw_option": "화이트",
+     "final_price": 23870,
+     "supplier_option_idx": "60396338",
+     "soldout": false
+    },
+    {
+     "raw_option": "그레이",
+     "final_price": 23870,
+     "supplier_option_idx": "60396339",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WBBD9C3",
+    "extracted_at": "2026-09-11T17:50:59.346554+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFP7SI5",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFP7SI5",
+   "product_name": "회색 와이드 팬츠 검정 밴딩 스트레이트 슬랙스 여성",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 22880,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "그레이",
+     "final_price": 22880,
+     "supplier_option_idx": "142099765",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙",
+     "final_price": 22880,
+     "supplier_option_idx": "142099766",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFP7SI5",
+    "extracted_at": "2026-09-11T17:51:00.172113+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T01"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFPG77I",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFPG77I",
+   "product_name": "여성나시티 나시 한 민소매탑 신상 민소매 매력적인",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 21320,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "화이트",
+     "final_price": 21320,
+     "supplier_option_idx": "144033441",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFPG77I",
+    "extracted_at": "2026-09-11T17:51:01.017105+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WDABA19",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WDABA19",
+   "product_name": "여자포근한브이넥니트 여성상의 니트티",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 8350,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "베이지",
+     "final_price": 8350,
+     "supplier_option_idx": "70411652",
+     "soldout": false
+    },
+    {
+     "raw_option": "레드",
+     "final_price": 8350,
+     "supplier_option_idx": "70411653",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WDABA19",
+    "extracted_at": "2026-09-11T17:51:01.901982+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T02"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFH2V7J",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFH2V7J",
+   "product_name": "여성 캐주얼 숏 자켓 매일 입는 데일리 아우터",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 36970,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "베이지-FREE",
+     "final_price": 36970,
+     "supplier_option_idx": "88423060",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFH2V7J",
+    "extracted_at": "2026-09-11T17:51:02.760224+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFHM42W",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFHM42W",
+   "product_name": "니트티 터틀넥 빅사이즈라운드넥 롱니트 여자니트 봄",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 36040,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "다크그레이",
+     "final_price": 36040,
+     "supplier_option_idx": "91012882",
+     "soldout": false
+    },
+    {
+     "raw_option": "민트",
+     "final_price": 36040,
+     "supplier_option_idx": "91012883",
+     "soldout": false
+    },
+    {
+     "raw_option": "라이트그레이",
+     "final_price": 36040,
+     "supplier_option_idx": "91012884",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙",
+     "final_price": 36040,
+     "supplier_option_idx": "91012885",
+     "soldout": false
+    },
+    {
+     "raw_option": "블루",
+     "final_price": 36040,
+     "supplier_option_idx": "91012886",
+     "soldout": false
+    },
+    {
+     "raw_option": "옐로우",
+     "final_price": 36040,
+     "supplier_option_idx": "91012887",
+     "soldout": false
+    },
+    {
+     "raw_option": "오트밀",
+     "final_price": 36040,
+     "supplier_option_idx": "91012888",
+     "soldout": false
+    },
+    {
+     "raw_option": "우드",
+     "final_price": 36040,
+     "supplier_option_idx": "91012889",
+     "soldout": false
+    },
+    {
+     "raw_option": "진베이지",
+     "final_price": 36040,
+     "supplier_option_idx": "91012890",
+     "soldout": false
+    },
+    {
+     "raw_option": "핑크",
+     "final_price": 36040,
+     "supplier_option_idx": "91012891",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFHM42W",
+    "extracted_at": "2026-09-11T17:51:03.629324+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T02"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFLFH4U",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFLFH4U",
+   "product_name": "레이디스 다운 다운 롱점퍼 터틀넥 후디 점퍼 블루종 트렌디 오버코트 윈터써멀",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 116000,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "아이보리",
+     "final_price": 116000,
+     "supplier_option_idx": "116339899",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙",
+     "final_price": 116000,
+     "supplier_option_idx": "116339900",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFLFH4U",
+    "extracted_at": "2026-09-11T17:51:04.696713+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T02",
+    "T08"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WD1E640",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WD1E640",
+   "product_name": "GBB ST808W 여자기모 반집업 골덴조거상하세트",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 25740,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "아이보리",
+     "final_price": 25740,
+     "supplier_option_idx": "67511860",
+     "soldout": false
+    },
+    {
+     "raw_option": "핑크",
+     "final_price": 25740,
+     "supplier_option_idx": "67511862",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WD1E640",
+    "extracted_at": "2026-09-11T17:51:07.070248+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T02",
+    "T08"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFHA1XM",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFHA1XM",
+   "product_name": "여성 여름 곰돌이 반팔티 캐주얼 인기 신상 티셔츠",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 15560,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "블랙 FREE",
+     "final_price": 15560,
+     "supplier_option_idx": "89498941",
+     "soldout": false
+    },
+    {
+     "raw_option": "화이트 FREE",
+     "final_price": 15560,
+     "supplier_option_idx": "89498942",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFHA1XM",
+    "extracted_at": "2026-09-11T17:51:07.898878+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T06"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFPMXAD",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFPMXAD",
+   "product_name": "여성 민소매 롱원피스 뒷트임 에이라인 플레어원피스 여름 여성원 슬리브리스 나시롱",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 40460,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "블랙",
+     "final_price": 40460,
+     "supplier_option_idx": "145874340",
+     "soldout": false
+    },
+    {
+     "raw_option": "베이지",
+     "final_price": 40460,
+     "supplier_option_idx": "145874342",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFPMXAD",
+    "extracted_at": "2026-09-11T17:51:08.762094+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFNGBY7",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFNGBY7",
+   "product_name": "배기바지 신상 빅사이즈 허리밴딩 코디 면 배기 세미",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 13730,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "연그레이",
+     "final_price": 13730,
+     "supplier_option_idx": "129426385",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙",
+     "final_price": 13730,
+     "supplier_option_idx": "129426386",
+     "soldout": false
+    },
+    {
+     "raw_option": "핑크",
+     "final_price": 13730,
+     "supplier_option_idx": "129426387",
+     "soldout": false
+    },
+    {
+     "raw_option": "아이보리",
+     "final_price": 13730,
+     "supplier_option_idx": "129426388",
+     "soldout": false
+    },
+    {
+     "raw_option": "밀크티컬러",
+     "final_price": 13730,
+     "supplier_option_idx": "129426389",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFNGBY7",
+    "extracted_at": "2026-09-11T17:51:09.678368+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFO07B6",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFO07B6",
+   "product_name": "밴딩바지 일자바지 편한 허리밴딩 여름 시원한 소재 여자 팬츠",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 12810,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "네이비",
+     "final_price": 12810,
+     "supplier_option_idx": "133842874",
+     "soldout": false
+    },
+    {
+     "raw_option": "다홍",
+     "final_price": 12810,
+     "supplier_option_idx": "133842876",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙",
+     "final_price": 12810,
+     "supplier_option_idx": "133842878",
+     "soldout": false
+    },
+    {
+     "raw_option": "스카이",
+     "final_price": 12810,
+     "supplier_option_idx": "133842880",
+     "soldout": false
+    },
+    {
+     "raw_option": "연베이지",
+     "final_price": 12810,
+     "supplier_option_idx": "133842882",
+     "soldout": false
+    },
+    {
+     "raw_option": "연카키",
+     "final_price": 12810,
+     "supplier_option_idx": "133842884",
+     "soldout": false
+    },
+    {
+     "raw_option": "진녹색",
+     "final_price": 12810,
+     "supplier_option_idx": "133842886",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFO07B6",
+    "extracted_at": "2026-09-11T17:51:10.908905+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFPFR3C",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFPFR3C",
+   "product_name": "치마바지 여성바지 면바지 배기팬츠 코디 배기바지 면",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 12380,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "핑크",
+     "final_price": 12380,
+     "supplier_option_idx": "143963869",
+     "soldout": false
+    },
+    {
+     "raw_option": "민트",
+     "final_price": 12380,
+     "supplier_option_idx": "143963870",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFPFR3C",
+    "extracted_at": "2026-09-11T17:51:12.402703+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFLSAVC",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFLSAVC",
+   "product_name": "베이직미니스커트원피스 슬림핏 에스라인",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 30430,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "블랙",
+     "final_price": 30430,
+     "supplier_option_idx": "119665837",
+     "soldout": false
+    },
+    {
+     "raw_option": "아이보리",
+     "final_price": 30430,
+     "supplier_option_idx": "119665838",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFLSAVC",
+    "extracted_at": "2026-09-11T17:51:13.544694+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T01",
+    "T10"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFOK3M6",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFOK3M6",
+   "product_name": "여성 여름 시어서커 바람막이 반바지 세트 1P 간절기 야상 반바지 셋업",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 24440,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "초록set",
+     "final_price": 24440,
+     "supplier_option_idx": "138079295",
+     "soldout": false
+    },
+    {
+     "raw_option": "검정set",
+     "final_price": 24440,
+     "supplier_option_idx": "138079300",
+     "soldout": false
+    },
+    {
+     "raw_option": "파랑set",
+     "final_price": 24440,
+     "supplier_option_idx": "147547542",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFOK3M6",
+    "extracted_at": "2026-09-11T17:51:14.619993+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFLI1AD",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFLI1AD",
+   "product_name": "투톤 컬러 크롭 반팔 티셔츠 여성용 스판 무지 립 반팔 상의",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 14230,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "블랙 44",
+     "final_price": 14230,
+     "supplier_option_idx": "117187549",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙 55",
+     "final_price": 14230,
+     "supplier_option_idx": "117187550",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙 66",
+     "final_price": 14230,
+     "supplier_option_idx": "117187551",
+     "soldout": false
+    },
+    {
+     "raw_option": "그레이 44",
+     "final_price": 14230,
+     "supplier_option_idx": "117187552",
+     "soldout": false
+    },
+    {
+     "raw_option": "그레이 55",
+     "final_price": 14230,
+     "supplier_option_idx": "117187553",
+     "soldout": false
+    },
+    {
+     "raw_option": "그레이 66",
+     "final_price": 14230,
+     "supplier_option_idx": "117187554",
+     "soldout": false
+    },
+    {
+     "raw_option": "블루 44",
+     "final_price": 14230,
+     "supplier_option_idx": "117187555",
+     "soldout": false
+    },
+    {
+     "raw_option": "블루 55",
+     "final_price": 14230,
+     "supplier_option_idx": "117187556",
+     "soldout": false
+    },
+    {
+     "raw_option": "블루 66",
+     "final_price": 14230,
+     "supplier_option_idx": "117187557",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFLI1AD",
+    "extracted_at": "2026-09-11T17:51:15.467461+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T06"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WED6A5E",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WED6A5E",
+   "product_name": "자연스러운 면 런닝 세미 산책 트레이닝바지 핏좋은",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 10640,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "레오파드 FREE",
+     "final_price": 10640,
+     "supplier_option_idx": "74535197",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙그리드 FREE",
+     "final_price": 10640,
+     "supplier_option_idx": "74535198",
+     "soldout": false
+    },
+    {
+     "raw_option": "브라운그리드 FREE",
+     "final_price": 10640,
+     "supplier_option_idx": "74535199",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WED6A5E",
+    "extracted_at": "2026-09-11T17:51:16.298746+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFLFHHN",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFLFHHN",
+   "product_name": "걸스 숏 3부 이지 바이커 스림피트팬츠 세븐부 요가 필라테스 스포티 트렌디 액티브웨어 웨어",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 23680,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "연그레이",
+     "final_price": 23680,
+     "supplier_option_idx": "116341734",
+     "soldout": false
+    },
+    {
+     "raw_option": "차콜",
+     "final_price": 23680,
+     "supplier_option_idx": "116341738",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙",
+     "final_price": 23680,
+     "supplier_option_idx": "116341742",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFLFHHN",
+    "extracted_at": "2026-09-11T17:51:17.156926+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFNXS3D",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFNXS3D",
+   "product_name": "슬림핏 여성 크롭 나시 캡내장 브이넥 레이스 나시 데일리 레이어드",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 22480,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "블랙-M",
+     "final_price": 22480,
+     "supplier_option_idx": "133418531",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙-L",
+     "final_price": 22480,
+     "supplier_option_idx": "133418532",
+     "soldout": false
+    },
+    {
+     "raw_option": "화이트-M",
+     "final_price": 22480,
+     "supplier_option_idx": "133418533",
+     "soldout": false
+    },
+    {
+     "raw_option": "화이트-L",
+     "final_price": 22480,
+     "supplier_option_idx": "133418534",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFNXS3D",
+    "extracted_at": "2026-09-11T17:51:18.020121+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T01",
+    "T02"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFLEN8C",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFLEN8C",
+   "product_name": "여성용 여름철 크루넥티프린트 세미핏 숏탑 반소매 하프티 레이디 크롭탑 이쁜 스테디 프린트",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 17960,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "그레이",
+     "final_price": 17960,
+     "supplier_option_idx": "116146440",
+     "soldout": false
+    },
+    {
+     "raw_option": "크림베이지",
+     "final_price": 17960,
+     "supplier_option_idx": "116146441",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFLEN8C",
+    "extracted_at": "2026-09-11T17:51:19.222273+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFLS2P6",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFLS2P6",
+   "product_name": "코듀로이 옆라인 패치 약기모 바지",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 23800,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "그레이",
+     "final_price": 23800,
+     "supplier_option_idx": "119565544",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙",
+     "final_price": 23800,
+     "supplier_option_idx": "119565545",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFLS2P6",
+    "extracted_at": "2026-09-11T17:51:20.471350+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T08"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFLAKF8",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFLAKF8",
+   "product_name": "여자 4컬러 간절기 가디건 가을 아우터 데일리 베이직 봄 니트",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 16700,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "그레이",
+     "final_price": 16700,
+     "supplier_option_idx": "115293933",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙",
+     "final_price": 16700,
+     "supplier_option_idx": "115293934",
+     "soldout": false
+    },
+    {
+     "raw_option": "베이지",
+     "final_price": 16700,
+     "supplier_option_idx": "115293935",
+     "soldout": false
+    },
+    {
+     "raw_option": "브라운",
+     "final_price": 16700,
+     "supplier_option_idx": "115293936",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFLAKF8",
+    "extracted_at": "2026-09-11T17:51:21.738246+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T02"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFQUKFV",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFQUKFV",
+   "product_name": "여성 블랙 화이트 여자 모던 커플 데일리 티셔츠 라인 티",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 10610,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "블랙",
+     "final_price": 10610,
+     "supplier_option_idx": "156600910",
+     "soldout": false
+    },
+    {
+     "raw_option": "화이트",
+     "final_price": 10610,
+     "supplier_option_idx": "156600912",
+     "soldout": false
+    },
+    {
+     "raw_option": "그레이",
+     "final_price": 10610,
+     "supplier_option_idx": "156600914",
+     "soldout": false
+    },
+    {
+     "raw_option": "옐로우",
+     "final_price": 10610,
+     "supplier_option_idx": "156600916",
+     "soldout": false
+    },
+    {
+     "raw_option": "오렌지",
+     "final_price": 10610,
+     "supplier_option_idx": "156600918",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFQUKFV",
+    "extracted_at": "2026-09-11T17:51:22.565256+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T06",
+    "T09"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFLF2XL",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFLF2XL",
+   "product_name": "롱셔츠라운드칼라 라운드티 변환기 스웨트 크루넥티 보이 듀오 여성용 젠틀맨 걸 박시핏 노프린트 스테디",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 25170,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "블랙 95",
+     "final_price": 25170,
+     "supplier_option_idx": "116274285",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙 100",
+     "final_price": 25170,
+     "supplier_option_idx": "116274286",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙 105",
+     "final_price": 25170,
+     "supplier_option_idx": "116274287",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙 110",
+     "final_price": 25170,
+     "supplier_option_idx": "116274288",
+     "soldout": false
+    },
+    {
+     "raw_option": "화이트 95",
+     "final_price": 25170,
+     "supplier_option_idx": "116274289",
+     "soldout": false
+    },
+    {
+     "raw_option": "화이트 100",
+     "final_price": 25170,
+     "supplier_option_idx": "116274290",
+     "soldout": false
+    },
+    {
+     "raw_option": "화이트 105",
+     "final_price": 25170,
+     "supplier_option_idx": "116274291",
+     "soldout": false
+    },
+    {
+     "raw_option": "화이트 110",
+     "final_price": 25170,
+     "supplier_option_idx": "116274292",
+     "soldout": false
+    },
+    {
+     "raw_option": "카키그레이 95",
+     "final_price": 25170,
+     "supplier_option_idx": "116274293",
+     "soldout": false
+    },
+    {
+     "raw_option": "카키그레이 100",
+     "final_price": 25170,
+     "supplier_option_idx": "116274294",
+     "soldout": false
+    },
+    {
+     "raw_option": "카키그레이 105",
+     "final_price": 25170,
+     "supplier_option_idx": "116274295",
+     "soldout": false
+    },
+    {
+     "raw_option": "카키그레이 110",
+     "final_price": 25170,
+     "supplier_option_idx": "116274296",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFLF2XL",
+    "extracted_at": "2026-09-11T17:51:23.687181+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T06"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFQQAG6",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFQQAG6",
+   "product_name": "퍼프 셔링 크롭 반팔 블라우스 color K 밴딩블라우스 크롭블라우스 반팔블라우스",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 22200,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "블랙",
+     "final_price": 22200,
+     "supplier_option_idx": "155339796",
+     "soldout": false
+    },
+    {
+     "raw_option": "화이트",
+     "final_price": 22200,
+     "supplier_option_idx": "155339797",
+     "soldout": false
+    },
+    {
+     "raw_option": "핑크",
+     "final_price": 22200,
+     "supplier_option_idx": "155339798",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFQQAG6",
+    "extracted_at": "2026-09-11T17:51:24.545189+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T06"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFMUN8G",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFMUN8G",
+   "product_name": "베이직 가을 니트티 나그랑 오피스룩 루즈핏 겨울 롱",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 26210,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "블랙",
+     "final_price": 26210,
+     "supplier_option_idx": "126132475",
+     "soldout": false
+    },
+    {
+     "raw_option": "브라운",
+     "final_price": 26210,
+     "supplier_option_idx": "126132476",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFMUN8G",
+    "extracted_at": "2026-09-11T17:51:25.390173+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T02",
+    "T08"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFP5GGU",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFP5GGU",
+   "product_name": "여성 트레이닝복 상하세트 봄 캐주얼 운동복 후드 파자마 홈웨어",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 88140,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "소라FREE",
+     "final_price": 88140,
+     "supplier_option_idx": "141388151",
+     "soldout": false
+    },
+    {
+     "raw_option": "화이트FREE",
+     "final_price": 88140,
+     "supplier_option_idx": "141388152",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFP5GGU",
+    "extracted_at": "2026-09-11T17:51:26.829299+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFG3ITV",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFG3ITV",
+   "product_name": "GBB HF760W 커플 겨울 오버핏 기모 후드티(양털안감)",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 15440,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "블랙",
+     "final_price": 15440,
+     "supplier_option_idx": "81784925",
+     "soldout": false
+    },
+    {
+     "raw_option": "차콜",
+     "final_price": 15440,
+     "supplier_option_idx": "81784927",
+     "soldout": false
+    },
+    {
+     "raw_option": "그레이",
+     "final_price": 15440,
+     "supplier_option_idx": "81784929",
+     "soldout": false
+    },
+    {
+     "raw_option": "모카",
+     "final_price": 15440,
+     "supplier_option_idx": "81784931",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFG3ITV",
+    "extracted_at": "2026-09-11T17:51:28.718724+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T08"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WD8ABBB",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WD8ABBB",
+   "product_name": "ST6610 무지 후드 집업",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 37410,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "S",
+     "final_price": 37410,
+     "supplier_option_idx": "69857839",
+     "soldout": false
+    },
+    {
+     "raw_option": "M",
+     "final_price": 37410,
+     "supplier_option_idx": "69857858",
+     "soldout": false
+    },
+    {
+     "raw_option": "L",
+     "final_price": 37410,
+     "supplier_option_idx": "69857877",
+     "soldout": false
+    },
+    {
+     "raw_option": "XL",
+     "final_price": 37410,
+     "supplier_option_idx": "69857896",
+     "soldout": false
+    },
+    {
+     "raw_option": "2XL",
+     "final_price": 37410,
+     "supplier_option_idx": "69857915",
+     "soldout": false
+    },
+    {
+     "raw_option": "3XL",
+     "final_price": 37410,
+     "supplier_option_idx": "69857934",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WD8ABBB",
+    "extracted_at": "2026-09-11T17:51:30.173785+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T02"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFN0RNF",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFN0RNF",
+   "product_name": "9부팬츠 신상 정장바지코디 여성정장바지 오피스룩",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 17370,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "블랙 FREE",
+     "final_price": 17370,
+     "supplier_option_idx": "127018740",
+     "soldout": false
+    },
+    {
+     "raw_option": "베이지 FREE",
+     "final_price": 17370,
+     "supplier_option_idx": "127018741",
+     "soldout": false
+    },
+    {
+     "raw_option": "핑크 FREE",
+     "final_price": 17370,
+     "supplier_option_idx": "127018742",
+     "soldout": false
+    },
+    {
+     "raw_option": "브라운 FREE",
+     "final_price": 17370,
+     "supplier_option_idx": "127018743",
+     "soldout": false
+    },
+    {
+     "raw_option": "카키 FREE",
+     "final_price": 17370,
+     "supplier_option_idx": "127018744",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFN0RNF",
+    "extracted_at": "2026-09-11T17:51:31.019953+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFP6YB0",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFP6YB0",
+   "product_name": "슬림핏 요가 하이웨스트 레깅스 SSH-123",
+   "gender": "FEMALE",
+   "category": "여성의류",
+   "wholesale_price": 27230,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "블랙",
+     "final_price": 27230,
+     "supplier_option_idx": "141722082",
+     "soldout": false
+    },
+    {
+     "raw_option": "그레이",
+     "final_price": 27230,
+     "supplier_option_idx": "141722085",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFP6YB0",
+    "extracted_at": "2026-09-11T17:51:32.194975+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T01"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFN0ENF",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFN0ENF",
+   "product_name": "남성 5부 쿨링 반바지 데일리 편한 밴딩 트레이닝 여름 바지 운동복",
+   "gender": "MALE",
+   "category": "남성의류",
+   "wholesale_price": 21680,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "그레이",
+     "final_price": 21680,
+     "supplier_option_idx": "126922606",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙",
+     "final_price": 21680,
+     "supplier_option_idx": "126922607",
+     "soldout": false
+    },
+    {
+     "raw_option": "네이비",
+     "final_price": 21680,
+     "supplier_option_idx": "126922608",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFN0ENF",
+    "extracted_at": "2026-09-11T17:51:48.766462+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "W72D618",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=W72D618",
+   "product_name": "키밍 jesus 예수님 하느님 교회 단체 티셔츠 반팔티",
+   "gender": "MALE",
+   "category": "남성의류",
+   "wholesale_price": 17270,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "반팔면티-화이트",
+     "final_price": 17270,
+     "supplier_option_idx": "54535426",
+     "soldout": false
+    },
+    {
+     "raw_option": "반팔면티-그레이",
+     "final_price": 18370,
+     "supplier_option_idx": "54535436",
+     "soldout": false
+    },
+    {
+     "raw_option": "반팔면티-블랙",
+     "final_price": 20020,
+     "supplier_option_idx": "54535446",
+     "soldout": false
+    },
+    {
+     "raw_option": "오버핏반팔-화이트",
+     "final_price": 22220,
+     "supplier_option_idx": "54535458",
+     "soldout": false
+    },
+    {
+     "raw_option": "오버핏반팔-블랙",
+     "final_price": 24970,
+     "supplier_option_idx": "54535462",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=W72D618",
+    "extracted_at": "2026-09-11T17:51:50.850980+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T06"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFQH01F",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFQH01F",
+   "product_name": "맨투맨 종교 성경책 리얼 아트 그래픽 AI 이미지 남녀 전사이즈 가능",
+   "gender": "MALE",
+   "category": "남성의류",
+   "wholesale_price": 34320,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "맨투맨화이트",
+     "final_price": 34320,
+     "supplier_option_idx": "153556098",
+     "soldout": false
+    },
+    {
+     "raw_option": "맨투맨오트밀",
+     "final_price": 34320,
+     "supplier_option_idx": "153556106",
+     "soldout": false
+    },
+    {
+     "raw_option": "맨투맨그레이",
+     "final_price": 34320,
+     "supplier_option_idx": "153556114",
+     "soldout": false
+    },
+    {
+     "raw_option": "맨투맨블랙",
+     "final_price": 34320,
+     "supplier_option_idx": "153556122",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFQH01F",
+    "extracted_at": "2026-09-11T17:51:57.616641+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFOF463",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFOF463",
+   "product_name": "캐주얼 쿨 스판 냉감 카고 조거 팬츠",
+   "gender": "MALE",
+   "category": "남성의류",
+   "wholesale_price": 17160,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "챠콜",
+     "final_price": 17160,
+     "supplier_option_idx": "136718061",
+     "soldout": false
+    },
+    {
+     "raw_option": "네이비",
+     "final_price": 17160,
+     "supplier_option_idx": "136718062",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙",
+     "final_price": 17160,
+     "supplier_option_idx": "136718066",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFOF463",
+    "extracted_at": "2026-09-11T17:51:58.445073+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFFOBIF",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFFOBIF",
+   "product_name": "반팔카라티 캐쥬얼 모임 티셔츠 면 40대 반팔티셔츠",
+   "gender": "MALE",
+   "category": "남성의류",
+   "wholesale_price": 18990,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "블루 95(M)",
+     "final_price": 18990,
+     "supplier_option_idx": "78828180",
+     "soldout": false
+    },
+    {
+     "raw_option": "블루 100(L)",
+     "final_price": 18990,
+     "supplier_option_idx": "78828181",
+     "soldout": false
+    },
+    {
+     "raw_option": "블루 105(XL)",
+     "final_price": 18990,
+     "supplier_option_idx": "78828182",
+     "soldout": false
+    },
+    {
+     "raw_option": "블루 110(2XL)",
+     "final_price": 18990,
+     "supplier_option_idx": "78828183",
+     "soldout": false
+    },
+    {
+     "raw_option": "화이트 95(M)",
+     "final_price": 18990,
+     "supplier_option_idx": "78828184",
+     "soldout": false
+    },
+    {
+     "raw_option": "화이트 100(L)",
+     "final_price": 18990,
+     "supplier_option_idx": "78828185",
+     "soldout": false
+    },
+    {
+     "raw_option": "화이트 105(XL)",
+     "final_price": 18990,
+     "supplier_option_idx": "78828186",
+     "soldout": false
+    },
+    {
+     "raw_option": "화이트 110(2XL)",
+     "final_price": 18990,
+     "supplier_option_idx": "78828187",
+     "soldout": false
+    },
+    {
+     "raw_option": "네이비 95(M)",
+     "final_price": 18990,
+     "supplier_option_idx": "78828188",
+     "soldout": false
+    },
+    {
+     "raw_option": "네이비 100(L)",
+     "final_price": 18990,
+     "supplier_option_idx": "78828189",
+     "soldout": false
+    },
+    {
+     "raw_option": "네이비 105(XL)",
+     "final_price": 18990,
+     "supplier_option_idx": "78828190",
+     "soldout": false
+    },
+    {
+     "raw_option": "네이비 110(2XL)",
+     "final_price": 18990,
+     "supplier_option_idx": "78828191",
+     "soldout": false
+    },
+    {
+     "raw_option": "회색 95(M)",
+     "final_price": 18990,
+     "supplier_option_idx": "78828192",
+     "soldout": false
+    },
+    {
+     "raw_option": "회색 100(L)",
+     "final_price": 18990,
+     "supplier_option_idx": "78828193",
+     "soldout": false
+    },
+    {
+     "raw_option": "회색 105(XL)",
+     "final_price": 18990,
+     "supplier_option_idx": "78828194",
+     "soldout": false
+    },
+    {
+     "raw_option": "회색 110(2XL)",
+     "final_price": 18990,
+     "supplier_option_idx": "78828195",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙 95(M)",
+     "final_price": 18990,
+     "supplier_option_idx": "78828196",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙 100(L)",
+     "final_price": 18990,
+     "supplier_option_idx": "78828197",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙 105(XL)",
+     "final_price": 18990,
+     "supplier_option_idx": "78828198",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙 110(2XL)",
+     "final_price": 18990,
+     "supplier_option_idx": "78828199",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFFOBIF",
+    "extracted_at": "2026-09-11T17:51:59.326808+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T06"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFH7IRL",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFH7IRL",
+   "product_name": "트렌디 체크 셔츠 남성 긴팔 패턴 스타일리시",
+   "gender": "MALE",
+   "category": "남성의류",
+   "wholesale_price": 30590,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "블랙",
+     "final_price": 30590,
+     "supplier_option_idx": "89225423",
+     "soldout": false
+    },
+    {
+     "raw_option": "그레이",
+     "final_price": 30590,
+     "supplier_option_idx": "89225425",
+     "soldout": false
+    },
+    {
+     "raw_option": "네이비",
+     "final_price": 30590,
+     "supplier_option_idx": "89225427",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFH7IRL",
+    "extracted_at": "2026-09-11T17:52:00.435979+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T06",
+    "T07"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFAD06B",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFAD06B",
+   "product_name": "남자 베이직 터틀넥 니트 HH-C26",
+   "gender": "MALE",
+   "category": "남성의류",
+   "wholesale_price": 19760,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "블랙=FREE",
+     "final_price": 19760,
+     "supplier_option_idx": "76620029",
+     "soldout": false
+    },
+    {
+     "raw_option": "레드=FREE",
+     "final_price": 19760,
+     "supplier_option_idx": "76620030",
+     "soldout": false
+    },
+    {
+     "raw_option": "카키=FREE",
+     "final_price": 19760,
+     "supplier_option_idx": "76620031",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFAD06B",
+    "extracted_at": "2026-09-11T17:52:01.849486+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T02"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFMR5A6",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFMR5A6",
+   "product_name": "청바지 남자청바지 남자바지 스판 남자청바지코디",
+   "gender": "MALE",
+   "category": "남성의류",
+   "wholesale_price": 47110,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "2070(중청) S",
+     "final_price": 47110,
+     "supplier_option_idx": "125614681",
+     "soldout": false
+    },
+    {
+     "raw_option": "2070(중청) M",
+     "final_price": 47110,
+     "supplier_option_idx": "125614682",
+     "soldout": false
+    },
+    {
+     "raw_option": "2070(중청) L",
+     "final_price": 47110,
+     "supplier_option_idx": "125614683",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFMR5A6",
+    "extracted_at": "2026-09-11T17:52:02.737512+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "W7B8478",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=W7B8478",
+   "product_name": "키밍 해피 뉴 이어 그래픽 반팔티 레이어드",
+   "gender": "MALE",
+   "category": "남성의류",
+   "wholesale_price": 17270,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "반팔면티-화이트",
+     "final_price": 17270,
+     "supplier_option_idx": "54332854",
+     "soldout": false
+    },
+    {
+     "raw_option": "반팔면티-그레이",
+     "final_price": 18370,
+     "supplier_option_idx": "54332864",
+     "soldout": false
+    },
+    {
+     "raw_option": "반팔면티-블랙",
+     "final_price": 20020,
+     "supplier_option_idx": "54332874",
+     "soldout": false
+    },
+    {
+     "raw_option": "오버핏반팔-화이트",
+     "final_price": 22220,
+     "supplier_option_idx": "54332886",
+     "soldout": false
+    },
+    {
+     "raw_option": "오버핏반팔-블랙",
+     "final_price": 24970,
+     "supplier_option_idx": "54332890",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=W7B8478",
+    "extracted_at": "2026-09-11T17:52:03.865823+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFLAI5A",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFLAI5A",
+   "product_name": "후드롱패딩 남자 겨울 데일리 롱아우터 방한점퍼",
+   "gender": "MALE",
+   "category": "남성의류",
+   "wholesale_price": 81110,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "블랙",
+     "final_price": 81110,
+     "supplier_option_idx": "115259580",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFLAI5A",
+    "extracted_at": "2026-09-11T17:52:04.716080+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T08"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFJN4LK",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFJN4LK",
+   "product_name": "IS-DNP15 빈티지 스트링 데님팬츠",
+   "gender": "MALE",
+   "category": "남성의류",
+   "wholesale_price": 19450,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "블랙",
+     "final_price": 19450,
+     "supplier_option_idx": "104393300",
+     "soldout": false
+    },
+    {
+     "raw_option": "진청",
+     "final_price": 19450,
+     "supplier_option_idx": "104393303",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFJN4LK",
+    "extracted_at": "2026-09-11T17:52:05.866169+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T05"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFON7CZ",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFON7CZ",
+   "product_name": "데일리데님 남성 데님 루즈핏 5부 데일리룩 팬츠",
+   "gender": "MALE",
+   "category": "남성의류",
+   "wholesale_price": 18400,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "블랙",
+     "final_price": 18400,
+     "supplier_option_idx": "138769713",
+     "soldout": false
+    },
+    {
+     "raw_option": "진청",
+     "final_price": 18400,
+     "supplier_option_idx": "138769714",
+     "soldout": false
+    },
+    {
+     "raw_option": "연청",
+     "final_price": 18400,
+     "supplier_option_idx": "138769715",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFON7CZ",
+    "extracted_at": "2026-09-11T17:52:06.973048+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFKXWM1",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFKXWM1",
+   "product_name": "모임 남성의류 남자티셔츠 남편 20대 30대 캐쥬얼 면",
+   "gender": "MALE",
+   "category": "남성의류",
+   "wholesale_price": 22540,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "그린 L",
+     "final_price": 22540,
+     "supplier_option_idx": "112501029",
+     "soldout": false
+    },
+    {
+     "raw_option": "그린 XL",
+     "final_price": 22540,
+     "supplier_option_idx": "112501030",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙 L",
+     "final_price": 22540,
+     "supplier_option_idx": "112501031",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙 XL",
+     "final_price": 22540,
+     "supplier_option_idx": "112501032",
+     "soldout": false
+    },
+    {
+     "raw_option": "핑크 L",
+     "final_price": 22540,
+     "supplier_option_idx": "112501033",
+     "soldout": false
+    },
+    {
+     "raw_option": "핑크 XL",
+     "final_price": 22540,
+     "supplier_option_idx": "112501034",
+     "soldout": false
+    },
+    {
+     "raw_option": "화이트 L",
+     "final_price": 22540,
+     "supplier_option_idx": "112501035",
+     "soldout": false
+    },
+    {
+     "raw_option": "화이트 XL",
+     "final_price": 22540,
+     "supplier_option_idx": "112501036",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFKXWM1",
+    "extracted_at": "2026-09-11T17:52:07.872539+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T06"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "W4FB3E9",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=W4FB3E9",
+   "product_name": "키밍 허스키 강아지 긴팔 맨투맨 단체 티셔츠 커플티",
+   "gender": "MALE",
+   "category": "남성의류",
+   "wholesale_price": 32030,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "일반맨투맨-화이트",
+     "final_price": 32030,
+     "supplier_option_idx": "53552181",
+     "soldout": false
+    },
+    {
+     "raw_option": "일반맨투맨-그레이",
+     "final_price": 35330,
+     "supplier_option_idx": "53552190",
+     "soldout": false
+    },
+    {
+     "raw_option": "일반맨투맨-블랙",
+     "final_price": 40280,
+     "supplier_option_idx": "53552199",
+     "soldout": false
+    },
+    {
+     "raw_option": "일반후드티-화이트",
+     "final_price": 36430,
+     "supplier_option_idx": "53552208",
+     "soldout": false
+    },
+    {
+     "raw_option": "일반후드티-그레이",
+     "final_price": 40830,
+     "supplier_option_idx": "53552217",
+     "soldout": false
+    },
+    {
+     "raw_option": "일반후드티-블랙",
+     "final_price": 40830,
+     "supplier_option_idx": "53552226",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=W4FB3E9",
+    "extracted_at": "2026-09-11T17:52:09.191902+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T06"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFGFOB7",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFGFOB7",
+   "product_name": "화이트 S 하프조리복 요리사복 조리사복 쉐프웨어 주",
+   "gender": "MALE",
+   "category": "남성의류",
+   "wholesale_price": 51480,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "S",
+     "final_price": 51480,
+     "supplier_option_idx": "84703944",
+     "soldout": false
+    },
+    {
+     "raw_option": "M",
+     "final_price": 51480,
+     "supplier_option_idx": "84703945",
+     "soldout": false
+    },
+    {
+     "raw_option": "L",
+     "final_price": 51480,
+     "supplier_option_idx": "84703946",
+     "soldout": false
+    },
+    {
+     "raw_option": "XL",
+     "final_price": 51480,
+     "supplier_option_idx": "84703947",
+     "soldout": false
+    },
+    {
+     "raw_option": "2XL",
+     "final_price": 51480,
+     "supplier_option_idx": "84703948",
+     "soldout": false
+    },
+    {
+     "raw_option": "3XL",
+     "final_price": 51480,
+     "supplier_option_idx": "84703949",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFGFOB7",
+    "extracted_at": "2026-09-11T17:52:10.009517+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFPSV1I",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFPSV1I",
+   "product_name": "남성 와이셔츠 루즈핏 정장 셔츠 링클프리 구김방지 2종 세트",
+   "gender": "MALE",
+   "category": "남성의류",
+   "wholesale_price": 21200,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "화이트 M",
+     "final_price": 21200,
+     "supplier_option_idx": "147867831",
+     "soldout": false
+    },
+    {
+     "raw_option": "화이트 L",
+     "final_price": 21200,
+     "supplier_option_idx": "147867832",
+     "soldout": false
+    },
+    {
+     "raw_option": "화이트 XL",
+     "final_price": 21200,
+     "supplier_option_idx": "147867833",
+     "soldout": false
+    },
+    {
+     "raw_option": "화이트 2XL",
+     "final_price": 21200,
+     "supplier_option_idx": "147867834",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙 M",
+     "final_price": 21200,
+     "supplier_option_idx": "147867835",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙 L",
+     "final_price": 21200,
+     "supplier_option_idx": "147867836",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙 XL",
+     "final_price": 21200,
+     "supplier_option_idx": "147867837",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙 2XL",
+     "final_price": 21200,
+     "supplier_option_idx": "147867838",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFPSV1I",
+    "extracted_at": "2026-09-11T17:52:10.854287+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T06"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFNE7EZ",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFNE7EZ",
+   "product_name": "빅사이즈 슬림핏 남성면 캐주얼 바지 팬츠 데일리 코튼",
+   "gender": "MALE",
+   "category": "남성의류",
+   "wholesale_price": 32300,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "블랙_30",
+     "final_price": 32300,
+     "supplier_option_idx": "128884380",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙_32",
+     "final_price": 32300,
+     "supplier_option_idx": "128884381",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙_34",
+     "final_price": 32300,
+     "supplier_option_idx": "128884382",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙_36",
+     "final_price": 32300,
+     "supplier_option_idx": "128884383",
+     "soldout": false
+    },
+    {
+     "raw_option": "그레이_30",
+     "final_price": 32300,
+     "supplier_option_idx": "128884384",
+     "soldout": false
+    },
+    {
+     "raw_option": "그레이_32",
+     "final_price": 32300,
+     "supplier_option_idx": "128884385",
+     "soldout": false
+    },
+    {
+     "raw_option": "그레이_34",
+     "final_price": 32300,
+     "supplier_option_idx": "128884386",
+     "soldout": false
+    },
+    {
+     "raw_option": "그레이_36",
+     "final_price": 32300,
+     "supplier_option_idx": "128884387",
+     "soldout": false
+    },
+    {
+     "raw_option": "카키_30",
+     "final_price": 32300,
+     "supplier_option_idx": "128884388",
+     "soldout": false
+    },
+    {
+     "raw_option": "카키_32",
+     "final_price": 32300,
+     "supplier_option_idx": "128884389",
+     "soldout": false
+    },
+    {
+     "raw_option": "카키_34",
+     "final_price": 32300,
+     "supplier_option_idx": "128884390",
+     "soldout": false
+    },
+    {
+     "raw_option": "카키_36",
+     "final_price": 32300,
+     "supplier_option_idx": "128884391",
+     "soldout": false
+    },
+    {
+     "raw_option": "차콜_30",
+     "final_price": 32300,
+     "supplier_option_idx": "128884392",
+     "soldout": false
+    },
+    {
+     "raw_option": "차콜_32",
+     "final_price": 32300,
+     "supplier_option_idx": "128884393",
+     "soldout": false
+    },
+    {
+     "raw_option": "차콜_34",
+     "final_price": 32300,
+     "supplier_option_idx": "128884394",
+     "soldout": false
+    },
+    {
+     "raw_option": "차콜_36",
+     "final_price": 32300,
+     "supplier_option_idx": "128884395",
+     "soldout": false
+    },
+    {
+     "raw_option": "민트(연카키)_30",
+     "final_price": 32300,
+     "supplier_option_idx": "128884396",
+     "soldout": false
+    },
+    {
+     "raw_option": "민트(연카키)_32",
+     "final_price": 32300,
+     "supplier_option_idx": "128884397",
+     "soldout": false
+    },
+    {
+     "raw_option": "민트(연카키)_34",
+     "final_price": 32300,
+     "supplier_option_idx": "128884398",
+     "soldout": false
+    },
+    {
+     "raw_option": "민트(연카키)_36",
+     "final_price": 32300,
+     "supplier_option_idx": "128884399",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFNE7EZ",
+    "extracted_at": "2026-09-11T17:52:11.680965+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T01"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFICP23",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFICP23",
+   "product_name": "루즈핏 남자티 가을 남성티 남자의류 오버핏 신상 봄",
+   "gender": "MALE",
+   "category": "남성의류",
+   "wholesale_price": 23220,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "블랙",
+     "final_price": 23220,
+     "supplier_option_idx": "95774138",
+     "soldout": false
+    },
+    {
+     "raw_option": "카키",
+     "final_price": 23220,
+     "supplier_option_idx": "95774141",
+     "soldout": false
+    },
+    {
+     "raw_option": "그레이",
+     "final_price": 23220,
+     "supplier_option_idx": "95774144",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFICP23",
+    "extracted_at": "2026-09-11T17:52:12.504414+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "W9CF892",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=W9CF892",
+   "product_name": "빅사이즈 남성용 언더 웨어 러닝 헬스 조깅 쫄반바지",
+   "gender": "MALE",
+   "category": "남성의류",
+   "wholesale_price": 12430,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "블랙 XL",
+     "final_price": 12430,
+     "supplier_option_idx": "48578248",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙 2XL",
+     "final_price": 12430,
+     "supplier_option_idx": "48578249",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙 3XL",
+     "final_price": 12430,
+     "supplier_option_idx": "48578250",
+     "soldout": false
+    },
+    {
+     "raw_option": "그레이 XL",
+     "final_price": 12430,
+     "supplier_option_idx": "48578251",
+     "soldout": false
+    },
+    {
+     "raw_option": "그레이 2XL",
+     "final_price": 12430,
+     "supplier_option_idx": "48578252",
+     "soldout": false
+    },
+    {
+     "raw_option": "그레이 3XL",
+     "final_price": 12430,
+     "supplier_option_idx": "48578253",
+     "soldout": false
+    },
+    {
+     "raw_option": "카키 XL",
+     "final_price": 12430,
+     "supplier_option_idx": "48578254",
+     "soldout": false
+    },
+    {
+     "raw_option": "카키 2XL",
+     "final_price": 12430,
+     "supplier_option_idx": "48578255",
+     "soldout": false
+    },
+    {
+     "raw_option": "카키 3XL",
+     "final_price": 12430,
+     "supplier_option_idx": "48578256",
+     "soldout": false
+    },
+    {
+     "raw_option": "차콜 XL",
+     "final_price": 12430,
+     "supplier_option_idx": "48578257",
+     "soldout": false
+    },
+    {
+     "raw_option": "차콜 2XL",
+     "final_price": 12430,
+     "supplier_option_idx": "48578258",
+     "soldout": false
+    },
+    {
+     "raw_option": "차콜 3XL",
+     "final_price": 12430,
+     "supplier_option_idx": "48578259",
+     "soldout": false
+    },
+    {
+     "raw_option": "베이지 XL",
+     "final_price": 12430,
+     "supplier_option_idx": "48578260",
+     "soldout": false
+    },
+    {
+     "raw_option": "베이지 2XL",
+     "final_price": 12430,
+     "supplier_option_idx": "48578261",
+     "soldout": false
+    },
+    {
+     "raw_option": "베이지 3XL",
+     "final_price": 12430,
+     "supplier_option_idx": "48578262",
+     "soldout": false
+    },
+    {
+     "raw_option": "화이트 XL",
+     "final_price": 12430,
+     "supplier_option_idx": "48578263",
+     "soldout": false
+    },
+    {
+     "raw_option": "화이트 2XL",
+     "final_price": 12430,
+     "supplier_option_idx": "48578264",
+     "soldout": false
+    },
+    {
+     "raw_option": "화이트 3XL",
+     "final_price": 12430,
+     "supplier_option_idx": "48578265",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=W9CF892",
+    "extracted_at": "2026-09-11T17:52:13.693680+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFPEAH6",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFPEAH6",
+   "product_name": "후드티코디 여자후드티 빅사이즈 보온 캐쥬얼티셔츠",
+   "gender": "MALE",
+   "category": "남성의류",
+   "wholesale_price": 17060,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "블랙",
+     "final_price": 17060,
+     "supplier_option_idx": "143649354",
+     "soldout": false
+    },
+    {
+     "raw_option": "그레이",
+     "final_price": 17060,
+     "supplier_option_idx": "143649357",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFPEAH6",
+    "extracted_at": "2026-09-11T17:52:14.523642+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T06"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFOEV83",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFOEV83",
+   "product_name": "남성자켓 정장재킷 정장 면접 캐쥬얼 남자재킷 30대",
+   "gender": "MALE",
+   "category": "남성의류",
+   "wholesale_price": 110860,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "차콜 35",
+     "final_price": 110860,
+     "supplier_option_idx": "136621435",
+     "soldout": false
+    },
+    {
+     "raw_option": "차콜 35B",
+     "final_price": 110860,
+     "supplier_option_idx": "136621436",
+     "soldout": false
+    },
+    {
+     "raw_option": "차콜 36",
+     "final_price": 110860,
+     "supplier_option_idx": "136621437",
+     "soldout": false
+    },
+    {
+     "raw_option": "차콜 36B",
+     "final_price": 110860,
+     "supplier_option_idx": "136621438",
+     "soldout": false
+    },
+    {
+     "raw_option": "차콜 37",
+     "final_price": 110860,
+     "supplier_option_idx": "136621439",
+     "soldout": false
+    },
+    {
+     "raw_option": "차콜 37B",
+     "final_price": 110860,
+     "supplier_option_idx": "136621440",
+     "soldout": false
+    },
+    {
+     "raw_option": "차콜 38",
+     "final_price": 110860,
+     "supplier_option_idx": "136621441",
+     "soldout": false
+    },
+    {
+     "raw_option": "차콜 40",
+     "final_price": 110860,
+     "supplier_option_idx": "136621442",
+     "soldout": false
+    },
+    {
+     "raw_option": "차콜 42",
+     "final_price": 110860,
+     "supplier_option_idx": "136621443",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFOEV83",
+    "extracted_at": "2026-09-11T17:52:15.336599+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFP19GA",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFP19GA",
+   "product_name": "블랙 린넨팬츠 마바지 통바지 벌룬 배기팬츠 남성 남자 여름 와이드",
+   "gender": "MALE",
+   "category": "남성의류",
+   "wholesale_price": 18610,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "블랙",
+     "final_price": 18610,
+     "supplier_option_idx": "140423243",
+     "soldout": false
+    },
+    {
+     "raw_option": "카키",
+     "final_price": 18610,
+     "supplier_option_idx": "140423244",
+     "soldout": false
+    },
+    {
+     "raw_option": "베이지",
+     "final_price": 18610,
+     "supplier_option_idx": "140423245",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFP19GA",
+    "extracted_at": "2026-09-11T17:52:16.462480+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T09"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFJWZWT",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFJWZWT",
+   "product_name": "남성 바지 헬스 남자 스포츠 반바지",
+   "gender": "MALE",
+   "category": "남성의류",
+   "wholesale_price": 16560,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "블랙",
+     "final_price": 16560,
+     "supplier_option_idx": "105817769",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFJWZWT",
+    "extracted_at": "2026-09-11T17:52:17.555452+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFPFVYF",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFPFVYF",
+   "product_name": "흰티 흰색티셔츠 남자오버핏반팔 무지반팔티 남성반팔티 헨리넥 데일리 라운드 루즈핏 상의",
+   "gender": "MALE",
+   "category": "남성의류",
+   "wholesale_price": 16690,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "블랙",
+     "final_price": 16690,
+     "supplier_option_idx": "143990293",
+     "soldout": false
+    },
+    {
+     "raw_option": "화이트",
+     "final_price": 16690,
+     "supplier_option_idx": "143990295",
+     "soldout": false
+    },
+    {
+     "raw_option": "그레이",
+     "final_price": 16690,
+     "supplier_option_idx": "143990297",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFPFVYF",
+    "extracted_at": "2026-09-11T17:52:18.663929+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T06"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFG0F1O",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFG0F1O",
+   "product_name": "30대 데이트 카디건 신상 봄 루즈핏 남자 남자친구",
+   "gender": "MALE",
+   "category": "남성의류",
+   "wholesale_price": 18080,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "브라운 F(105까지)",
+     "final_price": 18080,
+     "supplier_option_idx": "80551673",
+     "soldout": false
+    },
+    {
+     "raw_option": "코랄 F(105까지)",
+     "final_price": 18080,
+     "supplier_option_idx": "80551674",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFG0F1O",
+    "extracted_at": "2026-09-11T17:52:19.570680+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T02"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFQVCIN",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFQVCIN",
+   "product_name": "빅사이즈 남성 반팔 티셔츠 냉감 쿨 티셔츠 데일리 여름 심플",
+   "gender": "MALE",
+   "category": "남성의류",
+   "wholesale_price": 5960,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "그레이3XL(110호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763435",
+     "soldout": false
+    },
+    {
+     "raw_option": "그레이4XL(115호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763436",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙M(90호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763437",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙L(95호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763438",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙XL(100호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763439",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙3XL(110호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763440",
+     "soldout": false
+    },
+    {
+     "raw_option": "네이비M(90호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763441",
+     "soldout": false
+    },
+    {
+     "raw_option": "네이비L(95호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763442",
+     "soldout": false
+    },
+    {
+     "raw_option": "네이비XL(100호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763443",
+     "soldout": false
+    },
+    {
+     "raw_option": "네이비2XL(105호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763444",
+     "soldout": false
+    },
+    {
+     "raw_option": "네이비3XL(110호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763445",
+     "soldout": false
+    },
+    {
+     "raw_option": "네이비4XL(115호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763446",
+     "soldout": false
+    },
+    {
+     "raw_option": "틸M(90호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763447",
+     "soldout": false
+    },
+    {
+     "raw_option": "틸L(95호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763448",
+     "soldout": false
+    },
+    {
+     "raw_option": "틸XL(100호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763449",
+     "soldout": false
+    },
+    {
+     "raw_option": "틸2XL(105호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763450",
+     "soldout": false
+    },
+    {
+     "raw_option": "틸3XL(110호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763451",
+     "soldout": false
+    },
+    {
+     "raw_option": "틸4XL(115호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763452",
+     "soldout": false
+    },
+    {
+     "raw_option": "플럼M(90호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763453",
+     "soldout": false
+    },
+    {
+     "raw_option": "플럼L(95호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763454",
+     "soldout": false
+    },
+    {
+     "raw_option": "플럼XL(100호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763456",
+     "soldout": false
+    },
+    {
+     "raw_option": "플럼2XL(105호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763458",
+     "soldout": false
+    },
+    {
+     "raw_option": "플럼3XL(110호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763460",
+     "soldout": false
+    },
+    {
+     "raw_option": "플럼4XL(115호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763461",
+     "soldout": false
+    },
+    {
+     "raw_option": "화이트M(90호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763462",
+     "soldout": false
+    },
+    {
+     "raw_option": "화이트L(95호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763463",
+     "soldout": false
+    },
+    {
+     "raw_option": "화이트XL(100호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763464",
+     "soldout": false
+    },
+    {
+     "raw_option": "화이트2XL(105호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763465",
+     "soldout": false
+    },
+    {
+     "raw_option": "화이트3XL(110호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763466",
+     "soldout": false
+    },
+    {
+     "raw_option": "화이트4XL(115호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763467",
+     "soldout": false
+    },
+    {
+     "raw_option": "그레이M(90호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763468",
+     "soldout": false
+    },
+    {
+     "raw_option": "그레이L(95호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763469",
+     "soldout": false
+    },
+    {
+     "raw_option": "그레이XL(100호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763470",
+     "soldout": false
+    },
+    {
+     "raw_option": "그레이2XL(105호)",
+     "final_price": 5960,
+     "supplier_option_idx": "156763471",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFQVCIN",
+    "extracted_at": "2026-09-11T17:52:20.444008+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T06"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFNDO71",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFNDO71",
+   "product_name": "캐주얼 남성 바람막이 크링클 남자 바람막이 후드 자켓",
+   "gender": "MALE",
+   "category": "남성의류",
+   "wholesale_price": 37440,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "화이트(ESY0026)",
+     "final_price": 37440,
+     "supplier_option_idx": "128804043",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFNDO71",
+    "extracted_at": "2026-09-11T17:52:21.544854+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFG4HE5",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFG4HE5",
+   "product_name": "편한 남성트레이닝 편안한 이쁜 밴딩 카고 조거팬츠",
+   "gender": "MALE",
+   "category": "남성의류",
+   "wholesale_price": 17620,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "블랙",
+     "final_price": 17620,
+     "supplier_option_idx": "82445684",
+     "soldout": false
+    },
+    {
+     "raw_option": "그레이",
+     "final_price": 17620,
+     "supplier_option_idx": "82445688",
+     "soldout": false
+    },
+    {
+     "raw_option": "네이비",
+     "final_price": 17620,
+     "supplier_option_idx": "82445692",
+     "soldout": false
+    },
+    {
+     "raw_option": "베이지",
+     "final_price": 17620,
+     "supplier_option_idx": "82445696",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFG4HE5",
+    "extracted_at": "2026-09-11T17:52:22.677064+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WF0F833",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WF0F833",
+   "product_name": "반코트 캐쥬얼 클래식 롱코트 모직 정장 따뜻한 신상",
+   "gender": "MALE",
+   "category": "남성의류",
+   "wholesale_price": 290230,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "블랙 95",
+     "final_price": 290230,
+     "supplier_option_idx": "75028027",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙 100",
+     "final_price": 290230,
+     "supplier_option_idx": "75028028",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙 105",
+     "final_price": 290230,
+     "supplier_option_idx": "75028029",
+     "soldout": false
+    },
+    {
+     "raw_option": "블랙 110",
+     "final_price": 290230,
+     "supplier_option_idx": "75028030",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WF0F833",
+    "extracted_at": "2026-09-11T17:52:23.580633+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T08"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "오너클랜",
+   "supplier_channel": "OWNERCLAN_DROPSHIP",
+   "supplier_product_id": "WFJ8OSD",
+   "source_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFJ8OSD",
+   "product_name": "허리밴딩 캐주얼 남자 반바지 시원한 여름바지",
+   "gender": "MALE",
+   "category": "남성의류",
+   "wholesale_price": 9820,
+   "colors": "옵션 문자열에서 파생 — raw_options 참조",
+   "sizes": "",
+   "raw_options": [
+    {
+     "raw_option": "밀리터리블랙2XL(95)",
+     "final_price": 9820,
+     "supplier_option_idx": "101408423",
+     "soldout": false
+    },
+    {
+     "raw_option": "밀리터리블랙3XL(100)",
+     "final_price": 9820,
+     "supplier_option_idx": "101408424",
+     "soldout": false
+    },
+    {
+     "raw_option": "밀리터리블랙4XL(105)",
+     "final_price": 9820,
+     "supplier_option_idx": "101408425",
+     "soldout": false
+    },
+    {
+     "raw_option": "네트블랙2XL(95)",
+     "final_price": 9820,
+     "supplier_option_idx": "101408426",
+     "soldout": false
+    },
+    {
+     "raw_option": "네트블랙3XL(100)",
+     "final_price": 9820,
+     "supplier_option_idx": "101408427",
+     "soldout": false
+    },
+    {
+     "raw_option": "네트블랙4XL(105)",
+     "final_price": 9820,
+     "supplier_option_idx": "101408428",
+     "soldout": false
+    }
+   ],
+   "dropship_supported": "TRUE",
+   "single_unit_supported": "TRUE",
+   "direct_customer_shipping": "TRUE",
+   "order_api_status": "TRUE",
+   "tracking_api_status": "TRUE",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel OWNERCLAN_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.48 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0.48,
+    "channel_evidence_status": "",
+    "listing_evidence_url": "https://www.ownerclan.com/V2/product/view.php?selfcode=WFJ8OSD",
+    "extracted_at": "2026-09-11T17:52:24.676103+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "conia(SOGUE)",
+   "supplier_channel": "CONIA_DROPSHIP",
+   "supplier_product_id": "1644988647",
+   "source_url": "https://conia.co.kr/shop/item.php?it_id=1644988647",
+   "product_name": "에크레아 소로나(SORONA) 오버핏 반팔티",
+   "gender": "UNISEX_OR_UNKNOWN",
+   "category": "의류",
+   "wholesale_price": 34000,
+   "colors": "",
+   "sizes": "",
+   "raw_options": [],
+   "dropship_supported": "UNVERIFIED",
+   "single_unit_supported": "UNVERIFIED",
+   "direct_customer_shipping": "UNVERIFIED",
+   "order_api_status": "UNVERIFIED",
+   "tracking_api_status": "UNVERIFIED",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel CONIA_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0,
+    "channel_evidence_status": "PENDING_CHANNEL_ONBOARDING — 2026-09-12 도매꾹 잠금 진단: 공개 열람 어댑터(sources/conia_adapter.py)로 카탈로그 원료 수집은 실측(12건)되었으나 주문·운송장·직배송 API 표면은 미실측. 제E조 — 미평가 채널 score 0.",
+    "listing_evidence_url": "https://conia.co.kr/shop/item.php?it_id=1644988647",
+    "extracted_at": "2026-09-11T17:50:00.766942+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "conia(SOGUE)",
+   "supplier_channel": "CONIA_DROPSHIP",
+   "supplier_product_id": "1644987807",
+   "source_url": "https://conia.co.kr/shop/item.php?it_id=1644987807",
+   "product_name": "에크레아 아스킨 반팔티",
+   "gender": "UNISEX_OR_UNKNOWN",
+   "category": "의류",
+   "wholesale_price": 33000,
+   "colors": "",
+   "sizes": "",
+   "raw_options": [],
+   "dropship_supported": "UNVERIFIED",
+   "single_unit_supported": "UNVERIFIED",
+   "direct_customer_shipping": "UNVERIFIED",
+   "order_api_status": "UNVERIFIED",
+   "tracking_api_status": "UNVERIFIED",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel CONIA_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0,
+    "channel_evidence_status": "PENDING_CHANNEL_ONBOARDING — 2026-09-12 도매꾹 잠금 진단: 공개 열람 어댑터(sources/conia_adapter.py)로 카탈로그 원료 수집은 실측(12건)되었으나 주문·운송장·직배송 API 표면은 미실측. 제E조 — 미평가 채널 score 0.",
+    "listing_evidence_url": "https://conia.co.kr/shop/item.php?it_id=1644987807",
+    "extracted_at": "2026-09-11T17:50:01.515527+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "conia(SOGUE)",
+   "supplier_channel": "CONIA_DROPSHIP",
+   "supplier_product_id": "1644986972",
+   "source_url": "https://conia.co.kr/shop/item.php?it_id=1644986972",
+   "product_name": "에크레아 바이크 쇼츠 레깅스",
+   "gender": "UNISEX_OR_UNKNOWN",
+   "category": "의류",
+   "wholesale_price": 26900,
+   "colors": "",
+   "sizes": "",
+   "raw_options": [],
+   "dropship_supported": "UNVERIFIED",
+   "single_unit_supported": "UNVERIFIED",
+   "direct_customer_shipping": "UNVERIFIED",
+   "order_api_status": "UNVERIFIED",
+   "tracking_api_status": "UNVERIFIED",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel CONIA_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0,
+    "channel_evidence_status": "PENDING_CHANNEL_ONBOARDING — 2026-09-12 도매꾹 잠금 진단: 공개 열람 어댑터(sources/conia_adapter.py)로 카탈로그 원료 수집은 실측(12건)되었으나 주문·운송장·직배송 API 표면은 미실측. 제E조 — 미평가 채널 score 0.",
+    "listing_evidence_url": "https://conia.co.kr/shop/item.php?it_id=1644986972",
+    "extracted_at": "2026-09-11T17:50:02.242638+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "conia(SOGUE)",
+   "supplier_channel": "CONIA_DROPSHIP",
+   "supplier_product_id": "1637558101",
+   "source_url": "https://conia.co.kr/shop/item.php?it_id=1637558101",
+   "product_name": "핸드메이드 스트랩 롱코트 (4 컬러)",
+   "gender": "UNISEX_OR_UNKNOWN",
+   "category": "의류",
+   "wholesale_price": 169000,
+   "colors": "",
+   "sizes": "",
+   "raw_options": [],
+   "dropship_supported": "UNVERIFIED",
+   "single_unit_supported": "UNVERIFIED",
+   "direct_customer_shipping": "UNVERIFIED",
+   "order_api_status": "UNVERIFIED",
+   "tracking_api_status": "UNVERIFIED",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel CONIA_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0,
+    "channel_evidence_status": "PENDING_CHANNEL_ONBOARDING — 2026-09-12 도매꾹 잠금 진단: 공개 열람 어댑터(sources/conia_adapter.py)로 카탈로그 원료 수집은 실측(12건)되었으나 주문·운송장·직배송 API 표면은 미실측. 제E조 — 미평가 채널 score 0.",
+    "listing_evidence_url": "https://conia.co.kr/shop/item.php?it_id=1637558101",
+    "extracted_at": "2026-09-11T17:50:02.944734+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T08"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "conia(SOGUE)",
+   "supplier_channel": "CONIA_DROPSHIP",
+   "supplier_product_id": "1637632991",
+   "source_url": "https://conia.co.kr/shop/item.php?it_id=1637632991",
+   "product_name": "사이드 지퍼 후드 패딩 (2 컬러)",
+   "gender": "UNISEX_OR_UNKNOWN",
+   "category": "의류",
+   "wholesale_price": 189000,
+   "colors": "",
+   "sizes": "",
+   "raw_options": [],
+   "dropship_supported": "UNVERIFIED",
+   "single_unit_supported": "UNVERIFIED",
+   "direct_customer_shipping": "UNVERIFIED",
+   "order_api_status": "UNVERIFIED",
+   "tracking_api_status": "UNVERIFIED",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel CONIA_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0,
+    "channel_evidence_status": "PENDING_CHANNEL_ONBOARDING — 2026-09-12 도매꾹 잠금 진단: 공개 열람 어댑터(sources/conia_adapter.py)로 카탈로그 원료 수집은 실측(12건)되었으나 주문·운송장·직배송 API 표면은 미실측. 제E조 — 미평가 채널 score 0.",
+    "listing_evidence_url": "https://conia.co.kr/shop/item.php?it_id=1637632991",
+    "extracted_at": "2026-09-11T17:50:03.667353+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T08"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "conia(SOGUE)",
+   "supplier_channel": "CONIA_DROPSHIP",
+   "supplier_product_id": "1637633007",
+   "source_url": "https://conia.co.kr/shop/item.php?it_id=1637633007",
+   "product_name": "해링본 울 롱코트(2 컬러)",
+   "gender": "UNISEX_OR_UNKNOWN",
+   "category": "의류",
+   "wholesale_price": 169000,
+   "colors": "",
+   "sizes": "",
+   "raw_options": [],
+   "dropship_supported": "UNVERIFIED",
+   "single_unit_supported": "UNVERIFIED",
+   "direct_customer_shipping": "UNVERIFIED",
+   "order_api_status": "UNVERIFIED",
+   "tracking_api_status": "UNVERIFIED",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel CONIA_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0,
+    "channel_evidence_status": "PENDING_CHANNEL_ONBOARDING — 2026-09-12 도매꾹 잠금 진단: 공개 열람 어댑터(sources/conia_adapter.py)로 카탈로그 원료 수집은 실측(12건)되었으나 주문·운송장·직배송 API 표면은 미실측. 제E조 — 미평가 채널 score 0.",
+    "listing_evidence_url": "https://conia.co.kr/shop/item.php?it_id=1637633007",
+    "extracted_at": "2026-09-11T17:50:04.347664+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T08"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "conia(SOGUE)",
+   "supplier_channel": "CONIA_DROPSHIP",
+   "supplier_product_id": "1637633003",
+   "source_url": "https://conia.co.kr/shop/item.php?it_id=1637633003",
+   "product_name": "캐시미어 빅포켓 코트 (3 컬러)",
+   "gender": "UNISEX_OR_UNKNOWN",
+   "category": "의류",
+   "wholesale_price": 159000,
+   "colors": "",
+   "sizes": "",
+   "raw_options": [],
+   "dropship_supported": "UNVERIFIED",
+   "single_unit_supported": "UNVERIFIED",
+   "direct_customer_shipping": "UNVERIFIED",
+   "order_api_status": "UNVERIFIED",
+   "tracking_api_status": "UNVERIFIED",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel CONIA_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0,
+    "channel_evidence_status": "PENDING_CHANNEL_ONBOARDING — 2026-09-12 도매꾹 잠금 진단: 공개 열람 어댑터(sources/conia_adapter.py)로 카탈로그 원료 수집은 실측(12건)되었으나 주문·운송장·직배송 API 표면은 미실측. 제E조 — 미평가 채널 score 0.",
+    "listing_evidence_url": "https://conia.co.kr/shop/item.php?it_id=1637633003",
+    "extracted_at": "2026-09-11T17:50:05.046384+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T08"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "conia(SOGUE)",
+   "supplier_channel": "CONIA_DROPSHIP",
+   "supplier_product_id": "1637633000",
+   "source_url": "https://conia.co.kr/shop/item.php?it_id=1637633000",
+   "product_name": "클래식 핸드메이드 자켓 (4 컬러)",
+   "gender": "UNISEX_OR_UNKNOWN",
+   "category": "의류",
+   "wholesale_price": 169000,
+   "colors": "",
+   "sizes": "",
+   "raw_options": [],
+   "dropship_supported": "UNVERIFIED",
+   "single_unit_supported": "UNVERIFIED",
+   "direct_customer_shipping": "UNVERIFIED",
+   "order_api_status": "UNVERIFIED",
+   "tracking_api_status": "UNVERIFIED",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel CONIA_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0,
+    "channel_evidence_status": "PENDING_CHANNEL_ONBOARDING — 2026-09-12 도매꾹 잠금 진단: 공개 열람 어댑터(sources/conia_adapter.py)로 카탈로그 원료 수집은 실측(12건)되었으나 주문·운송장·직배송 API 표면은 미실측. 제E조 — 미평가 채널 score 0.",
+    "listing_evidence_url": "https://conia.co.kr/shop/item.php?it_id=1637633000",
+    "extracted_at": "2026-09-11T17:50:05.756925+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "conia(SOGUE)",
+   "supplier_channel": "CONIA_DROPSHIP",
+   "supplier_product_id": "1637632996",
+   "source_url": "https://conia.co.kr/shop/item.php?it_id=1637632996",
+   "product_name": "레자 퍼 후드 자켓 (4 컬러)",
+   "gender": "UNISEX_OR_UNKNOWN",
+   "category": "의류",
+   "wholesale_price": 189000,
+   "colors": "",
+   "sizes": "",
+   "raw_options": [],
+   "dropship_supported": "UNVERIFIED",
+   "single_unit_supported": "UNVERIFIED",
+   "direct_customer_shipping": "UNVERIFIED",
+   "order_api_status": "UNVERIFIED",
+   "tracking_api_status": "UNVERIFIED",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel CONIA_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0,
+    "channel_evidence_status": "PENDING_CHANNEL_ONBOARDING — 2026-09-12 도매꾹 잠금 진단: 공개 열람 어댑터(sources/conia_adapter.py)로 카탈로그 원료 수집은 실측(12건)되었으나 주문·운송장·직배송 API 표면은 미실측. 제E조 — 미평가 채널 score 0.",
+    "listing_evidence_url": "https://conia.co.kr/shop/item.php?it_id=1637632996",
+    "extracted_at": "2026-09-11T17:50:06.469116+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "conia(SOGUE)",
+   "supplier_channel": "CONIA_DROPSHIP",
+   "supplier_product_id": "1637560935",
+   "source_url": "https://conia.co.kr/shop/item.php?it_id=1637560935",
+   "product_name": "베이직 체크 울코트 (3 컬러)",
+   "gender": "UNISEX_OR_UNKNOWN",
+   "category": "의류",
+   "wholesale_price": 159000,
+   "colors": "",
+   "sizes": "",
+   "raw_options": [],
+   "dropship_supported": "UNVERIFIED",
+   "single_unit_supported": "UNVERIFIED",
+   "direct_customer_shipping": "UNVERIFIED",
+   "order_api_status": "UNVERIFIED",
+   "tracking_api_status": "UNVERIFIED",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel CONIA_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0,
+    "channel_evidence_status": "PENDING_CHANNEL_ONBOARDING — 2026-09-12 도매꾹 잠금 진단: 공개 열람 어댑터(sources/conia_adapter.py)로 카탈로그 원료 수집은 실측(12건)되었으나 주문·운송장·직배송 API 표면은 미실측. 제E조 — 미평가 채널 score 0.",
+    "listing_evidence_url": "https://conia.co.kr/shop/item.php?it_id=1637560935",
+    "extracted_at": "2026-09-11T17:50:07.200706+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T07",
+    "T08"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "conia(SOGUE)",
+   "supplier_channel": "CONIA_DROPSHIP",
+   "supplier_product_id": "1637560417",
+   "source_url": "https://conia.co.kr/shop/item.php?it_id=1637560417",
+   "product_name": "라인 부클 자켓 (2 컬러)",
+   "gender": "UNISEX_OR_UNKNOWN",
+   "category": "의류",
+   "wholesale_price": 159000,
+   "colors": "",
+   "sizes": "",
+   "raw_options": [],
+   "dropship_supported": "UNVERIFIED",
+   "single_unit_supported": "UNVERIFIED",
+   "direct_customer_shipping": "UNVERIFIED",
+   "order_api_status": "UNVERIFIED",
+   "tracking_api_status": "UNVERIFIED",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel CONIA_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0,
+    "channel_evidence_status": "PENDING_CHANNEL_ONBOARDING — 2026-09-12 도매꾹 잠금 진단: 공개 열람 어댑터(sources/conia_adapter.py)로 카탈로그 원료 수집은 실측(12건)되었으나 주문·운송장·직배송 API 표면은 미실측. 제E조 — 미평가 채널 score 0.",
+    "listing_evidence_url": "https://conia.co.kr/shop/item.php?it_id=1637560417",
+    "extracted_at": "2026-09-11T17:50:07.941718+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [],
+   "why_this_product": "HERMES_MD_PENDING"
+  },
+  {
+   "supplier": "conia(SOGUE)",
+   "supplier_channel": "CONIA_DROPSHIP",
+   "supplier_product_id": "1637559937",
+   "source_url": "https://conia.co.kr/shop/item.php?it_id=1637559937",
+   "product_name": "원버튼 체크 울코트 (3 컬러)",
+   "gender": "UNISEX_OR_UNKNOWN",
+   "category": "의류",
+   "wholesale_price": 169000,
+   "colors": "",
+   "sizes": "",
+   "raw_options": [],
+   "dropship_supported": "UNVERIFIED",
+   "single_unit_supported": "UNVERIFIED",
+   "direct_customer_shipping": "UNVERIFIED",
+   "order_api_status": "UNVERIFIED",
+   "tracking_api_status": "UNVERIFIED",
+   "qualification_evidence": {
+    "gate_verdict": "UNVERIFIED",
+    "gate_reasons": [
+     "channel CONIA_DROPSHIP onboarding 미확인 — N1_CHANNEL_ONBOARDING.json 필요",
+     "dropship_supported=EMPTY != TRUE",
+     "single_unit_order_supported=EMPTY != TRUE",
+     "end_customer_direct_shipping=EMPTY != TRUE",
+     "live_order_tested 미확인 — 실주문 라이프사이클(주문전송→운송장) 증거 필요 (§7)",
+     "gate-computed confidence 0.00 < 0.80 (API operability·온보딩·실주문 반영 — 저자값 0.0는 미사용)"
+    ],
+    "gate_computed_confidence": 0,
+    "channel_evidence_status": "PENDING_CHANNEL_ONBOARDING — 2026-09-12 도매꾹 잠금 진단: 공개 열람 어댑터(sources/conia_adapter.py)로 카탈로그 원료 수집은 실측(12건)되었으나 주문·운송장·직배송 API 표면은 미실측. 제E조 — 미평가 채널 score 0.",
+    "listing_evidence_url": "https://conia.co.kr/shop/item.php?it_id=1637559937",
+    "extracted_at": "2026-09-11T17:50:08.623613+00:00",
+    "note": "게이트 = 유일 자격 출처(제F조). 온보딩 아티팩트(N1_CHANNEL_ONBOARDING.json)·실주문 라이프사이클 시험 부재 → UNVERIFIED가 정직 판정."
+   },
+   "trend_cluster": [
+    "T07",
+    "T08"
+   ],
+   "why_this_product": "HERMES_MD_PENDING"
+  }
+ ]
+}

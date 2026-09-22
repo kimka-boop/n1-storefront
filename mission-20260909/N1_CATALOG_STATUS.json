@@ -1,0 +1,52 @@
+{
+ "schema": "N1_CATALOG_STATUS/2",
+ "policy": "Recovery Mission §1·§6·§13 — 카탈로그 검역 상태 SSOT. 소비 계층(시트 스왑·스토어프론트 서빙·유료 이미지 생성·마케팅)은 반드시 이 파일을 읽고 강제한다.",
+ "catalog_file": "catalog_dropsiph_20260911.json",
+ "status": "QUARANTINED_PENDING_REVALIDATION",
+ "status_set_at": "2026-09-15T23:20:00+09:00",
+ "status_set_by": "Owner — N1 SYSTEMIC RECOVERY MISSION 선언 (ZCode 기록)",
+ "reason": [
+  "VALID 0/60 (N1_CURRENT_60_FORENSIC_AUDIT.json)",
+  "source 60/100% domeggook.com — 잠금 정책 위반 상태",
+  "가격 캐논 위반 60/60 (×19.0 — dropship_rebuild.py:127)",
+  "비의류 침입 11행 (제C조 위반)",
+  "게이트 V2 자격 UNVERIFIED 60/60",
+  "프로덕션 '판매중' 노출은 제J조·제R조 위반 — 즉시 차단 필요(§13)"
+ ],
+ "state_machine": {
+  "ORDER": [
+   "QUARANTINED_PENDING_REVALIDATION",
+   "REBUILDING",
+   "COLLECTION_QUALIFIED",
+   "OWNER_COLLECTION_REVIEW",
+   "OWNER_COLLECTION_APPROVED",
+   "IMAGE_PILOT_ALLOWED",
+   "FIRST4_OWNER_REVIEW",
+   "IMAGE_PRODUCTION_ALLOWED",
+   "FINAL_QA",
+   "OWNER_GO_LIVE_REVIEW",
+   "APPROVED_FOR_SERVING"
+  ],
+  "note": "Owner 지시 2026-09-16 §4 — 카탈로그 승인과 이미지 승인 분리. 전이 권위·스코프 게이트는 catalog_status_guard.py v2.",
+  "three_approvals": [
+   "OWNER_COLLECTION(60품 판매후보 승인)",
+   "OWNER_FIRST4(이미지 스타일 승인)",
+   "OWNER_GO_LIVE(판매 개시 승인)"
+  ],
+  "approval_records": "N1_APPROVALS/<KIND>_<approval_id>.json — approval_id·telegram_message_id·approved_at·approved_by"
+ },
+ "transition_authority": {
+  "to_REBUILD": "ZCode(엔지니어링) 가능 — 게이트 판정 전사 동반",
+  "to_OWNER_REVIEW": "ZCode 가능 — §15 완료 게이트 6항 TRUE일 때만",
+  "to_APPROVED_FOR_SERVING": "Human Owner 단독 (자동 승인 금지)",
+  "to_QUARANTINED_PENDING_REVALIDATION": "누구나 위반 발견 시 즉시(제0조 3항 — 무음 준수·무음 위반 모두 금지)"
+ },
+ "consumers_required_to_enforce": [
+  "mission-20260909/n1_final60_sync.cjs (시트 스왑 전)",
+  "mission-20260909/master_db_dropsiph.cjs (스테이징 승격 전)",
+  "이미지 생성 러너 (유료 호출 전 — FIRST-4 재발 방지)",
+  "스토어프론트 /api/orders·PDP (N1_CATALOG_STATUS env — Owner 승인 후 배포)",
+  "N1_PHILOSOPHY_HEALTH_CHECK serving_consistency 영역"
+ ],
+ "serving_authority": "storefront server env N1_CATALOG_STATUS (§3 canonicalize) — JSON SSOT는 health check가 일치 검사(CATALOG_STATUS_DRIFT 시 fail-closed)"
+}

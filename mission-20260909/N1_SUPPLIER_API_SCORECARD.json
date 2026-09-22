@@ -1,6 +1,6 @@
 {
- "scorecard_version": "1.1",
- "policy": "Owner repair §27-§34 (2026-09-11) — API operability is a first-class supplier-selection criterion. Persistent artifact consumed by supplier_gate.evaluate() via api_operability.py. TRUE/PARTIAL/FALSE only with evidence — no inference. [V1.1 2026-09-11: 도매꾹 OpenAPI entry의 채널 키 오기재(DOMEMAE_DROPSHIP→DOMEGGOOK_BULK) 정정, DOMEMAE_DROPSHIP 실측 전 PENDING entry 신설, 필드명 계약(auth_onboarding_difficulty·api_stability) 정렬]",
+ "scorecard_version": "1.2",
+ "policy": "Owner repair §27-§34 (2026-09-11) — API operability is a first-class supplier-selection criterion. Persistent artifact consumed by supplier_gate.evaluate() via api_operability.py. TRUE/PARTIAL/FALSE only with evidence — no inference. [V1.1 2026-09-11: 도매꾹 OpenAPI entry의 채널 키 오기재(DOMEMAE_DROPSHIP→DOMEGGOOK_BULK) 정정, DOMEMAE_DROPSHIP 실측 전 PENDING entry 신설, 필드명 계약(auth_onboarding_difficulty·api_stability) 정렬] [V1.2 2026-09-12: CONIA_DROPSHIP PENDING entry 신설 — 도매꾹 잠금 진단 중 발견 채널(WS-CONIA), 실측 전까지 전 항목 UNVERIFIED·score 0 (제E조)]",
  "weights_doc": "api_operability.WEIGHTS — order_api 3, tracking/stock/option/detail/webhook/docs/stability 2, others 1; MANUAL_OPERATION_HIGH ×0.75",
  "scorecard": [
   {
@@ -110,6 +110,35 @@
    },
    "auth_onboarding_difficulty": "TRUE",
    "api_stability": "UNVERIFIED"
+  },
+  {
+   "dropship_supported": "UNVERIFIED",
+   "single_unit_supported": "UNVERIFIED",
+   "product_search_api": "UNVERIFIED",
+   "product_detail_api": "UNVERIFIED",
+   "option_api": "UNVERIFIED",
+   "stock_api": "UNVERIFIED",
+   "order_api": "UNVERIFIED",
+   "customer_address_supported": "UNVERIFIED",
+   "dropship_direct_shipping": "UNVERIFIED",
+   "tracking_api": "UNVERIFIED",
+   "cancel_api": "UNVERIFIED",
+   "return_api": "UNVERIFIED",
+   "refund_api": "UNVERIFIED",
+   "webhook_support": "UNVERIFIED",
+   "documentation_quality": "UNVERIFIED",
+   "auth_onboarding_difficulty": "UNVERIFIED",
+   "api_stability": "UNVERIFIED",
+   "supplier_name": "conia (conia.co.kr)",
+   "supplier_channel": "CONIA_DROPSHIP",
+   "manual_steps_required": "UNKNOWN",
+   "developer_reputation_evidence": "UNVERIFIED",
+   "automation_level": "NONE",
+   "overall_operability_score": null,
+   "verified_at": "2026-09-12T00:00:00Z",
+   "evidence": {
+    "status": "PENDING_CHANNEL_ONBOARDING — 2026-09-12 도매꾹 잠금 진단: 공개 열람 어댑터(sources/conia_adapter.py)로 카탈로그 원료 수집은 실측(12건)되었으나 주문·운송장·직배송 API 표면은 미실측. 제E조 — 미평가 채널 score 0."
+   }
   }
  ],
  "note": "overall_operability_score는 저장 시점 null — api_operability.operability_for()가 실행 시점에 결정론 계산한다(§33 소비 계약). 신규 공급사 발견 시 이 배열에 채널 단위로 추가한다(§34: API/문서 조사가 상품 소싱에 선행한다)."

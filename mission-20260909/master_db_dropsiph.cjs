@@ -10,6 +10,7 @@ process.loadEnvFile("../.env.local");
 const fs = require("fs");
 const { GoogleSpreadsheet } = require("../node_modules/google-spreadsheet");
 const { JWT } = require("../node_modules/google-auth-library");
+require("./lockout_guard.cjs").assertCatalogFreeOfLockedHosts("catalog_selected_dropsiph.json"); // RUN3: 잠금 호스트 출처 카탈로그의 시트 반영 거부
 
 const STAGING_TAB = "MASTER_DB_DROPSHIP_20260911";
 const BASE_HEADERS = ["상품ID", "상품명", "카테고리", "공급사명", "공급사코드", "공급사URL",

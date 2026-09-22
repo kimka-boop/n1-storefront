@@ -1,0 +1,24 @@
+{
+  "policy_version": "1.0",
+  "issued_at": "2026-09-12T00:00:00Z",
+  "authority": "Owner directive — CRITICAL DOMEGGOOK SOURCE LOCKOUT TEST (2026-09-12)",
+  "scope": "all product discovery / candidate collection / catalog rebuild execution paths",
+  "locked_sources": [
+    {
+      "source": "DOMEGGOOK_BULK",
+      "hosts": ["www.domeggook.com", "domeggook.com", "domemedb.domeggook.com", "domeme.domeggook.com"],
+      "apis": ["getItemList", "getItem", " DomeggookOpenApiAdapter"],
+      "reason": "Diagnostic lockout — 이전 재구빌드가 도매꾹 OpenAPI(getItemList)로만 발견을 수행해 공급사 중립 교정이 실행 동작에 반영되지 않았다 (RC-1 실측).",
+      "also_locked_as_path": ["DOMEMAE_DROPSHIP_VIA_DOMEGGOOK_API", "DOMEMAE_DROPSHIP_DIRECT"]
+    }
+  ],
+  "notes": [
+    "DOMEMAE_DROPSHIP(도매매)는 지앤지커머스가 운영하며 유일 표면이 domeme.domeggook.com이다(RUN3 실측 2026-09-12: HTTP 200 → domemedb.domeggook.com 리다이렉트, domaemae.co.kr/domemae.com DNS 부재). 도매꾹과 동일 운영사·동일 호스트 계열·동일 API 계정 체계 — 독립 공급사가 아니므로 잠금 기간 중 구조적으로 발견 불가다.",
+    "허용 발견 채널: OWNERCLAN_DROPSHIP(WS-OWNC), CONIA_DROPSHIP(WS-CONIA) — 공개 열람 어댑터(sources/)만 사용.",
+    "fallback 금지: 잠금 채널로의 무음 대체는 제P조 위반이며 스크립트는 REFUSE로 중단해야 한다."
+  ],
+  "allowed_discovery_channels": ["OWNERCLAN_DROPSHIP", "CONIA_DROPSHIP"],
+  "enforcement": "source_routing.assert_discovery_allowed() — 발견 경로 진입 전 호출 필수 (dropship_rebuild2.py 등)",
+  "catalog_rebuild_allowed": false,
+  "catalog_rebuild_block_reason": "LOCKOUT ACTIVE — 비도매꾹 자격 후보가 실제 수집되어 게이트 판정을 받기 전까지 카탈로그 재구축 금지 (Owner 지시)"
+}

@@ -19,13 +19,18 @@ single_unit_order_supported/end_customer_direct_shipping은 채우지 않는다 
 """
 import argparse
 import json
+import os
 import re
 import sys
 import time
 
-from common import HostGuard, clean_ws, now_iso
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from common import HostGuard, clean_ws, now_iso  # noqa: E402
+import source_routing  # noqa: E402 — 발견 경로 라우팅 잠금 강제 (2026-09-12 RC 보강:
+                      # 잠금 정책은 재구빌드 스크립트뿐 아니라 모든 발견 진입점에 걸린다)
 
 HOST = "www.ownerclan.com"
+CHANNEL = "OWNERCLAN_DROPSHIP"
 
 # 레지스트리 WS-OWNC 실측 카테고리 (N1_WHOLESALE_SOURCE_REGISTRY.md)
 CATEGORIES = {
@@ -98,6 +103,7 @@ def parse_product(html, selfcode, category_label):
 
 
 def collect(max_products, delay):
+    source_routing.assert_discovery_allowed(host=HOST, channel=CHANNEL)
     gh = HostGuard(HOST)
     items, errors = [], {}
     per_cat = max(1, max_products // len(CATEGORIES))

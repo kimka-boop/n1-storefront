@@ -14,7 +14,8 @@
   E API-FIRST                scorecard 존재 + 채널 operability 기록 + 우위 채널 비교 의무
   F PRODUCT-LEVEL QUAL       플랫폼 추론 금지 — 채널 도메인 밖 증거로 TRUE 주장 금지
   G WHY THIS PRODUCT         상품별 고유 사유 (빈 값·중복·템플릿 금지)
-  H COMMERCIAL MERIT         가격 캐논(×1.9, 100원단위)·마진 30% 플로어·매입 밴드 하한
+  H COMMERCIAL MERIT         배율 상식 밴드(×1.15~×3.0)·마진 30% 플로어·매입 밴드 하한
+                            (×1.9 하드 캐논은 2026-09-22 Owner 판정 A-1로 폐지 — LEGACY_DEFAULT_ESTIMATE)
   I FIRST CHOICE ≠ FINAL     대체 소스/후보 시도 아티팩트 존재
   J PURCHASE READY           옵션·사이즈·상세 필드 완전성 (VISIBLE ≠ PURCHASABLE)
 
@@ -32,7 +33,13 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 REPO = BASE.parent
 KNOWN_CLUSTERS = {"T01", "T02", "T04", "T05", "T06", "T07", "T08", "T09", "T10"}
-PRICE_CANON_RATIO = 1.9
+# [2026-09-22 Owner 판정 A-1 — CANONICAL SEMANTIC CONFLICT 해소]
+# ×1.9는 더 이상 canonical pricing rule이 아니다(LEGACY_DEFAULT_ESTIMATE/anomaly reference).
+# 최종가 판단 권위: PriceEngine 2.1 + Commercial Merit + 실매입 provenance + 배송/결제/반품 비용
+# + 공개 소매 comparable. 가드는 이상탐지(sanity)만 유지한다 — 가격·마진·메리트 검증 자체는 폐지 아님.
+LEGACY_DEFAULT_ESTIMATE_RATIO = 1.9  # 참고 추정치 (판정 미사용)
+PRICE_SANITY_MIN = 1.15              # 배율 상식 하한 (test_price_canon.py와 동일 계약)
+PRICE_SANITY_MAX = 3.0               # 배율 상식 상한 (×19 클래스 차단)
 MARGIN_FLOOR_PCT = 30.0
 COST_FLOOR = 8000  # 트렌드 매트릭스 세그먼트 매입 밴드 최저값
 WHY_TEMPLATE_MARKER = "단건 공급으로 무재고 운영"
@@ -166,7 +173,9 @@ def check_why(rows):
 
 
 def check_price(rows):
-    canon_violation, margin_violation, band_warn = [], [], []
+    """H — COMMERCIAL MERIT (2026-09-22 A-1 정합화): ×1.9 하드 캐논 폐지.
+    유지되는 검증: 배율 상식 밴드(×1.15~×3.0) 이상탐지 · 마진 30% 플로어 · 매입 밴드 경고."""
+    sanity_violation, margin_violation, band_warn = [], [], []
     for r in rows:
         pid = str(_g(r, "product_id", "상품ID"))
         cost = _g(r, "cost", "매입가", default=0)
@@ -174,20 +183,21 @@ def check_price(rows):
         try:
             cost, retail = float(cost), float(retail)
         except (TypeError, ValueError):
-            canon_violation.append(pid + "(비수치)")
+            sanity_violation.append(pid + "(비수치)")
             continue
         if not cost or not retail:
-            canon_violation.append(pid + "(결손)")
+            sanity_violation.append(pid + "(결손)")
             continue
-        canon = ((int(cost) * 19 + 500) // 1000) * 100
-        if abs(retail - canon) > 1:
-            canon_violation.append(f"{pid}(retail {retail:.0f}≠캐논 {canon})")
+        ratio = retail / cost
+        if ratio < PRICE_SANITY_MIN or ratio > PRICE_SANITY_MAX:
+            sanity_violation.append(
+                f"{pid}(retail {retail:.0f} 배율 ×{ratio:.2g} — 밴드 ×{PRICE_SANITY_MIN}~×{PRICE_SANITY_MAX} 밖)")
         margin = (retail - cost) / retail * 100 if retail else 0
         if margin < MARGIN_FLOOR_PCT:
             margin_violation.append(f"{pid}({margin:.1f}%)")
         if cost < COST_FLOOR:
             band_warn.append(f"{pid}(매입 {cost:.0f})")
-    return (not canon_violation and not margin_violation), canon_violation[:8], \
+    return (not sanity_violation and not margin_violation), sanity_violation[:8], \
         margin_violation[:8], band_warn[:8]
 
 
@@ -366,9 +376,9 @@ def main():
     ok, missing, dup, templated = check_why(rows)
     add("G", "WHY THIS PRODUCT — 고유 사유", ok, f"결손/단편={missing}",
         f"중복={dup}", f"템플릿 마커={templated}")
-    ok, canon, margin, band = check_price(rows)
-    add("H", "COMMERCIAL MERIT — 가격 캐논·마진 플로어", ok,
-        f"캐논 위반={canon}", f"마진<{MARGIN_FLOOR_PCT}%={margin}")
+    ok, sanity, margin, band = check_price(rows)
+    add("H", "COMMERCIAL MERIT — 배율 sanity(×1.15~×3.0)·마진 플로어", ok,
+        f"배율 상식밖/결손={sanity}", f"마진<{MARGIN_FLOOR_PCT}%={margin}")
     add("H", "매입 밴드 하한 경고", not band, f"매입<{COST_FLOOR}={band}", warn_only=True)
     ok, alt = check_alternatives()
     add("I", "FIRST CHOICE≠FINAL — 대체 소스 시도 아티팩트", ok, alt, warn_only=not ok)
@@ -407,7 +417,7 @@ def main():
 
     verdict = "FAIL" if any(c["verdict"] == "FAIL" for c in checks) else \
         "REVIEW" if any(c["verdict"] == "WARN" for c in checks) else "PASS"
-    out = {"guard_version": "1.0", "catalog": args.catalog, "verdict": verdict,
+    out = {"guard_version": "1.1", "catalog": args.catalog, "verdict": verdict,
            "hold_reasons": [f"{c['id']} {c['name']} — {c['details']}" for c in checks if c["verdict"] == "FAIL"],
            "checks": checks}
     Path(args.json_out).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")

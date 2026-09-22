@@ -62,6 +62,10 @@ CHANNELS = {
                          "evidence_hosts": ("domemae.com",)},
     "OWNERCLAN_DROPSHIP": {"kind": "DROPSHIP_AGENCY", "default_eligible": None,
                            "evidence_hosts": ("ownerclan.com",)},
+    # 2026-09-12 잠금 테스트 — CONIA 채널 등록(정체). 운영모델은 미평가(default None):
+    # 스코어카드 PENDING 엔트리와 동일 상태로, 증거 없으면 UNVERIFIED가 정직 판정이다.
+    "CONIA_DROPSHIP": {"kind": "DROPSHIP_AGENCY", "default_eligible": None,
+                       "evidence_hosts": ("conia.co.kr",)},
     "UNKNOWN": {"kind": "UNKNOWN", "default_eligible": False},
 }
 

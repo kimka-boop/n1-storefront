@@ -1,0 +1,154 @@
+{
+ "ranAt": "2026-09-12T15:39:38.802Z",
+ "base": "http://127.0.0.1:3399",
+ "test_only": true,
+ "scope": "§16-§21 member lifecycle",
+ "approval_mode": "TEST_OWNER_AUTO_APPROVED",
+ "summary": {
+  "total": 28,
+  "pass": 20,
+  "fail": 8
+ },
+ "results": [
+  {
+   "case": "§16 회원가입(+기본주소 저장)",
+   "pass": true,
+   "detail": "\"\""
+  },
+  {
+   "case": "§16 회원 로그인",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "case": "§16 카탈로그 로드",
+   "pass": true,
+   "detail": "usable=46"
+  },
+  {
+   "case": "§16 M1 회원 1개 상품 주문",
+   "pass": true,
+   "detail": "\"TEST-20260912-02195\""
+  },
+  {
+   "case": "§16 M1 기본주소 사용(스냅샷=프로필 주소)",
+   "pass": true,
+   "detail": "우편=06111 주소1=서울특별시 강남구 멤버기본로 11"
+  },
+  {
+   "case": "§16 M2 회원 복수 상품(≥5만) 무료배송",
+   "pass": true,
+   "detail": "total=201400 payable=201400"
+  },
+  {
+   "case": "§16 M2 주소 수정 반영(스냅샷=수정값)",
+   "pass": true,
+   "detail": "주소1=서울특별시 강남구 멤버수정로 22 메모=TEST_ONLY 수정주소"
+  },
+  {
+   "case": "§16 M2 입금확인요청",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "case": "§16 M2 TEST_OWNER_AUTO_APPROVED",
+   "pass": true,
+   "detail": "\"\""
+  },
+  {
+   "case": "§16 M2 PENDING→PAID",
+   "pass": true,
+   "detail": "결제상태=결제완료"
+  },
+  {
+   "case": "§16 M2 Order Ops 발주(TSUP-)",
+   "pass": true,
+   "detail": "TSUP-MTYJGU37"
+  },
+  {
+   "case": "§17 회원 PENDING 취소 → CANCELLATION",
+   "pass": true,
+   "detail": "process=CANCELLATION"
+  },
+  {
+   "case": "§17 회원 PENDING 취소 확정+이메일",
+   "pass": false,
+   "detail": "취소상태= 이메일="
+  },
+  {
+   "case": "§17 회원 PAID 취소 → CANCELLATION",
+   "pass": true,
+   "detail": "process=CANCELLATION"
+  },
+  {
+   "case": "§17 회원 배송준비 취소 → CANCELLATION",
+   "pass": false,
+   "detail": "배송상태=배송중 process=RETURN_INTERCEPTION"
+  },
+  {
+   "case": "§17 회원 배송중 → RETURN_INTERCEPTION",
+   "pass": false,
+   "detail": "배송상태=공급처처리중 process=CANCELLATION"
+  },
+  {
+   "case": "§17 회원 배송완료 반품요청 접수",
+   "pass": false,
+   "detail": "request= status=400"
+  },
+  {
+   "case": "§20 반품 승인 카드(canonical bot)",
+   "pass": true,
+   "detail": "{\"ok\":true,\"delivered\":\"telegram\"}"
+  },
+  {
+   "case": "§17 회원 배송완료 → REFUNDED(11단계 전이)",
+   "pass": false,
+   "detail": "환불상태= 이메일="
+  },
+  {
+   "case": "§19 주문접수 메일(subject+주문데이터)",
+   "pass": false,
+   "detail": "kinds={\"order_confirmation\":11,\"cancellation\":1,\"payment_confirmed\":6,\"shipment_started\":5,\"(none)\":2}"
+  },
+  {
+   "case": "§19 결제완료 메일(수신자+금액)",
+   "pass": true,
+   "detail": "payment_confirmed=4"
+  },
+  {
+   "case": "§19 배송시작 메일(운송장 데이터)",
+   "pass": true,
+   "detail": "shipment_started=3"
+  },
+  {
+   "case": "§19 주문취소 메일",
+   "pass": false,
+   "detail": "cancel mails=0 kind=-"
+  },
+  {
+   "case": "§19 환불완료 메일",
+   "pass": false,
+   "detail": "refund mails=0 kind=-"
+  },
+  {
+   "case": "§19 이메일 멱등(결제확인 1회/주문)",
+   "pass": true,
+   "detail": "payment_confirmed unique-ref=true"
+  },
+  {
+   "case": "§20 승인카드 msgId↔주문 1:1 매핑",
+   "pass": true,
+   "detail": "30754→msg365 63711→msg370 95475→msg371 06848→msg373 21417→msg377"
+  },
+  {
+   "case": "§20 미승인 simulation(거절 후 미PAID)",
+   "pass": true,
+   "detail": "결제상태=입금대기 review=PAY-TEST-20260912-11835-1"
+  },
+  {
+   "case": "§21 CS 전수 질의(9종, hallucination/원문노출 0)",
+   "pass": true,
+   "detail": "상품문의:ok · 사이즈:ok · 소재:ok · 세탁:ok · 배송비:ok · 주문취소:ok · 환불:ok · 반품:ok · 상담원:escalated"
+  }
+ ]
+}

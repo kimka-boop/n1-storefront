@@ -1,0 +1,78 @@
+{
+ "ranAt": "2026-09-12T16:09:10.202Z",
+ "base": "http://127.0.0.1:3399",
+ "test_only": true,
+ "scope": "member fixups §17/§19/§20/§27",
+ "summary": {
+  "total": 13,
+  "pass": 7,
+  "fail": 6
+ },
+ "results": [
+  {
+   "case": "준비: 회원 로그인",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "case": "(1) §17 PENDING 취소 확정+취소이메일(재시도 포함)",
+   "pass": true,
+   "detail": "결제상태=취소 취소이메일=BRIDGE_QUEUED ccErr=\"\""
+  },
+  {
+   "case": "(2) §17 배송준비(공급처처리중) 취소 → CANCELLATION",
+   "pass": true,
+   "detail": "paid=false bound=false 배송상태=접수 process=CANCELLATION"
+  },
+  {
+   "case": "(2b) §19 주문취소 메일(kind=cancellation, refId=주문)",
+   "pass": false,
+   "detail": "큐에서 미발견"
+  },
+  {
+   "case": "(3a) advance 1회 → 배송중",
+   "pass": false,
+   "detail": "배송상태=공급처처리중"
+  },
+  {
+   "case": "(3b) §17 배송중 → RETURN_INTERCEPTION",
+   "pass": false,
+   "detail": "process=CANCELLATION msg=취소 요청을 접수했어요 — 운영 확인 후 취소가 확정되면 안내드릴게요. 잠시만 기다려 주세요."
+  },
+  {
+   "case": "(4a) 배송완료 도달",
+   "pass": true,
+   "detail": "배송상태=배송완료"
+  },
+  {
+   "case": "(4b) §17 반품요청 접수",
+   "pass": true,
+   "detail": "request=RET-20260912-479BB208 err="
+  },
+  {
+   "case": "(4c) §20 반품 승인 카드(canonical)",
+   "pass": true,
+   "detail": "{\"ok\":true,\"delivered\":\"telegram\"}"
+  },
+  {
+   "case": "(4d) 전이 RETURN_RECEIVED",
+   "pass": false,
+   "detail": "{\"ok\":false,\"requestId\":\"RET-20260912-479BB208\",\"error\":\"Google API error - [429] Quota exceeded for quota metric 'Read "
+  },
+  {
+   "case": "(4e) §17 REFUNDED + 환불이메일",
+   "pass": false,
+   "detail": "환불상태= 이메일="
+  },
+  {
+   "case": "(4f) §19 환불완료 메일",
+   "pass": false,
+   "detail": "미발견"
+  },
+  {
+   "case": "(4g) §27 환불 중복 전이 차단(409)",
+   "pass": true,
+   "detail": "status=409"
+  }
+ ]
+}

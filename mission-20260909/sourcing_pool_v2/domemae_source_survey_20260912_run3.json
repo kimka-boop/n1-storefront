@@ -1,0 +1,37 @@
+{
+ "artifact": "domemae_source_survey_20260912_run3.json",
+ "measured_at": "2026-09-12T19:20:00+09:00",
+ "method": "DNS resolve + browser-equivalent HTTPS GET (no login, no bot-wall evasion)",
+ "probes": [
+  {
+   "host": "domeme.domeggook.com",
+   "dns": "211.43.195.120",
+   "http_status": 200,
+   "final_host": "domemedb.domeggook.com",
+   "finding": "DOMEMAE_DROPSHIP 유일 표면 — 지앤지커머스(도매꾹 동일 운영사) 계열 호스트로 리다이렉트. 잠금 정책 locked_hosts에 포함. 구조적 배제 확정."
+  },
+  {
+   "host": "domaemae.co.kr",
+   "dns_error": "getaddrinfo failed",
+   "finding": "도메인 부재"
+  },
+  {
+   "host": "domemae.com",
+   "dns_error": "getaddrinfo failed",
+   "finding": "도메인 부재 — RUN2의 'DNS 미해석'은 환경 결함이 아니라 도메인 자체가 없기 때문이었다"
+  },
+  {
+   "host": "www.salesmarket.co.kr",
+   "dns_error": "getaddrinfo failed",
+   "finding": "도메인 부재 (본 환경 DNS 기준)"
+  },
+  {
+   "host": "www.vvic.com",
+   "dns": "1.94.68.77",
+   "http_status": 200,
+   "final_host": "www.vvic.com",
+   "finding": "도달 가능. 그러나 한국 소비자 직배속 드롭십 이행 실적·API 파트너 온보딩 증거 없음 — Owner 우선순위 1~3(드롭십 이행·API·저수동) 미충족으로 추출 보류. 무음 채택 금지(제P조)"
+  }
+ ],
+ "conclusion": "DOMEMAE_DROPSHIP는 독립 공급사가 아니라 도매꾹 플랫폼 패밀리의 배송대행 서비스다 — 잠금 기간 중 비도매꾹 발견 채널로 사용 불가(구조적 사실, 선택 아님)."
+}

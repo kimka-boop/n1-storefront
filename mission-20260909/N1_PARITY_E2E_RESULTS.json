@@ -1,0 +1,261 @@
+{
+ "ranAt": "2026-09-12T13:23:19.882Z",
+ "base": "http://127.0.0.1:3399",
+ "test_only": true,
+ "approval_mode": "TEST_OWNER_AUTO_APPROVED (canonical 심사 카드 Telegram 발송 실측 + ops TEST 게이트 결정 주입)",
+ "summary": {
+  "total": 47,
+  "pass": 34,
+  "fail": 13
+ },
+ "orders": {
+  "G2": "TEST-20260912-19854",
+  "G3": "TEST-20260912-38121",
+  "G4": "TEST-20260912-52099",
+  "G6": "TEST-20260912-91954",
+  "U": "TEST-20260912-20041",
+  "GC1": "TEST-20260912-67717",
+  "GC2": "TEST-20260912-25381",
+  "GC3": "TEST-20260912-42194",
+  "GC4": "TEST-20260912-88946",
+  "GC5": "TEST-20260912-31897",
+  "MEM": "TEST-20260912-73212"
+ },
+ "results": [
+  {
+   "case": "PRE health",
+   "pass": true,
+   "detail": "pid=3676"
+  },
+  {
+   "case": "PRE catalog usable products",
+   "pass": true,
+   "detail": "usable=49"
+  },
+  {
+   "case": "G1 catalog floor check",
+   "pass": true,
+   "detail": "최저가=95000 — 카탈로그 전체 ≥5만원 → GUI로 5만원 미만 카트 구성 불가(구조 사실). 배송비 규칙 근거: lib/businessRules getShippingFee(<50000 → 3000) — 서버 재계산 단일 출처. G1은 GUI 실행 불가 케이스로 기록"
+  },
+  {
+   "case": "G2 order created",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "case": "G2 subtotal>=50000 & free shipping",
+   "pass": true,
+   "detail": "total=233100 payable=233100 shipping=\"단일배송\""
+  },
+  {
+   "case": "G3 order created (recommended size)",
+   "pass": true,
+   "detail": "\"\""
+  },
+  {
+   "case": "G4 order created (manual changed size)",
+   "pass": true,
+   "detail": "\"\""
+  },
+  {
+   "case": "G5 buynow single item",
+   "pass": true,
+   "detail": "order=TEST-20260912-38121"
+  },
+  {
+   "case": "G6 cart order created",
+   "pass": true,
+   "detail": "\"\""
+  },
+  {
+   "case": "§8 guest address snapshot",
+   "pass": true,
+   "detail": "연락처=1000210001 우편=40003 주소2=G2동 210001호 메모=TEST_ONLY 문앞배송 G2"
+  },
+  {
+   "case": "§8 guest has no member data mixed",
+   "pass": true,
+   "detail": "고객유형=GUEST 고객ID=G-MTYE4YFB-16282629"
+  },
+  {
+   "case": "§8 test marking",
+   "pass": true,
+   "detail": "테스트구분=TEST_ONLY"
+  },
+  {
+   "case": "§9 deposit info present",
+   "pass": true,
+   "detail": "bank=true account=true(값 마스킹) amount=233100 due=true"
+  },
+  {
+   "case": "§9 initial PENDING + paid_at null",
+   "pass": true,
+   "detail": "status=PAYMENT_PENDING paid_at=null"
+  },
+  {
+   "case": "§9 입금 확인 요청 접수",
+   "pass": true,
+   "detail": "\"dup=undefined\""
+  },
+  {
+   "case": "§9 review bound + approval card sent via canonical bot",
+   "pass": true,
+   "detail": "review=PAY-TEST-20260912-19854-1 cardMsgId=277"
+  },
+  {
+   "case": "§9 order email queued (bridge)",
+   "pass": true,
+   "detail": "주문확인이메일상태=BRIDGE_QUEUED"
+  },
+  {
+   "case": "§9 payment_pending_since recorded",
+   "pass": true,
+   "detail": "2026-09-12T12:58:14.198Z"
+  },
+  {
+   "case": "§9 TEST_OWNER_AUTO_APPROVED accepted",
+   "pass": true,
+   "detail": "\"approval_mode=TEST_OWNER_AUTO_APPROVED via ops\""
+  },
+  {
+   "case": "§9 PENDING → PAID",
+   "pass": true,
+   "detail": "결제상태=결제완료 확정주체=OWNER_TELEGRAM"
+  },
+  {
+   "case": "§9 payment-complete email queued once",
+   "pass": true,
+   "detail": "결제확인이메일상태=BRIDGE_QUEUED"
+  },
+  {
+   "case": "§9 HERMES supplier order (TEST adapter)",
+   "pass": true,
+   "detail": "공급사주문번호=TSUP-MTYE8ZM0 tickNotes=[\"bt-emergency: sent=0 escalated=0 notYetDue=2\"]"
+  },
+  {
+   "case": "§9 bridge outbound grows (no real send)",
+   "pass": true,
+   "detail": "bridge_total=168 (delivery=bridge — 실발송 없음)"
+  },
+  {
+   "case": "§10 urgent-case order created",
+   "pass": true,
+   "detail": "\"\""
+  },
+  {
+   "case": "§10 backdate persisted",
+   "pass": true,
+   "detail": "입금대기시각=2026-09-12T12:56:24.293Z"
+  },
+  {
+   "case": "§10 5min overdue → 긴급알림 1회(5_MIN_FIRST)",
+   "pass": true,
+   "detail": "횟수=1 키=TEST-20260912-20041|PAY-TEST-20260912-20041-1|5_MIN_FIRST 1차=true"
+  },
+  {
+   "case": "§10 urgent order approved (TEST)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "case": "§10 after PAID: 긴급알림 중단 + 결제확정",
+   "pass": true,
+   "detail": "결제상태=결제완료 횟수=1 (추가 발송 0)"
+  },
+  {
+   "case": "GC1 PENDING cancel → CANCELLATION",
+   "pass": false,
+   "detail": "status=502 err=일시적인 접속 문제가 발생했어요 — 잠시 후 다시 시도해 주세요 process=undefined msg=undefined"
+  },
+  {
+   "case": "GC1 취소 확정 + 취소 이메일",
+   "pass": false,
+   "detail": "취소상태= 결제상태=입금대기 취소이메일="
+  },
+  {
+   "case": "GC2 order paid",
+   "pass": true,
+   "detail": "order=TEST-20260912-25381"
+  },
+  {
+   "case": "GC2 paid pre-fulfillment cancel → CANCELLATION",
+   "pass": true,
+   "detail": "process=CANCELLATION"
+  },
+  {
+   "case": "GC3 배송준비 cancel → CANCELLATION",
+   "pass": true,
+   "detail": "배송상태=접수 process=CANCELLATION"
+  },
+  {
+   "case": "GC4 배송중 cancel → RETURN_INTERCEPTION (취소 아님)",
+   "pass": false,
+   "detail": "배송상태=배송완료 process=undefined msg=과속전이 재시도 소진"
+  },
+  {
+   "case": "GC5 배송완료 cancel → RETURN_REFUND + 기간 안내",
+   "pass": false,
+   "detail": "배송상태=접수 process=CANCELLATION window=null"
+  },
+  {
+   "case": "§12 guest SELF-lookup with true phone (leading-zero regression fix)",
+   "pass": false,
+   "detail": "status=502 order=(거부) "
+  },
+  {
+   "case": "§12 wrong-phone lookup denied",
+   "pass": false,
+   "detail": "status=502"
+  },
+  {
+   "case": "§12 enumeration uniform (missing==mismatch)",
+   "pass": true,
+   "detail": "missing=502 mismatch=502 bodies identical=true"
+  },
+  {
+   "case": "§12 wrong-phone cancel denied uniformly",
+   "pass": false,
+   "detail": "status=502"
+  },
+  {
+   "case": "§13 register ok",
+   "pass": false,
+   "detail": "\"서버 처리 중 문제가 발생했어요 — 잠시 후 다시 시도해 주세요\""
+  },
+  {
+   "case": "§13 verification email queued (bridge)",
+   "pass": false,
+   "detail": "verify URL not found in bridge queue"
+  },
+  {
+   "case": "§13 login after verify",
+   "pass": false,
+   "detail": "\"\""
+  },
+  {
+   "case": "§14 profile+address persist (readback)",
+   "pass": false,
+   "detail": "profile={} addr={}"
+  },
+  {
+   "case": "§15 member fit profile save→readback",
+   "pass": false,
+   "detail": "ok=false fit=undefined"
+  },
+  {
+   "case": "§13 member order: 고객유형=회원 + 회원 이메일 바인딩",
+   "pass": true,
+   "detail": "고객유형=MEMBER email=parityuser74819@example.com"
+  },
+  {
+   "case": "§13 member cancel via session token",
+   "pass": false,
+   "detail": "status=400 err=주문번호와 회원 토큰(또는 연락처)이 필요합니다 process=undefined"
+  },
+  {
+   "case": "§12 member token invalid → uniform denial",
+   "pass": true,
+   "detail": "status=404"
+  }
+ ]
+}

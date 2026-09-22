@@ -25,6 +25,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from supplier_gate import evaluate  # noqa: E402 — 발행 게이트는 이 퍼널의 유일 판정자
+import source_routing  # noqa: E402 — 채널 정체 매핑 + 발견 라우팅 정책 (2026-09-12 RC-3 수정)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -75,12 +76,18 @@ def load_latest_pools():
 
 
 def main():
+    # ── 2026-09-12 근본원인 수정(RC-3) — 채널 정체 스탬프.
+    #    어댑터는 supplier_channel을 채우지 않는다(운영모델 무추측 §7) — 그 결과
+    #    게이트가 전 후보를 UNKNOWN으로 기각해 비도매꾹 채널 판정 자체가 무효였다.
+    #    source_id→채널은 정체(identity) 매핑이며 운영 판정이 아니다 —
+    #    source_routing.SOURCE_CHANNEL_MAP (잠금 정책과 같은 계층) 사용.
     pools = load_latest_pools()
     if not pools:
         sys.stderr.write("NO POOLS — run source adapters first\n")
         sys.exit(1)
     candidates = []
     for pool in pools:
+        channel = source_routing.channel_for(pool["source"])
         for it in pool["items"]:
             name = it.get("name") or ""
             clusters, seeds, season_ok = trend_fit(name)
@@ -91,7 +98,9 @@ def main():
             gate = evaluate({
                 "product_id": it["supplier_product_id"],
                 "supplier_platform": it["supplier_platform"],
-                "supplier_channel": it.get("supplier_channel") or "UNKNOWN",
+                "supplier_channel": it.get("supplier_channel") or channel,
+                "evidence_url": it.get("supplier_url") or it.get("evidence_url") or "",
+                "verified_at": pool.get("captured_at") or "",
                 "tracking_readable": None,
                 "supplier_operational_confidence": 0.0,  # 운영 증거 전무 — 온보딩 전 0 (§7)
             })
@@ -99,7 +108,7 @@ def main():
                 "product_id": f"{pool['source']}:{it['supplier_product_id']}",
                 "source_id": pool["source_registry_id"],
                 "supplier_platform": it["supplier_platform"],
-                "supplier_channel": it.get("supplier_channel") or "",
+                "supplier_channel": it.get("supplier_channel") or channel,
                 "supplier_product_id": it["supplier_product_id"],
                 "supplier_url": it["supplier_url"],
                 "name": name,

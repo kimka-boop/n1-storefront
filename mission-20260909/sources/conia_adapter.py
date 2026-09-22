@@ -15,14 +15,18 @@ title/it_price/소재/색상/실측/제조자/세탁/제조연월. 제조연월�
 import argparse
 import html as html_mod
 import json
+import os
 import re
 import sys
 import time
 from datetime import datetime
 
-from common import HostGuard, clean_ws, now_iso
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from common import HostGuard, clean_ws, now_iso  # noqa: E402
+import source_routing  # noqa: E402 — 발견 경로 라우팅 잠금 강제 (2026-09-12 RC 보강)
 
 HOST = "conia.co.kr"
+CHANNEL = "CONIA_DROPSHIP"
 
 CATEGORIES = {
     "100101": "의류",
@@ -98,6 +102,7 @@ def parse_item(html, it_id, category_label):
 
 
 def collect(max_items, delay):
+    source_routing.assert_discovery_allowed(host=HOST, channel=CHANNEL)
     gh = HostGuard(HOST)
     items, errors = [], {}
     for ca_id, label in CATEGORIES.items():

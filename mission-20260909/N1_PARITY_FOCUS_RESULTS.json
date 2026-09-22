@@ -1,0 +1,104 @@
+{
+ "ranAt": "2026-09-12T15:02:55.681Z",
+ "base": "http://127.0.0.1:3399",
+ "test_only": true,
+ "scope": "FOCUS — GC1·GC4·GC5·§12·§13–15",
+ "approval_mode": "TEST_OWNER_AUTO_APPROVED",
+ "summary": {
+  "total": 18,
+  "pass": 18,
+  "fail": 0
+ },
+ "results": [
+  {
+   "case": "GC1 주문 생성",
+   "pass": true,
+   "detail": "\"TEST-20260912-47091\""
+  },
+  {
+   "case": "GC1 PENDING cancel → CANCELLATION",
+   "pass": true,
+   "detail": "status=200 err=undefined process=CANCELLATION"
+  },
+  {
+   "case": "GC1 취소 확정 + 취소 이메일",
+   "pass": true,
+   "detail": "취소상태= 결제상태=취소 취소이메일=BRIDGE_QUEUED"
+  },
+  {
+   "case": "GC4 배송중 cancel → RETURN_INTERCEPTION",
+   "pass": true,
+   "detail": "배송상태=배송중 process=RETURN_INTERCEPTION msg=상품이 이미 배송 중이에요 — 이 주문은 취소가 아니라 반품·중단 검토로 진행됩니다. 상담원이 확인 후 연결드릴게요."
+  },
+  {
+   "case": "GC5 배송완료 cancel → RETURN_REFUND + 기간 안내",
+   "pass": true,
+   "detail": "배송상태=배송완료 process=RETURN_REFUND window=반품 신청 가능 기간 2026.09.20까지"
+  },
+  {
+   "case": "§12 guest SELF-lookup with true phone (leading-zero regression)",
+   "pass": true,
+   "detail": "status=200 order=TEST-20260912-42749"
+  },
+  {
+   "case": "§12 wrong-phone lookup denied",
+   "pass": true,
+   "detail": "status=404"
+  },
+  {
+   "case": "§12 enumeration uniform",
+   "pass": true,
+   "detail": "missing=404 mismatch=404"
+  },
+  {
+   "case": "§12 wrong-phone cancel denied uniformly",
+   "pass": true,
+   "detail": "status=404"
+  },
+  {
+   "case": "§13 register ok",
+   "pass": true,
+   "detail": "\"\""
+  },
+  {
+   "case": "§13 verification email queued (bridge)",
+   "pass": true,
+   "detail": "file=mtyijeyj-jy2w7n.json"
+  },
+  {
+   "case": "§13 verify link confirms",
+   "pass": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "case": "§13 login after verify",
+   "pass": true,
+   "detail": "\"\""
+  },
+  {
+   "case": "§14 profile+address persist",
+   "pass": true,
+   "detail": "profile={\"gender\":\"여성\",\"size\":\"90\",\"fit\":\"regular\"} addr={\"postalCode\":\"04568\",\"roadAddress\":\"서울특별시 중구 포커스회원로 2\",\"detailAddress\":\"회원동 202호\"}"
+  },
+  {
+   "case": "§15 member fit save→readback",
+   "pass": true,
+   "detail": "ok=true fit=focus-fit"
+  },
+  {
+   "case": "§13 member order 바인딩(회원+이메일)",
+   "pass": true,
+   "detail": "고객유형=MEMBER email=focususer80752@example.com"
+  },
+  {
+   "case": "§13 member cancel via session token",
+   "pass": true,
+   "detail": "status=200 err=undefined process=CANCELLATION"
+  },
+  {
+   "case": "§12 member token invalid → uniform denial",
+   "pass": true,
+   "detail": "status=404"
+  }
+ ]
+}

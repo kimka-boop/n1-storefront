@@ -19,6 +19,7 @@ const STAGING_TAB = "MASTER_DB_NEXT_20260910";
 const BACKUP_TAB = "백업_PRODUCTS_20260910";
 const GENDER_TABS = { MALE: "남성", FEMALE: "여성", GENDERLESS: "젠더리스" };
 const CATALOG_JSON = "final_60_catalog.json";
+require("./lockout_guard.cjs").assertCatalogFreeOfLockedHosts(CATALOG_JSON); // RUN3: 잠금 호스트 출처 카탈로그의 시트 반영 거부
 
 const LIVE_HEADERS = [
   "상품ID", "상품명", "성별", "카테고리", "공급사명", "공급사코드", "공급사URL",

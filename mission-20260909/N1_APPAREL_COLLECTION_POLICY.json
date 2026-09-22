@@ -1,0 +1,27 @@
+{
+  "policy": "N1_APPAREL_COLLECTION_POLICY/2",
+  "authority": "Owner 2026-09-16 지시 §5-§9 재설계 — NON_APPAREL과 APPAREL_BUT_OUT_OF_COLLECTION_SCOPE를 절대 혼동하지 않는다",
+  "model": "상품 3층 분류: product_type / apparel_class(APPAREL|ACCESSORY|OTHER_NON_APPAREL|UNKNOWN) / collection_role(TOP|BOTTOM|OUTER|OTHER_APPAREL|NOT_ELIGIBLE). 현재 Weekly Collection 자격 = APPAREL && role in (TOP, BOTTOM). OUTER는 '의류지만 현재 컬렉션 범위 밖' — 비의류가 아니다. 반바지는 BOTTOM이다(§5 버그 정정).",
+  "gender_rule": "UNKNOWN/애매 → GENDER_CLASSIFICATION_UNVERIFIED. GENDERLESS는 실제 wearability evidence가 있을 때만 부여(§9) — 쓰레기통 금지.",
+  "rules_priority_order": [
+    {"match": ["비니","니트비니","롱비니","모자","캡","버킷햇","베레모"], "product_type": "BEANIE_HAT", "apparel_class": "ACCESSORY", "collection_role": "NOT_ELIGIBLE"},
+    {"match": ["가방","백팩","토트","크로스백","숄더백","에코백"], "product_type": "BAG", "apparel_class": "ACCESSORY", "collection_role": "NOT_ELIGIBLE"},
+    {"match": ["신발","슈즈","부츠","스니커","샌들","슬리퍼"], "product_type": "FOOTWEAR", "apparel_class": "ACCESSORY", "collection_role": "NOT_ELIGIBLE", "note": "부츠컷(청바지 실루엣)은 치환 후 스캔 — 분류기가 원천 처리"},
+    {"match": ["양말","스타킹","레깅스"], "product_type": "HOSIERY", "apparel_class": "ACCESSORY", "collection_role": "NOT_ELIGIBLE"},
+    {"match": ["장갑","벨트","스카프","머플러","넥워머","목도리","귀도리","귀마개","귀틀","복면","바라클라바"], "product_type": "WINTER_ACCESSORY", "apparel_class": "ACCESSORY", "collection_role": "NOT_ELIGIBLE"},
+    {"match": ["앞치마","에이프런"], "product_type": "APRON", "apparel_class": "ACCESSORY", "collection_role": "NOT_ELIGIBLE"},
+    {"match": ["페이크카라","페이크 카라","레이어드카라","넥케이프","레이스카라","커프스링크","커프스단추","악세사리","액세서리","주얼리","귀걸이","목걸이","시계","선글라스"], "product_type": "ACCESSORY_MISC", "apparel_class": "ACCESSORY", "collection_role": "NOT_ELIGIBLE"},
+    {"match": ["속옷","언더웨어","브라","이너웨어","내의"], "product_type": "INNERWEAR", "apparel_class": "OTHER_NON_APPAREL", "collection_role": "NOT_ELIGIBLE"},
+    {"match": ["파자마","잠옷","홈웨어","수영","비치"], "product_type": "HOME_SWIM", "apparel_class": "OTHER_NON_APPAREL", "collection_role": "NOT_ELIGIBLE"},
+    {"match": ["골프","등산","자전거","의료","유아","아동","키즈","임부","반려"], "product_type": "OUT_OF_DOMAIN", "apparel_class": "OTHER_NON_APPAREL", "collection_role": "NOT_ELIGIBLE"},
+    {"match": ["코트","패딩","재킷","자켓","점퍼","바람막이","아우터","플리스","후드집업","집업"], "product_type": "OUTER", "apparel_class": "APPAREL", "collection_role": "OUTER"},
+    {"match": ["반바지","숏팬츠"], "product_type": "SHORTS", "apparel_class": "APPAREL", "collection_role": "BOTTOM", "note": "§5 버그 정정 — 반바지는 BOTTOM(의류). 현재 F/W 컬렉션 미채택은 계절 merit 사유"},
+    {"match": ["원피스","셋업","두벌세트","점프수트"], "product_type": "ONEPIECE_SETUP", "apparel_class": "APPAREL", "collection_role": "OTHER_APPAREL"},
+    {"match": ["스커트","치마","컬ottes","컬러트"], "product_type": "SKIRT", "apparel_class": "APPAREL", "collection_role": "BOTTOM"},
+    {"match": ["청바지","데님"," jeans","슬랙스","팬츠","바지","조거","트레이닝 ","와이드","일자핏"], "product_type": "PANTS", "apparel_class": "APPAREL", "collection_role": "BOTTOM"},
+    {"match": ["티셔츠","티 ","셔츠","블라우스","닐론","니트","맨투맨","스웨트","후드","가디건","폴라","터틀넥","반폴라","목폴라","히트텍","카디건","랩카라"], "product_type": "TOP", "apparel_class": "APPAREL", "collection_role": "TOP"}
+  ],
+  "fallback": {"product_type": "UNKNOWN", "apparel_class": "UNKNOWN", "collection_role": "UNCLASSIFIED", "action": "UNKNOWN은 사람/HERMES 검토 큐로 — 자동 기각 아님"},
+  "enforced_at": ["discovery", "qualification", "QA", "health_check"],
+  "incident_reference": "검역 60 중 11행 침입 — v1 banned_keywords 단일층 모델이 NON_APPAREL과 COLLECTION-EXCLUDED를 혼동한 것이 본 v2 재설계 사유"
+}

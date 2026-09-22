@@ -1,0 +1,9 @@
+{
+  "queuedAt": "2026-09-12T20:48:26.196Z",
+  "kind": "cancellation",
+  "refId": "TEST-20260912-60661",
+  "to": "pass3b.gc1b@example.com",
+  "subject": "[N°1] 주문이 취소되었습니다 (TEST-20260912-60661)",
+  "text": "안녕하세요, GC1B게스트님.\n주문번호 TEST-20260912-60661의 소식을 전해드립니다.\n\n· 취소 상품\n- 남성 안감기모 니트 셔츠카라 겨울 가짜 투피 (녹색 / 2XL) x1\n\n· 취소 금액: 128,600원\n\n— N°1",
+  "delivery": "bridge"
+}
