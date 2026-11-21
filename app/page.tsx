@@ -1,17 +1,17 @@
 "use client";
 
 /**
- * N°1 PIECES v2.0 — 홈 (다크 에디토리얼 × 개인화 큐레이션)
+ * N°1 PIECES v2.2 — 홈 (Dark–Light–Dark Sandwich + On-demand Taste Drawer)
  *
- * 보존 계약 (Owner 지시 §1):
- *  - 상품 데이터: /api/products (Google Sheets Products + Pairs) — 30초 폴링 그대로
- *  - 상품 상세 이동: 카드 → /product/[id] (기존 라우트)
- *  - 장바구니: CartProvider 그대로 (내비 아이콘 + 페어 '세트로 담기')
- *  - 결제/주문: 기존 quick-order 모달(계좌이체) + PDP 구매 CTA 딥링크(?product=&color=&size=)
- *  - 검색: 컬렉션 내 검색(이름) + 성별 탭 세션 저장 + ?tab= 딥링크
- *  - 코디(Pairs): 사전 계산된 TOP×BOTTOM 매핑만 소비, 풀착장 미리보기 유지
+ * v2.2 변경:
+ *  - 상시 사이드바 제거 → 상품 그리드가 100% 폭(라이트 밴드) 차지
+ *  - 취향 프로필은 [ Edit Taste ] 로 열리는 Drawer(PC) / 바텀시트(모바일) 로 분리
+ *  - 성별 필터는 세그먼트(ALL/WOMEN/MEN/GENDERLESS) — ?tab= 딥링크·세션 복원 유지
+ *  - 카드에 실제 옵션 기반 컬러 스와치 · 핏 라벨 · Why This Piece 1줄 추가
  *
- * 새로 추가된 것은 UI 계층과 클라이언트 개인화뿐이다 (서버 계약 변경 없음).
+ * 보존 계약 (변경 없음):
+ *  - /api/products 30초 폴링, /product/[id] 라우팅, CartProvider, 계좌이체 주문 모달(PDP 딥링크),
+ *    Pairs 코디·풀착장 미리보기, 매치 60/25/15 티어, 0건 카테고리 탭 자동 숨김
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
@@ -28,7 +28,8 @@ import V2Nav from "@/components/v2/V2Nav";
 import CurationHUD from "@/components/v2/CurationHUD";
 import TasteSummaryBar from "@/components/v2/TasteSummaryBar";
 import ProductCard from "@/components/v2/ProductCard";
-import TasteProfileSidebar from "@/components/v2/TasteProfileSidebar";
+import TasteDrawer from "@/components/v2/TasteDrawer";
+import TasteProfilePanel from "@/components/v2/TasteProfilePanel";
 import EditorialFooter from "@/components/v2/EditorialFooter";
 import { SearchIcon as V2SearchIcon } from "@/components/Icons";
 import { CloseIcon, GridIcon, ListIcon } from "@/components/v2/V2Icons";
@@ -39,11 +40,14 @@ import {
   buildCuration,
   CURATION_SIZE,
   dimensionMetrics,
+  fitLabelOf,
   loadTasteTags,
   loadWishlist,
   priceRange,
   saveTasteTags,
   saveWishlist,
+  swatchesOf,
+  whyFor,
   type CategoryBucket,
   type TasteTagId,
 } from "@/lib/taste";
@@ -98,6 +102,13 @@ const GENDER_API: Record<"male" | "female" | "genderless", "MALE" | "FEMALE" | "
   female: "FEMALE",
   genderless: "GENDERLESS",
 };
+
+const GENDER_TABS: { key: GenderKey; label: string }[] = [
+  { key: "all", label: "ALL" },
+  { key: "female", label: "WOMEN" },
+  { key: "male", label: "MEN" },
+  { key: "genderless", label: "GENDERLESS" },
+];
 
 const SHOT_LABELS = ["전체샷", "45도", "90도", "후면", "제품만"];
 const CATEGORY_TABS: { key: CategoryKey; label: string }[] = [
@@ -253,10 +264,11 @@ export default function Home() {
   const [productsLoaded, setProductsLoaded] = useState(false);
   const [dDay, setDDay] = useState("");
 
-  /* 개인화 (클라이언트 전용, 서버 전송 없음) */
+  /* 개인화 */
   const [tags, setTags] = useState<TasteTagId[]>([]);
   const [wish, setWish] = useState<string[]>([]);
   const [tagStateReady, setTagStateReady] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   /* 필터/뷰 */
   const [genderTab, setGenderTab] = useState<GenderKey>("all");
@@ -265,7 +277,7 @@ export default function Home() {
   const [view, setView] = useState<ViewMode>("grid");
   const searchRef = useRef<HTMLInputElement>(null);
 
-  /* 상세 모달 (기존 구매 플로우) */
+  /* 상세 모달 */
   const [selected, setSelected] = useState<Product | null>(null);
   const [slide, setSlide] = useState(0);
   const [slideIds, setSlideIds] = useState<string[]>([]);
@@ -287,23 +299,20 @@ export default function Home() {
   const [orderError, setOrderError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  /* 페어 풀착장 미리보기 */
+  /* 페어 미리보기 */
   const [previewPairId, setPreviewPairId] = useState<string | null>(null);
 
-  /* 1. 다크 홈 스코프 */
   useEffect(() => {
     document.documentElement.classList.add("n1v2-home");
     return () => document.documentElement.classList.remove("n1v2-home");
   }, []);
 
-  /* 2. 저장된 취향/찜 복원 */
   useEffect(() => {
     setTags(loadTasteTags());
     setWish(loadWishlist());
     setTagStateReady(true);
   }, []);
 
-  /* 3. D-Day (기존 로직) */
   useEffect(() => {
     const calc = () => {
       const now = new Date();
@@ -321,7 +330,6 @@ export default function Home() {
     return () => clearInterval(t);
   }, []);
 
-  /* 4. 성별 탭 복원 + ?tab= 딥링크 */
   const changeGender = useCallback((t: GenderKey) => {
     setGenderTab(t);
     if (t === "all") localStorage.removeItem("n1_gender_tab");
@@ -340,7 +348,6 @@ export default function Home() {
     if (saved === "male" || saved === "female" || saved === "genderless") setGenderTab(saved);
   }, [changeGender]);
 
-  /* 5. 상품 로딩 (30초 폴링) */
   const fetchProducts = useCallback(async () => {
     try {
       const res = await fetch("/api/products", { cache: "no-store" });
@@ -393,7 +400,7 @@ export default function Home() {
 
   const markFail = useCallback((id: string) => setFailedImg((f) => (f[id] ? f : { ...f, [id]: true })), []);
 
-  /* 6. 개인화 큐레이션 */
+  /* 큐레이션 */
   const curation = useMemo(
     () => buildCuration({ products, tags, gender: genderTab, query }),
     [products, tags, genderTab, query],
@@ -401,17 +408,12 @@ export default function Home() {
 
   const counts = useMemo(() => bucketCounts(curation.curated), [curation.curated]);
 
-  /**
-   * [A5] SKU가 0건인 카테고리 탭은 UI에서 숨긴다.
-   *  - CATEGORY_TABS / BUCKET_LABEL 매핑 코드는 그대로 유지 (삭제 금지)
-   *  - 시트에 OUTER·ACC·ETC 상품이 추가되면 counts > 0 이 되어 자동으로 다시 노출된다.
-   */
+  /** [A5] SKU 0건 카테고리 탭은 숨김 — 매핑 코드는 유지되어 상품이 생기면 자동 노출 */
   const visibleTabs = useMemo(
     () => CATEGORY_TABS.filter((t) => t.key === "all" || counts[t.key] > 0),
     [counts],
   );
 
-  // 선택 중이던 카테고리가 0건이 된 경우(태그 변경·성별 전환) 전체로 안전 복귀
   useEffect(() => {
     if (category !== "all" && counts[category] === 0) setCategory("all");
   }, [counts, category]);
@@ -430,7 +432,6 @@ export default function Home() {
     return m;
   }, [curation.curated]);
 
-  /* 7. 태그/찜 */
   const addTag = (id: TasteTagId) => {
     setTags((prev) => {
       const next = prev.includes(id) ? prev : [...prev, id];
@@ -453,7 +454,7 @@ export default function Home() {
     });
   };
 
-  /* 8. 코디 (기존 정책 함수 그대로) */
+  /* 코디 */
   const lookRows = useMemo(() => {
     const scope = genderTab === "all" ? "all" : GENDER_API[genderTab];
     const { rows } = buildCollectionPairs(products, pairs, scope, query);
@@ -461,7 +462,6 @@ export default function Home() {
   }, [products, pairs, genderTab, query]);
 
   const previewRow = previewPairId ? lookRows.find((r) => r.pair.pairId === previewPairId) ?? null : null;
-
   const closePreview = useCallback(() => setPreviewPairId(null), []);
 
   useEffect(() => {
@@ -473,7 +473,7 @@ export default function Home() {
     return () => window.removeEventListener("keydown", onKey);
   }, [previewPairId, closePreview]);
 
-  /* 9. PDP 구매 CTA 딥링크 → 모달 자동 오픈 */
+  /* PDP 딥링크 */
   const openDetail = useCallback(
     async (p: Product, preset?: { color?: string; size?: string }) => {
       const fid = folderIdFromUrl(p.lookbookImage);
@@ -632,7 +632,7 @@ export default function Home() {
   };
   const openCs = () => window.dispatchEvent(new Event("n1:open-cs"));
   const openFit = () => window.dispatchEvent(new Event("n1:open-fit"));
-  const scrollToTaste = () => document.getElementById("taste")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const openTaste = useCallback(() => setDrawerOpen(true), []);
 
   return (
     <main className="n1v2">
@@ -641,10 +641,10 @@ export default function Home() {
         onSearch={focusSearch}
         onCart={() => cart.setOpen(true)}
         onCs={openCs}
-        onTaste={scrollToTaste}
+        onTaste={openTaste}
       />
 
-      {/* ═══ SECTION 2 — HERO ═══ */}
+      {/* ═══ DARK — HERO ═══ */}
       <section className="v2-hero" aria-label="N°1 PIECES 소개">
         <div className="v2-hero-media" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -658,9 +658,8 @@ export default function Home() {
             <p className="v2-hero-kicker">[ Personal Edition ]</p>
             <h1 className="v2-hero-title">
               <span>20 Pieces.</span>
-              <span>Selected</span>
+              <span>Selected For</span>
               <span>
-                For{" "}
                 <span className="v2-hero-you">
                   You.
                   <svg className="v2-hero-underline" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true">
@@ -675,7 +674,7 @@ export default function Home() {
                 </span>
               </span>
             </h1>
-            <p className="v2-hero-sub">당신의 취향을 학습해 선별한 이번 주의 20가지 아이템.</p>
+            <p className="v2-hero-sub">Curated weekly to match your evolving taste.</p>
 
             <a className="v2-hero-cta" href="#curation">
               Your 20 Pieces <span aria-hidden="true">→</span>
@@ -707,7 +706,7 @@ export default function Home() {
         </span>
       </section>
 
-      {/* ═══ SECTION 3 — TASTE SUMMARY ═══ */}
+      {/* ═══ DARK — TASTE SUMMARY (모바일에서는 sticky) ═══ */}
       <TasteSummaryBar
         tags={tags}
         matchRate={curation.matchRate}
@@ -715,6 +714,8 @@ export default function Home() {
         adjacent={curation.adjacent}
         exploratory={curation.exploratory}
         loaded={productsLoaded && tagStateReady}
+        onRemove={removeTag}
+        onEdit={openTaste}
       />
 
       {error && (
@@ -729,139 +730,142 @@ export default function Home() {
         </div>
       )}
 
-      {/* ═══ SECTION 4 — CURATION GRID + TASTE SIDEBAR ═══ */}
-      <div className="v2-main">
-        <div className="v2-col-main">
-          <section id="curation" className="v2-anchor" aria-label="개인 큐레이션">
-            <header className="v2-sec-head">
-              <p className="v2-sec-kicker">[ Personal Curation ]</p>
-              <h2 className="v2-sec-title">Your {CURATION_SIZE} Pieces</h2>
-              <p className="v2-sec-sub">
-                지금, 당신을 위한 {curation.curated.length || CURATION_SIZE}개의 큐레이션.
-                {curation.candidateCount > CURATION_SIZE
-                  ? ` 전체 ${curation.candidateCount}개 중 적합도 상위 ${curation.curated.length}개입니다.`
-                  : ""}
-              </p>
-            </header>
+      {/* ═══ LIGHT — 100% FULL-WIDTH SHOP ═══ */}
+      <section className="v2-shop" id="curation" aria-label="개인 큐레이션">
+        <div className="v2-shop-inner">
+          <header className="v2-sec-head">
+            <p className="v2-sec-kicker">[ Personal Curation ]</p>
+            <h2 className="v2-sec-title">Your {CURATION_SIZE} Pieces</h2>
+            <p className="v2-sec-sub">
+              Curated for you — {curation.curated.length || CURATION_SIZE} pieces
+              {curation.candidateCount > CURATION_SIZE
+                ? ` from ${curation.candidateCount} in this week's collection.`
+                : "."}
+            </p>
+          </header>
 
-            <div className="v2-filterbar">
-              <div className="v2-cats" role="tablist" aria-label="카테고리 필터">
-                {visibleTabs.map((t) => {
-                  const n = t.key === "all" ? counts.all : counts[t.key];
-                  return (
-                    <button
-                      key={t.key}
-                      type="button"
-                      role="tab"
-                      aria-selected={category === t.key}
-                      className={`v2-cat${category === t.key ? " on" : ""}`}
-                      onClick={() => setCategory(t.key)}
-                    >
-                      {t.label} <em>({n})</em>
-                    </button>
-                  );
-                })}
-              </div>
+          {/* 성별 세그먼트 */}
+          <div className="v2-gender-row" role="tablist" aria-label="성별 컬렉션">
+            {GENDER_TABS.map((g) => (
+              <button
+                key={g.key}
+                type="button"
+                role="tab"
+                aria-selected={genderTab === g.key}
+                className={`v2-gender-tab${genderTab === g.key ? " on" : ""}`}
+                onClick={() => changeGender(g.key)}
+              >
+                {g.label}
+              </button>
+            ))}
+          </div>
 
-              <div className="v2-tools">
-                <span className="v2-gender">
-                  <label htmlFor="v2-gender-select" className="v2-taste-label">
-                    FIT
-                  </label>
-                  <select
-                    id="v2-gender-select"
-                    value={genderTab}
-                    onChange={(e) => changeGender(e.target.value as GenderKey)}
-                    aria-label="성별 컬렉션"
-                  >
-                    <option value="all">전체</option>
-                    <option value="male">남성</option>
-                    <option value="female">여성</option>
-                    <option value="genderless">젠더리스</option>
-                  </select>
-                </span>
-
-                <span className="v2-search">
-                  <V2SearchIcon size={13} />
-                  <input
-                    ref={searchRef}
-                    type="search"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    placeholder="SEARCH"
-                    aria-label="컬렉션 내 검색"
-                  />
-                  {query && (
-                    <button type="button" onClick={() => setQuery("")} aria-label="검색어 지우기">
-                      <CloseIcon size={11} />
-                    </button>
-                  )}
-                </span>
-
-                <div className="v2-view" role="group" aria-label="보기 방식">
+          {/* 카테고리 + 뷰 + 검색 */}
+          <div className="v2-filterbar">
+            <div className="v2-cats" role="tablist" aria-label="카테고리 필터">
+              {visibleTabs.map((t) => {
+                const n = t.key === "all" ? counts.all : counts[t.key];
+                return (
                   <button
+                    key={t.key}
                     type="button"
-                    className={view === "grid" ? "on" : ""}
-                    aria-pressed={view === "grid"}
-                    aria-label="그리드 보기"
-                    onClick={() => setView("grid")}
+                    role="tab"
+                    aria-selected={category === t.key}
+                    className={`v2-cat${category === t.key ? " on" : ""}`}
+                    onClick={() => setCategory(t.key)}
                   >
-                    <GridIcon size={14} />
+                    {t.label} <em>({n})</em>
                   </button>
-                  <button
-                    type="button"
-                    className={view === "list" ? "on" : ""}
-                    aria-pressed={view === "list"}
-                    aria-label="리스트 보기"
-                    onClick={() => setView("list")}
-                  >
-                    <ListIcon size={14} />
-                  </button>
-                </div>
-              </div>
+                );
+              })}
             </div>
 
-            {visible.length ? (
-              <div className={`v2-grid${view === "list" ? " is-list" : ""}`}>
-                {visible.map(({ product, band }, i) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                    index={indexOf.get(product.id) ?? i}
-                    image={imageOf(product)}
-                    wished={wish.includes(product.id)}
-                    band={band}
-                    view={view}
-                    eager={i < 5}
-                    onWish={toggleWish}
-                    onMediaFail={markFail}
-                  />
-                ))}
-              </div>
-            ) : !productsLoaded ? (
-              <p className="v2-empty">
-                <b>CURATING</b>
-                불러오는 중 — 잠시만 기다려 주세요.
-              </p>
-            ) : query ? (
-              <p className="v2-empty">
-                <b>NO MATCH</b>
-                검색 결과가 없습니다 — 다른 이름으로 찾아보세요.
-              </p>
-            ) : (
-              <p className="v2-empty">
-                <b>EMPTY</b>
-                이 조건에는 상품이 없습니다 — 필터를 바꿔 보세요.
-              </p>
-            )}
-          </section>
+            <div className="v2-tools">
+              <span className="v2-search">
+                <V2SearchIcon size={13} />
+                <input
+                  ref={searchRef}
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="SEARCH"
+                  aria-label="컬렉션 내 검색"
+                />
+                {query && (
+                  <button type="button" onClick={() => setQuery("")} aria-label="검색어 지우기">
+                    <CloseIcon size={11} />
+                  </button>
+                )}
+              </span>
 
-          {/* CURATED LOOKS — 기존 Pairs 자산 보존 */}
+              <div className="v2-view" role="group" aria-label="보기 방식">
+                <button
+                  type="button"
+                  className={view === "grid" ? "on" : ""}
+                  aria-pressed={view === "grid"}
+                  aria-label="그리드 보기"
+                  onClick={() => setView("grid")}
+                >
+                  <GridIcon size={14} />
+                </button>
+                <button
+                  type="button"
+                  className={view === "list" ? "on" : ""}
+                  aria-pressed={view === "list"}
+                  aria-label="리스트 보기"
+                  onClick={() => setView("list")}
+                >
+                  <ListIcon size={14} />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {visible.length ? (
+            <div className={`v2-grid${view === "list" ? " is-list" : ""}`}>
+              {visible.map(({ product, band }, i) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  index={indexOf.get(product.id) ?? i}
+                  image={imageOf(product)}
+                  wished={wish.includes(product.id)}
+                  band={band}
+                  view={view}
+                  eager={i < 5}
+                  swatches={swatchesOf(product)}
+                  fitLabel={fitLabelOf(product)}
+                  why={whyFor(product, tags, band)}
+                  onWish={toggleWish}
+                  onMediaFail={markFail}
+                />
+              ))}
+            </div>
+          ) : !productsLoaded ? (
+            <p className="v2-empty">
+              <b>CURATING</b>
+              불러오는 중 — 잠시만 기다려 주세요.
+            </p>
+          ) : query ? (
+            <p className="v2-empty">
+              <b>NO MATCH</b>
+              검색 결과가 없습니다 — 다른 이름으로 찾아보세요.
+            </p>
+          ) : (
+            <p className="v2-empty">
+              <b>EMPTY</b>
+              이 조건에는 상품이 없습니다 — 필터를 바꿔 보세요.
+            </p>
+          )}
+
+          {/* CURATED LOOKS — 기존 Pairs 자산 (라이트 밴드 톤) */}
           {lookRows.length > 0 && (
             <section id="looks" className="v2-looks v2-anchor" aria-label="추천 코디">
               <div className="v2-looks-head">
                 <p className="v2-looks-title">[ Curated Looks ]</p>
-                <p className="v2-looks-sub">상의 · 하의로 미리 맞춰 둔 조합 {lookRows.length}쌍</p>
+                <p className="v2-looks-sub">
+                  상의 · 하의로 미리 맞춰 둔 조합 {lookRows.length}쌍
+                </p>
               </div>
               <div className="v2-looks-rail">
                 {lookRows.map(({ pair, top, bottom }) => (
@@ -913,33 +917,32 @@ export default function Home() {
             </section>
           )}
         </div>
+      </section>
 
-        {/* SIDEBAR */}
-        <aside className="v2-col-side">
-          <TasteProfileSidebar
-            tags={tags}
-            metrics={metrics}
-            price={prices}
-            fitLabel={
-              fit ? `${FIT_LABEL[fit.preferredFit] ?? fit.preferredFit} · ${fit.topSize || fit.bottomSize || ""}` : ""
-            }
-            onAdd={addTag}
-            onRemove={removeTag}
-            onOpenFit={openFit}
-            moodImage="/editorial-media/PRD-M-51/04_back.jpg"
-          />
-        </aside>
-      </div>
-
-      {/* ═══ SECTION 5 ═══ */}
+      {/* ═══ DARK — EDITORIAL ═══ */}
       <EditorialFooter
         onOpenTaste={() => {
-          scrollToTaste();
-          openFit();
+          openTaste();
         }}
       />
 
-      {/* 페어 풀착장 미리보기 (기존 기능 유지) */}
+      {/* ═══ ON-DEMAND TASTE DRAWER / BOTTOM SHEET ═══ */}
+      <TasteDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)}>
+        <TasteProfilePanel
+          tags={tags}
+          metrics={metrics}
+          price={prices}
+          fitLabel={
+            fit ? `${FIT_LABEL[fit.preferredFit] ?? fit.preferredFit} · ${fit.topSize || fit.bottomSize || ""}` : ""
+          }
+          onAdd={addTag}
+          onRemove={removeTag}
+          onOpenFit={openFit}
+          moodImage="/editorial-media/PRD-M-51/04_back.jpg"
+        />
+      </TasteDrawer>
+
+      {/* 페어 풀착장 미리보기 */}
       {previewRow && (
         <div className="pair-preview pinned" role="dialog" aria-modal="true" aria-label="코디 풀 착장 미리보기">
           <div className="pair-preview-backdrop" onClick={closePreview} />
@@ -1000,7 +1003,7 @@ export default function Home() {
         </div>
       )}
 
-      {/* 구매 모달 (PDP 딥링크 / 기존 계좌이체 플로우) */}
+      {/* 구매 모달 */}
       {selected && (
         <div className="modal" onClick={() => setSelected(null)}>
           <div className="modal-body" onClick={(e) => e.stopPropagation()}>

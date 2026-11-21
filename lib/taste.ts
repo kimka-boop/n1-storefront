@@ -411,3 +411,99 @@ export function tasteNarrative(tags: TasteTagId[]): string {
   if (!tags.length) return "선택한 취향이 없습니다 — 전체 컬렉션에서 고르고 있어요";
   return tags.map((id) => TASTE_TAGS[id].ko).join(" · ");
 }
+
+/* ─────────────────────────────────────────────
+ * 7. 카드 파생 정보 — 실제 옵션/이름에서만 뽑는다 (창작 금지)
+ * ───────────────────────────────────────────── */
+
+/** 색상명 → 스와치 색. 매핑에 없으면 hex 없이 라벨만 (색을 지어내지 않는다) */
+const COLOR_HEX: Array<[string, string]> = [
+  ["블랙", "#111315"],
+  ["black", "#111315"],
+  ["차콜", "#3A3D40"],
+  ["화이트", "#F7F6F2"],
+  ["white", "#F7F6F2"],
+  ["아이보리", "#EFE9DB"],
+  ["크림", "#EFE9DB"],
+  ["그레이", "#9A9AA0"],
+  ["gray", "#9A9AA0"],
+  ["grey", "#9A9AA0"],
+  ["네이비", "#22304A"],
+  ["navy", "#22304A"],
+  ["블루", "#3B5B8A"],
+  ["blue", "#3B5B8A"],
+  ["베이지", "#D9CBB3"],
+  ["beige", "#D9CBB3"],
+  ["카키", "#8A8B5C"],
+  ["khaki", "#8A8B5C"],
+  ["브라운", "#6B4B3A"],
+  ["brown", "#6B4B3A"],
+  ["그린", "#4B6B4B"],
+  ["green", "#4B6B4B"],
+  ["올리브", "#6E7048"],
+  ["레드", "#A33B33"],
+  ["red", "#A33B33"],
+  ["버건디", "#5E2A33"],
+  ["핑크", "#E2A7B4"],
+  ["pink", "#E2A7B4"],
+  ["머스타드", "#C9A227"],
+  ["옐로", "#E0C356"],
+  ["yellow", "#E0C356"],
+  ["퍼플", "#6B5B95"],
+  ["purple", "#6B5B95"],
+  ["민트", "#A9D6C8"],
+  ["오렌지", "#D9834A"],
+  ["orange", "#D9834A"],
+  ["스카이", "#B9D3E6"],
+];
+
+function hexFor(label: string): string | null {
+  const key = label.toLowerCase();
+  const hit = COLOR_HEX.find(([k]) => key.includes(k.toLowerCase()));
+  return hit ? hit[1] : null;
+}
+
+const COLOR_NOISE = /(UNKNOWN|상세\s*이미지|상세페이지|미확인)/i;
+
+/** 카드 컬러 스와치 — 실제 색상 옵션이 있을 때만 (최대 4개) */
+export function swatchesOf(p: TasteProduct): Array<{ label: string; hex: string | null }> {
+  const raw = (p.colorOptions || []).filter((v) => v && !COLOR_NOISE.test(v));
+  const out: Array<{ label: string; hex: string | null }> = [];
+  for (const chunk of raw) {
+    const parts = chunk.includes("·") ? chunk.split("·") : chunk.split(/\s*\/\s*/);
+    for (const part of parts) {
+      const label = part.trim();
+      if (!label || COLOR_NOISE.test(label)) continue;
+      if (out.some((o) => o.label === label)) continue;
+      if (out.length >= 4) break;
+      out.push({ label, hex: hexFor(label) });
+    }
+    if (out.length >= 4) break;
+  }
+  return out;
+}
+
+/** 상품명에서 확인되는 실루엣만 라벨로 (근거 없으면 빈 문자열) */
+export function fitLabelOf(p: TasteProduct): string {
+  const s = silhouetteOf(p);
+  if (s === "oversized") return "Oversized Fit";
+  if (s === "relaxed") return "Relaxed Fit";
+  if (s === "slim") return "Slim Fit";
+  return "";
+}
+
+/** Why This Piece? — 매치 티어 + 가장 강하게 맞는 태그에서 생성 (동적, 근거 기반) */
+export function whyFor(p: TasteProduct, tags: TasteTagId[], band: MatchBand): string {
+  if (!tags.length) return "Weekly trend pick";
+  const best = tags
+    .map((id) => ({ id, a: tagAffinity(p, id) }))
+    .sort((x, y) => y.a - x.a)[0];
+  if (!best) return "Weekly trend pick";
+  const def = TASTE_TAGS[best.id];
+  const label = def.label.toLowerCase();
+  if (band === "aligned") {
+    return def.dims.includes("silhouette") ? `Matches your ${label} silhouette` : `Matches your ${label} taste`;
+  }
+  if (band === "adjacent") return `Adjacent to your ${label} edit`;
+  return "A step beyond your usual edit";
+}

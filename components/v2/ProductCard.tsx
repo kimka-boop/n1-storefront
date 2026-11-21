@@ -1,12 +1,12 @@
 "use client";
 
 /**
- * ProductCard — Section 4 상품 카드
+ * ProductCard — v2.2 라이트 밴드 카드
  *
- * 계약:
- *  - 카드 전체는 기존 상품 상세 라우트(/product/[id])로 이동한다 (구매 경로 보존).
- *  - 찜(하트)은 카드 링크 바깥의 형제 버튼이다 — 링크 안에 버튼을 중첩하지 않는다.
- *  - 이미지가 없거나 로드에 실패하면 '이미지 준비 중'으로 정직하게 폴백한다.
+ * - 배경 #EAE9E4 / 4px 라운드 / aspect 4:5 미디어
+ * - 넘버링(01) · 위시리스트 하트 · 상품명 · 가격
+ * - 실제 옵션이 있을 때만: 컬러 스와치 + 핏 라벨
+ * - Why This Piece? — 매치 티어·취향 태그에서 생성된 1줄 (서버 전송 없음)
  */
 import Link from "next/link";
 import type { MatchBand, TasteProduct } from "@/lib/taste";
@@ -21,6 +21,9 @@ export interface ProductCardProps {
   band: MatchBand;
   view: "grid" | "list";
   eager?: boolean;
+  swatches: Array<{ label: string; hex: string | null }>;
+  fitLabel: string;
+  why: string;
   onWish: (id: string) => void;
   onMediaFail: (id: string) => void;
 }
@@ -39,6 +42,9 @@ export default function ProductCard({
   band,
   view,
   eager,
+  swatches,
+  fitLabel,
+  why,
   onWish,
   onMediaFail,
 }: ProductCardProps) {
@@ -68,11 +74,38 @@ export default function ProductCard({
         </div>
 
         <div className="v2-card-info">
-          <span className="v2-card-index">{seq}</span>
-          <h3 className="v2-card-name" title={product.name}>
-            {product.name}
-          </h3>
+          <div className="v2-card-row">
+            <span className="v2-card-index">{seq}</span>
+            <h3 className="v2-card-name" title={product.name}>
+              {product.name}
+            </h3>
+          </div>
           <span className="v2-card-price">₩{product.price.toLocaleString("ko-KR")}</span>
+
+          {(swatches.length > 0 || fitLabel) && (
+            <div className="v2-card-meta">
+              {swatches.length > 0 && (
+                <span className="v2-swatches" aria-label="색상 옵션">
+                  {swatches.map((s) => (
+                    <span
+                      key={s.label}
+                      className={`v2-swatch${s.hex ? "" : " no-hex"}`}
+                      title={s.label}
+                      style={s.hex ? { background: s.hex } : undefined}
+                    >
+                      {s.hex ? "" : s.label.slice(0, 1)}
+                    </span>
+                  ))}
+                </span>
+              )}
+              {fitLabel && <span className="v2-fit-label">{fitLabel}</span>}
+            </div>
+          )}
+
+          <p className={`v2-why ${band}`} title={why}>
+            <span className="v2-why-k">Why</span>
+            {why}
+          </p>
           <span className="v2-card-cat">
             {[genderKo(product.gender), categoryShort(product.category)].filter(Boolean).join(" · ")}
           </span>

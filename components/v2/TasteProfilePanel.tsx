@@ -1,10 +1,12 @@
 "use client";
 
 /**
- * TasteProfileSidebar — Section 4 우측 'Your Taste Profile'
+ * TasteProfilePanel — 취향 패널 본문 (v2.2)
  *
- * 태그 편집이 상단 요약바·매치율·상품 선별에 즉시 반영된다(상태 소스는 page 의 단일 tags).
- *  - 20칸 블록형 세그먼트 = value/5 칸 채움 (별도 수치 창작 없음)
+ * 이전 상시 사이드바에서 Drawer/바텀시트 본문으로 이동했다.
+ * 타이틀·닫기 버튼은 TasteDrawer 크롬이 담당하므로 여기서는 내용만 렌더한다.
+ *  - 태그 칩(× 제거 / + 추가)
+ *  - 20칸 세그먼트 메트릭 (Silhouette·Color·Material·Mood)
  *  - Price Range 는 큐레이션된 실제 상품 가격의 최소·최대
  */
 import { useState } from "react";
@@ -14,9 +16,9 @@ import {
   type DimensionMetric,
   type TasteTagId,
 } from "@/lib/taste";
-import { EditIcon, PlusIcon } from "./V2Icons";
+import { PlusIcon } from "./V2Icons";
 
-export interface TasteProfileSidebarProps {
+export interface TasteProfilePanelProps {
   tags: TasteTagId[];
   metrics: DimensionMetric[];
   price: { min: number; max: number } | null;
@@ -29,7 +31,7 @@ export interface TasteProfileSidebarProps {
 
 const SEGMENTS = 20;
 
-export default function TasteProfileSidebar({
+export default function TasteProfilePanel({
   tags,
   metrics,
   price,
@@ -38,29 +40,14 @@ export default function TasteProfileSidebar({
   onRemove,
   onOpenFit,
   moodImage,
-}: TasteProfileSidebarProps) {
-  const [editing, setEditing] = useState(false);
+}: TasteProfilePanelProps) {
   const [popover, setPopover] = useState(false);
   const available = ALL_TAG_IDS.filter((id) => !tags.includes(id));
 
   return (
-    <section className="v2-side" id="taste" aria-label="취향 프로필">
-      <div className="v2-side-head">
-        <h2 className="v2-side-title">Your Taste Profile</h2>
-        <button
-          type="button"
-          className={`v2-edit${editing ? " on" : ""}`}
-          onClick={() => setEditing((v) => !v)}
-          aria-expanded={editing}
-        >
-          {editing ? "완료" : "수정하기"} <EditIcon size={11} />
-        </button>
-      </div>
-
+    <div className="v2-side" id="taste">
       <p className="v2-side-sub">
-        당신의 패션 취향을 분석한 프로필이에요.
-        <br />
-        태그를 바꾸면 20피스 선별과 매치율이 바로 다시 계산됩니다.
+        당신의 패션 취향을 분석한 프로필이에요. 태그를 바꾸면 20피스 선별과 매치율이 바로 다시 계산됩니다.
       </p>
 
       <div className="v2-chips">
@@ -111,12 +98,6 @@ export default function TasteProfileSidebar({
         </div>
       )}
 
-      {editing && (
-        <p className="v2-metric-note" style={{ marginTop: 10, gridColumn: "auto" }}>
-          × 를 누르면 제거, + 를 누르면 추가할 수 있어요.
-        </p>
-      )}
-
       <div className="v2-side-divider" />
 
       <div className="v2-metrics">
@@ -159,6 +140,6 @@ export default function TasteProfileSidebar({
           <span className="v2-mood-cap">Fabric Study / N°1 Archive</span>
         </div>
       )}
-    </section>
+    </div>
   );
 }
