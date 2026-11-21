@@ -2,8 +2,7 @@
 // 사용: node ops/check_orders_headers.cjs
 const fs = require("fs");
 const path = require("path");
-const { GoogleSpreadsheet } = require("google-spreadsheet");
-const { JWT } = require("google-auth-library");
+const { openDoc } = require("../mission-20260909/sheets_client.cjs");
 
 function loadEnvLocal() {
   const p = path.join(process.cwd(), ".env.local");
@@ -32,13 +31,7 @@ function loadEnvLocal() {
 
 (async () => {
   loadEnvLocal();
-  const auth = new JWT({
-    email: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
-    key: process.env.GOOGLE_PRIVATE_KEY.replace(/\\n/g, "\n"),
-    scopes: ["https://www.googleapis.com/auth/spreadsheets"],
-  });
-  const doc = new GoogleSpreadsheet(process.env.N1_SHEET_ID, auth);
-  await doc.loadInfo();
+  const { doc } = await openDoc();
   const sheet = doc.sheetsByTitle["Orders"];
   if (!sheet) {
     console.log("ORDERS_TAB: MISSING");

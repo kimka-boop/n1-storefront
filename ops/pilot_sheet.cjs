@@ -3,8 +3,7 @@
 // usage: node pilot_sheet.cjs <N1_PILOT_FINAL_CANDIDATES.json path>
 const fs = require('fs');
 const path = require('path');
-const { GoogleSpreadsheet } = require('google-spreadsheet');
-const { JWT } = require('google-auth-library');
+const { openDoc } = require('../mission-20260909/sheets_client.cjs');
 
 const TAB = 'N1_PUBLIC_DISCOVERY_PILOT_20260916';
 const ENV_P = 'C:\\Users\\MY-PC\\Documents\\n1-storefront\\.env.local';
@@ -31,8 +30,8 @@ const env = parseEnv(fs.readFileSync(ENV_P, 'utf8'));
 (async () => {
   const data = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
   const cands = data.candidates;
-  const doc = new GoogleSpreadsheet(env['N1_SHEET_ID'], new JWT({ email: env['GOOGLE_SERVICE_ACCOUNT_EMAIL'], key: env['GOOGLE_PRIVATE_KEY'].replace(/\\n/g, '\n'), scopes: ['https://www.googleapis.com/auth/spreadsheets'] }));
-  await doc.loadInfo();
+  Object.assign(process.env, env); // parseEnv 결과를 공용 어댑터 계약(process.env)에 반영
+  const { doc } = await openDoc();
   let sheet = doc.sheetsByTitle[TAB];
   if (!sheet) sheet = await doc.addSheet({ title: TAB, headerValues: ['Pilot ID','상품명','공급처','URL','Role','Gender','Cluster','Requirement','Trend Match','Product Type','Fit','Material','Color','Size','공개가격','공급가 상태','재고 상태','직배송 상태','Qualification','Missing Info','Why Candidate','Decision'] });
   const existing = await sheet.getRows();

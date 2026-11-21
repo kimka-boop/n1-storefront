@@ -3,8 +3,7 @@
 // 사용: node ops/supplier_gate_audit.cjs > N1_SUPPLIER_GATE_VERDICT.json
 const fs = require("fs");
 const path = require("path");
-const { GoogleSpreadsheet } = require("google-spreadsheet");
-const { JWT } = require("google-auth-library");
+const { openDoc } = require("../mission-20260909/sheets_client.cjs");
 const { execFileSync } = require("child_process");
 
 function loadEnvLocal() {
@@ -27,13 +26,7 @@ function loadEnvLocal() {
 
 (async () => {
   loadEnvLocal();
-  const auth = new JWT({
-    email: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
-    key: process.env.GOOGLE_PRIVATE_KEY.replace(/\\n/g, "\n"),
-    scopes: ["https://www.googleapis.com/auth/spreadsheets"],
-  });
-  const doc = new GoogleSpreadsheet(process.env.N1_SHEET_ID, auth);
-  await doc.loadInfo();
+  const { doc } = await openDoc();
   const sheet = doc.sheetsByTitle["Products"];
   await sheet.loadHeaderRow();
   const rows = await sheet.getRows();

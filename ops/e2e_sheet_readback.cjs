@@ -11,16 +11,9 @@ const fs = require("fs");
     process.env[m[1]] = v;
   }
 }
-const { GoogleSpreadsheet } = require("google-spreadsheet");
-const { JWT } = require("google-auth-library");
+const { openDoc } = require("../mission-20260909/sheets_client.cjs");
 (async () => {
-  const auth = new JWT({
-    email: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
-    key: process.env.GOOGLE_PRIVATE_KEY.replace(/\\n/g, "\n"),
-    scopes: ["https://www.googleapis.com/auth/spreadsheets"],
-  });
-  const doc = new GoogleSpreadsheet(process.env.N1_SHEET_ID, auth);
-  await doc.loadInfo();
+  const { doc } = await openDoc();
   const rows = await doc.sheetsByTitle["Users"].getRows();
   const hit = rows.find((r) => String(r.get("이메일")).trim().toLowerCase() === "ksbsamedad@gmail.com");
   if (!hit) { console.log("Users row not found"); return; }
