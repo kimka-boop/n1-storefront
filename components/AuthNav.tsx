@@ -16,7 +16,7 @@
  *  - 가입 성공 시 AuthProvider.login이 세션 핏을 계정으로 승격·readback한다 —
  *    Smart Fit을 다시 묻지 않는다(§8).
  */
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "./AuthProvider";
 import LiquidSurface from "./LiquidSurface";
 import LqSeg from "./LqSeg";
@@ -51,6 +51,19 @@ export default function AuthNav() {
   const [showFitQuestions, setShowFitQuestions] = useState(false);
   const userCheck = useUsernameCheck(regUsername);
   const sizeValue = TOP_SIZES.find((s) => s === qSize || s.replace(/\(.*\)/, "") === qSize) ?? "";
+
+  // [N1 PIECES v2] 홈 내비의 계정 아이콘 — 같은 인증 모달을 이벤트로도 열 수 있게 한다.
+  // 게스트는 로그인 모달(내부에서 회원가입으로 이동), 로그인 상태는 /orders 로 직접 이동한다.
+  useEffect(() => {
+    const onOpen = () => {
+      setModal("login");
+      setStep(1);
+      setErr("");
+      setConfirmMsg(null);
+    };
+    window.addEventListener("n1:open-auth", onOpen);
+    return () => window.removeEventListener("n1:open-auth", onOpen);
+  }, []);
 
   // ── 이메일 인증 대기 화면 — 서버가 발급한 상태만 보여준다(§2 클라이언트 신뢰 금지).
   // via: "session"=가입 직후(대기 세션 토큰으로 정정 가능) / "login"=아이디+비밀번호로 정정
