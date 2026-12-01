@@ -50,8 +50,20 @@ import { sendTelegramMessage } from "@/lib/telegram";
 import { checkoutFinalStockCheck, decrementStagingStock, sheetOptionQty } from "@/lib/stockCheckout";
 import { gateFromStockCheck, gateFromSheetStock, GateLine } from "@/lib/stockGate";
 import { clientSafeRejection, clientSafeFailure, logInternal } from "@/lib/errorSanitize";
-import { bankTransferConfig, bankTransferDueAt, formatDueLabel } from "@/lib/businessRules";
+import { catalogServingApproved, CATALOG_QUARANTINED_MESSAGE } from "@/lib/catalogStatus";
+import {
+  bankTransferConfig, bankTransferDueAt, formatDueLabel,
+  bankTransferReadiness, BANK_ACCOUNT_NOT_CONFIGURED_CODE, CUSTOMER_MSG_BANK_ACCOUNT_NOT_CONFIGURED,
+} from "@/lib/businessRules";
 import { createPaymentReviewForOrder } from "@/lib/paymentApproval";
+import {
+  validateCashReceiptIdentity, maskCashReceiptIdentity,
+  type CashReceiptType, type IdentityType,
+} from "@/lib/finance/cashReceipt";
+import { ensureBankTransferPaymentRecord } from "@/lib/finance/bankPayment";
+import { ensureFinanceSheets } from "@/lib/finance/tabs";
+import { captureOrderTimePolicyEvidence, POLICY_REGISTRY_VERSION, PDP_VERSION, AI_IMAGE_DISCLOSURE_VERSION } from "@/lib/policies/policySource";
+import { createHash } from "crypto";
 
 export const dynamic = "force-dynamic";
 
@@ -68,6 +80,10 @@ interface OrderBody {
   }[];
   source?: string;
   payment_method?: string;
+  /** Pre-PG Finance Mission §B — 현금영수증 선택 (무통장). type: INCOME_DEDUCTION |
+   *  EXPENSE_PROOF | NONE. identity는 서버 검증 후 마스킹본만 Orders에, 원본은 Payments
+   *  발급 목적 전용 열에만 저장된다. */
+  cash_receipt?: { type?: string; identity?: string };
   idempotency_key?: string;
 }
 
@@ -117,6 +133,42 @@ async function createOrderRecord(body: OrderBody): Promise<CreateResult> {
   }
   const paymentMethod = methodDecision.method;
 
+  // ── 1.4 무통장 계좌 설정 게이트 (Pre-PG Finance Mission §B) ──
+  // 계좌 설정이 없으면 실제 주문 가능 상태를 정직하게 막는다 — 가짜 계좌번호 노출 금지.
+  // (기존 상수가 채워져 있는 동안엔 통과 — Owner가 계좌를 비우면 게이트가 스스로 닫힌다)
+  const bankReadiness = bankTransferReadiness();
+  if (paymentMethod === "bank_transfer" && !bankReadiness.configured) {
+    throw Object.assign(new Error(CUSTOMER_MSG_BANK_ACCOUNT_NOT_CONFIGURED), {
+      status: 503,
+      code: BANK_ACCOUNT_NOT_CONFIGURED_CODE,
+    });
+  }
+
+  // ── 1.45 현금영수증 선택 정규화·검증 (§B) — 클라이언트 값은 요청일 뿐, 서버가 판정한다 ──
+  let crType: CashReceiptType | null = null;
+  let crIdentityType: IdentityType = "NONE";
+  let crIdentityPlain = "";
+  let crIdentityMasked = "";
+  const crReq = body?.cash_receipt;
+  const crRawType = String(crReq?.type || "").trim().toUpperCase();
+  if (paymentMethod === "bank_transfer" && crReq && crRawType !== "NONE" && crRawType !== "") {
+    if (crRawType === "INCOME_DEDUCTION") {
+      crType = "PERSONAL_INCOME_DEDUCTION";
+      crIdentityType = "PHONE";
+    } else if (crRawType === "EXPENSE_PROOF") {
+      crType = "BUSINESS_EXPENSE_PROOF";
+      crIdentityType = "BUSINESS_NUM";
+    } else {
+      throw Object.assign(new Error("현금영수증 유형이 올바르지 않습니다."), { status: 400 });
+    }
+    crIdentityPlain = String(crReq?.identity || "").trim();
+    const check = validateCashReceiptIdentity(crType, crIdentityPlain);
+    if (!check.ok) {
+      throw Object.assign(new Error(check.message || "현금영수증 발급 정보가 올바르지 않습니다."), { status: 400 });
+    }
+    crIdentityMasked = maskCashReceiptIdentity(crIdentityType, crIdentityPlain);
+  }
+
   // ── 1.5 입력 검증 ──
   const addr = customer ? resolveAddress(customer) : null;
   if (!customer?.name || !customer?.phone || !addr || !Array.isArray(items) || items.length === 0) {
@@ -132,13 +184,29 @@ async function createOrderRecord(body: OrderBody): Promise<CreateResult> {
   // 이전까지 시트 total은 상품금만이었으나, 결제 대금은 서버가 끝까지 계산하는 것이 계약이다
   // (근거 분해는 상품금액/배송비/할인 컬럼으로 함께 기록).
   let subtotal = 0;
-  const resolved: { sku: string; color: string; size: string; qty: number; unit_price: number; supplier: string; supplier_product_id: string; colorIndex: number; name: string; option_code?: string; option_raw?: string }[] = [];
+  const resolved: {
+    sku: string; color: string; size: string; qty: number; unit_price: number;
+    supplier: string; supplier_product_id: string; colorIndex: number; name: string;
+    option_code?: string; option_raw?: string;
+    // ── §11 ORDER EVIDENCE SNAPSHOT — 주문 시점 불변 증거 (상품 페이지가 바뀌어도 재현 가능) ──
+    material?: string; measurements?: string; info_version?: string;
+    pdp_version?: string; ai_image_disclosure_version?: string; policy_version?: string;
+    image_urls?: string[]; image_asset_hash?: string; image_verified_at?: string;
+  }[] = [];
   for (const it of items) {
     const p = pRows.find((r) => r.get("상품ID") === it.sku);
     if (!p) throw Object.assign(new Error(`존재하지 않는 상품: ${it.sku}`), { status: 400 });
     const price = Number(String(p.get("판매가") || "0").replace(/[^\d]/g, "")) || 0;
     const qty = Math.max(1, Math.min(10, Number(it.qty) || 1));
     subtotal += price * qty;
+    // 활성 이미지 세트 스냅샷 + 결정론 자산 해시(URL 세트 기준 — 픽셀 해시는 주문 경로에서 이미지를
+    // fetch하지 않기 위함이며, 자산 버전 판독은 imageLastVerifiedAt이 함께 증명한다)
+    const imageUrls = [1, 2, 3, 4, 5]
+      .map((n) => String(p.get(`image_0${n}_url`) || "").trim())
+      .filter(Boolean);
+    const imageAssetHash = imageUrls.length
+      ? createHash("sha256").update(imageUrls.join("|")).digest("hex").slice(0, 24)
+      : "";
     resolved.push({
       sku: it.sku, color: it.color || "", size: it.size || "", qty, unit_price: price,
       supplier: String(p.get("공급사명") || ""), supplier_product_id: String(p.get("공급사코드") || ""),
@@ -146,6 +214,15 @@ async function createOrderRecord(body: OrderBody): Promise<CreateResult> {
       name: String(p.get("상품명") || it.sku),
       ...(typeof it.option_code === "string" && it.option_code ? { option_code: it.option_code } : {}),
       ...(typeof it.option_raw === "string" && it.option_raw ? { option_raw: it.option_raw } : {}),
+      material: String(p.get("소재") || ""),
+      measurements: String(p.get("실측사이즈") || ""),
+      info_version: String(p.get("갱신일") || ""),
+      pdp_version: PDP_VERSION,
+      ai_image_disclosure_version: AI_IMAGE_DISCLOSURE_VERSION,
+      policy_version: POLICY_REGISTRY_VERSION,
+      image_urls: imageUrls,
+      image_asset_hash: imageAssetHash,
+      image_verified_at: String(p.get("imageLastVerifiedAt") || ""),
     });
   }
   const shippingFee = getShippingFee(subtotal);
@@ -238,6 +315,44 @@ async function createOrderRecord(body: OrderBody): Promise<CreateResult> {
     }
     // ORD-0 수리 + 확장 컬럼 보장 — 한국어 계약 헤더 없으면 백업 탭 후 개명 마이그레이션
     await ensureOrdersContract(doc);
+    // 회계 확장(Pre-PG Finance Mission) — Payments/Orders finance 열 + 14종 회계 탭 보장.
+    // Orders 현금영수증 열이 헤더에 있어야 addRow 키가 유실되지 않는다 (v5 계약).
+    await ensureFinanceSheets(doc);
+    // ── §A 무통장 Payments 레코드 — 주문(Order)과 결제(Payment) 도메인 분리 ──
+    // 결제ID를 주문 행과 함께 기록해 결정론 바인딩(bank_txn↔payment↔order)을 만든다.
+    let paymentId = "";
+    if (paymentMethod === "bank_transfer") {
+      const { createPaymentRecord, genPaymentId } = await import("@/lib/paymentRecords");
+      paymentId = genPaymentId(orderId);
+      await createPaymentRecord(doc, {
+        paymentId,
+        orderId,
+        provider: "manual_bank_transfer",
+        providerPaymentId: "",
+        method: "bank_transfer",
+        requestedAmount: payable,
+        confirmedAmount: null,
+        currency: "KRW",
+        status: "PENDING",
+        testFlag: idPrefix === "TEST" ? "TEST_ONLY" : "",
+        requestedAt: now.toISOString(),
+        providerPayloadRef: "",
+      });
+      // payer·현금영수증 식별 원본 표기 — 식별 원본은 이 Payments 행에만 저장 (발급 목적 제한 §B)
+      try {
+        const paymentsSheet = doc.sheetsByTitle["Payments"];
+        if (paymentsSheet) {
+          await paymentsSheet.loadHeaderRow();
+          const pRows = await paymentsSheet.getRows();
+          const hit = pRows.find((r) => String(r.get("payment_id") || "") === paymentId);
+          if (hit) {
+            hit.set("payer_name", customer.depositor || customer.name);
+            if (crIdentityPlain) hit.set("cash_receipt_identity", crIdentityPlain);
+            await hit.save();
+          }
+        }
+      } catch { /* finance 확장 열 표기 실패 — 결제 레코드는 유지 */ }
+    }
     // 우편번호 앞자리 0 보존 — 이후 row.save()가 행 전체를 USER_ENTERED 재기록하므로
     // 셀 형식을 TEXT로 고정하지 않으면 "06236"이 재파싱되어 6236이 된다 (실측 결함).
     const addedRow = await ordersSheet.addRow({
@@ -248,8 +363,16 @@ async function createOrderRecord(body: OrderBody): Promise<CreateResult> {
       // ── Owner Bank Transfer Flow (§1·§4·§10) — 생성 시점 계약 필드.
       //    paid_at(결제확정시각)은 승인 전까지 NULL, supplier order는 시작하지 않는다(빈값=NOT_STARTED).
       ...(paymentMethod === "bank_transfer" ? { "입금기한": dueAt.toISOString() } : {}),
+      // Emergency Reminder (§6) — payment_pending_since. 5분 긴급 재알림 감시의 시간 기준.
+      ...(paymentMethod === "bank_transfer" ? { "입금대기시각": now.toISOString() } : {}),
       "결제확정시각": "",
       "결제확정주체": "",
+      // ── Pre-PG Finance Mission (§A·§B) — 결제ID 바인딩 + 현금영수증 선택(마스킹본만) ──
+      ...(paymentId ? { "결제ID": paymentId } : {}),
+      "현금영수증유형": crType === "PERSONAL_INCOME_DEDUCTION" ? "INCOME_DEDUCTION" : crType === "BUSINESS_EXPENSE_PROOF" ? "EXPENSE_PROOF" : "NONE",
+      "현금영수증식별마스킹": crIdentityMasked,
+      // ── §10 주문 시점 정책 버전 (분쟁 대조 증거) ──
+      "정책버전": captureOrderTimePolicyEvidence().policyVersion || POLICY_REGISTRY_VERSION,
       "입금자명": customer.depositor || customer.name,
       "PG거래ID": "",
       "고객ID": customerId,
@@ -393,6 +516,13 @@ async function createOrderRecord(body: OrderBody): Promise<CreateResult> {
       depositor: customer.depositor || customer.name,
       due_at: dueAt.toISOString(),
       due_label: formatDueLabel(dueAt),
+      configured: true, // §B — 게이트 통과 주문이므로 항상 true (미설정은 503으로 거절됨)
+      cash_receipt: crType
+        ? {
+            type: crType === "PERSONAL_INCOME_DEDUCTION" ? "INCOME_DEDUCTION" : "EXPENSE_PROOF",
+            identity_masked: crIdentityMasked, // 마스킹본만 응답 — 원본 재노출 금지 (§B)
+          }
+        : { type: "NONE", identity_masked: "" },
     };
     return { duplicate: false, payload: basePayload };
   }
@@ -412,6 +542,14 @@ async function createOrderRecord(body: OrderBody): Promise<CreateResult> {
 
 export async function POST(req: Request) {
   try {
+    // [CATALOG SERVING GATE — Owner Decision B/C 2026-09-16] 검역 카탈로그 주문 차단.
+    // 시트값과 무관하게 fail-closed — 시트 쓰기·멱등 처리 이전에 최우선 거절한다.
+    if (!catalogServingApproved()) {
+      throw Object.assign(new Error(CATALOG_QUARANTINED_MESSAGE), {
+        status: 503,
+        code: "CATALOG_QUARANTINED",
+      });
+    }
     // ⚠️ Vercel edge에서 한글 mojibake 방지: text → UTF-8 명시 파싱
     const raw = await req.text();
     const body = JSON.parse(raw) as OrderBody;
@@ -459,7 +597,14 @@ export async function GET(req: Request) {
     const orders = records
       .map((r) => projectOrderForOwner(r))
       .sort((a, b) => (a.order_time < b.order_time ? 1 : -1));
-    return NextResponse.json({ ok: true, email, orders });
+    // §12 — 고객용 현금영수증 상태(내부 enum 비노출, 정직 문구만)
+    let views: Record<string, { label: string; partial: boolean }> = {};
+    try {
+      const { projectCashReceiptViewsForOrders } = await import("@/lib/finance/cashReceiptCustomerView");
+      views = await projectCashReceiptViewsForOrders(doc, orders.map((o) => o.order_id));
+    } catch { /* 표시 생략 — 거짓 상태 안내 금지 */ }
+    const ordersWithCr = orders.map((o) => (views[o.order_id] ? { ...o, cash_receipt: views[o.order_id] } : o));
+    return NextResponse.json({ ok: true, email, orders: ordersWithCr });
   } catch (e: unknown) {
     const failure = clientSafeFailure(e);
     if (failure.status >= 500) logInternal("api/orders", e);

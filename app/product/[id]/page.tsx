@@ -23,6 +23,7 @@ import SizeTable from "@/components/product/SizeTable";
 import StickyBuyBar from "@/components/product/StickyBuyBar";
 import MaterialComposition from "@/components/MaterialComposition";
 import SmartFitFlow from "@/components/SmartFitFlow";
+import { PolicySummaryBlocks } from "@/components/PolicyQuickView";
 import { useAuth } from "@/components/AuthProvider";
 import { useCart } from "@/components/CartProvider";
 import { stashBuyNow } from "@/lib/checkout";
@@ -30,6 +31,7 @@ import { PDP_OPTION_SHIPPING_LINE, PDP_SHIPPING_COPY } from "@/lib/businessRules
 import type { CartItem } from "@/lib/cart";
 import { PRODUCT_STORY } from "@/lib/productContent";
 import { mediaFor } from "@/lib/media";
+import { CATALOG_SERVING_MIRROR } from "@/lib/catalogStatus";
 import { productColors, purchaseState, quickBuyUrl } from "@/lib/experience";
 import {
   pdpStockState,
@@ -87,6 +89,13 @@ interface Product {
   rawSupplierOptions?: Array<{ code: string; raw: string; color?: string; size?: string; price?: number; status?: string }>;
   /** 왜 이 제품인가 — 소싱 파이프라인 생성 (§30). 없으면 데이터 QA 위반 */
   whyThisProduct?: string;
+  /** [이미지 파일럿 2026-09-13] 생성 세트 — imageQAStatus=PASS일 때 갤러리 02→03→04→05 */
+  image01?: string;
+  image02?: string;
+  image03?: string;
+  image04?: string;
+  image05?: string;
+  imageQAStatus?: string;
 }
 
 function clean(value?: string): string {
@@ -287,7 +296,7 @@ export default function ProductPage() {
 
   const soldOut = (product.stockStatus || "").trim() === "품절";
   const story = PRODUCT_STORY[product.id];
-  const media = mediaFor(product.id, product.lookbookImage);
+  const media = mediaFor(product.id, product.lookbookImage, product);
 
   // ── 나에게 맞게 보기: interpretFit 4층 해석 (FACT → CONTEXT → INTERPRETATION →
   //    LIMITATION 순서, lib/fit.ts). 컨텍스트는 AuthProvider가 소유하므로 Scene을
@@ -377,7 +386,7 @@ export default function ProductPage() {
           <div className={styles.heroCap}>
             {media ? (
               <ImageCrop
-                src={media.front}
+                src={media.thumb || media.front}
                 alt={`${product.id} 착용 대표컷`}
                 token={CROP_HERO}
                 eager
@@ -513,7 +522,14 @@ export default function ProductPage() {
             ) : null}
             {/* ── §8 구매 CTA 상태 — READY / CHOOSE / SOLDOUT / PREPARING.
                 '구매 가능 여부 문의하기' 폐지 — 자격 있는 상품은 문의가 아니라 구매다. ── */}
-            {effBuy === "soldout" || soldOut ? (
+            {!CATALOG_SERVING_MIRROR ? (
+              <>
+                <button type="button" className={styles.cta} disabled>상품 준비 중</button>
+                <p className={styles.holdNotice}>
+                  컬렉션을 다시 준비하고 있어요 — 잠시 후 다시 열어봐 주세요.
+                </p>
+              </>
+            ) : effBuy === "soldout" || soldOut ? (
               <>
                 <button type="button" className={styles.cta} disabled>일시 품절</button>
                 <p className={styles.holdNotice}>
@@ -566,6 +582,11 @@ export default function ProductPage() {
             {clean(product.notice?.colorSize) ? (
               <p className={styles.colorSize}>{clean(product.notice?.colorSize)}</p>
             ) : null}
+            {/* ── §10-A 정책 요약 — 구매영역 인접(방해 없는 요약형). 배송/교환·반품/AI 이미지 +
+                "자세히 보기" modal. 문구는 POLICY_MASTER/PolicyQuickView 단일 소스. ── */}
+            <PolicySummaryBlocks
+              showAiImage={/ai|fashn|generated/i.test(String((product as { imageGenerationMethod?: string } | null | undefined)?.imageGenerationMethod || ""))}
+            />
           </div>
         </SceneSection>
       </div>
@@ -712,6 +733,7 @@ export default function ProductPage() {
         name={product.name}
         price={product.price}
         soldOut={soldOut || effBuy === "soldout"}
+        preparing={!CATALOG_SERVING_MIRROR}
         heroVisible={heroVisible}
         onBuy={scrollToDecision}
       />
@@ -771,7 +793,8 @@ function PairSuggestion({ productId }: { productId: string }) {
         const otherId = pair.topProductId === productId ? pair.bottomProductId : pair.topProductId;
         const other = products.find((p) => p.id === otherId);
         if (!other) return;
-        const img = mediaFor(other.id, other.lookbookImage)?.front || null;
+        const otherMedia = mediaFor(other.id, other.lookbookImage, other);
+        const img = otherMedia?.thumb || otherMedia?.front || null;
         setSuggestion({
           productId: other.id,
           name: other.name,
