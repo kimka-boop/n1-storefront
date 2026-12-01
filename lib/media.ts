@@ -12,13 +12,15 @@
  */
 
 export interface ViewShot {
-  key: "front" | "deg45" | "side" | "back";
+  key: "front" | "deg45" | "side" | "back" | "product";
   label: string;
   src: string;
 }
 
 export interface ProductMedia {
   front: string;
+  /** 목록 썸네일 전용(IMAGE 01) — 생성 세트가 없으면 front와 동일한 의미로 미사용 */
+  thumb?: string;
   views: ViewShot[]; // 사용 가능한 각도만 (M-51은 45° 제외)
   productOnly?: string;
   unavailableNote?: string;
@@ -69,8 +71,37 @@ export const EDITORIAL_MEDIA: Record<string, ProductMedia> = {
   },
 };
 
-/** 상품의 에디토리얼 미디어 — 없으면 API lookbookImage로 폴백 (미생성 상품 등) */
-export function mediaFor(pid: string, fallback?: string): ProductMedia | null {
+/** 상품의 에디토리얼 미디어 — 없으면 API lookbookImage로 폴백 (미생성 상품 등)
+ *
+ * [이미지 파일럿 2026-09-13] 생성 이미지 세트 우선 체인:
+ * imageQAStatus === "PASS"인 생성 세트(01~05)가 있면 그것만 쓰고 공급사 CDN 폴백에
+ * 도달하지 않는다 (제R조 — supplier leak 차단). 순서 계약: 목록 썸네일=01,
+ * 상세 갤러리 02→03→04→05(제품 단독).
+ */
+export interface GeneratedImageSet {
+  image01?: string;
+  image02?: string;
+  image03?: string;
+  image04?: string;
+  image05?: string;
+  imageQAStatus?: string;
+}
+
+export function mediaFor(pid: string, fallback?: string, generated?: GeneratedImageSet): ProductMedia | null {
+  if (generated && (generated.imageQAStatus || "").toUpperCase() === "PASS" && generated.image02) {
+    const views: ViewShot[] = [
+      { key: "front", label: "정면", src: generated.image02 },
+      ...(generated.image03 ? [{ key: "deg45" as const, label: "45°", src: generated.image03 }] : []),
+      ...(generated.image04 ? [{ key: "back" as const, label: "후면", src: generated.image04 }] : []),
+      ...(generated.image05 ? [{ key: "product" as const, label: "제품", src: generated.image05 }] : []),
+    ];
+    return {
+      front: generated.image02,
+      thumb: generated.image01 || generated.image02,
+      views,
+      productOnly: generated.image05,
+    };
+  }
   const m = EDITORIAL_MEDIA[pid];
   if (m) return m;
   const src = (fallback || "").trim();

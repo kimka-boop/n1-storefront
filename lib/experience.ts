@@ -59,6 +59,9 @@ export interface CollectionPair {
   bottomProductId: string;
   trendClusters: string[];
   pairReasonShort: string;
+  /** [PAIR LOOK PREVIEW 2026-09-13 — 미션 §7] 풀 착장 미리보기(생성 에셋) */
+  pairPreviewImage?: string;
+  pairStatus?: string;
 }
 
 export interface PairRow<T> {
